@@ -9,11 +9,8 @@ const Root: FC<RootProps> = ({ children }) => {
 
   useEffect(() => {
     const loadFonts = async () => {
-      const font1 = document.fonts.load('16px "Paytone One"');
-      const font2 = document.fonts.load('16px "Inter"');
-      // Add more fonts as need ed
-
-      await Promise.all([font1, font2]);
+      const font1 = document.fonts.load('16px "plusJakarta"');
+      await Promise.all([font1]);
       setFontsLoaded(true);
     };
 

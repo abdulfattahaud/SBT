@@ -1,5 +1,5 @@
 import Image from "next/image";
-import Header from "./layout/Header";
+import Header from "../layout/Header";
 import img from "/public/main-bg.png";
 
 export default function Main() {
@@ -15,7 +15,6 @@ export default function Main() {
         className="absolute size-full pointer-events-none select-none z-[0] object-cover  top-0 left-0"
       />
       <main className="mx-[clamp(3.125rem,-9.3502rem+25.9901vw,22.8125rem)] relative z-[1] my-auto lg:mt-[20px] gap-4 flex flex-col items-center justify-center text-center w-auto">
-        {/* calculate  */}
         <h1
           className="text-[clamp(3.125rem,1.3428rem+3.7129vw,5.9375rem)] leading-[110%] font-normal"
           style={{
