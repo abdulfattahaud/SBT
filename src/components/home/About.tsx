@@ -44,7 +44,7 @@ export default function About() {
   }, []);
   return (
     <div
-      className="h-screen"
+      className="h-screen overflow-x-hidden"
       // ref={wrapper}
     >
       <header className="flex relative text-[clamp(7.5rem,4.3317rem+6.6007vw,12.5rem)] font-extralight whitespace-nowrap">
