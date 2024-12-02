@@ -12,7 +12,7 @@ export default function Main() {
         width={1900}
         height={1020}
         placeholder="blur"
-        className="absolute size-full z-[0] object-cover  top-0 left-0"
+        className="absolute size-full pointer-events-none select-none z-[0] object-cover  top-0 left-0"
       />
       <main className="mx-[clamp(3.125rem,-9.3502rem+25.9901vw,22.8125rem)] relative z-[1] my-auto lg:mt-[20px] gap-4 flex flex-col items-center justify-center text-center w-auto">
         {/* calculate  */}

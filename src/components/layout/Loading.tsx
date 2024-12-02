@@ -12,6 +12,7 @@ export default function Loading() {
       borderRadius: 0,
       //   calc(100vh - 76px)
       height: "100vh",
+      padding: "68px 104px",
     });
     tl.to(
       ".logo",
@@ -46,6 +47,7 @@ export default function Loading() {
         {
           height: "calc(100vh - 76px)",
           margin: "38px 34px",
+          padding: "30px 70px",
           borderRadius: "34px",
           duration: 1.6,
           ease: "expo.inOut",
@@ -57,7 +59,7 @@ export default function Loading() {
     });
   }, []);
   return (
-    <div className="home-main grid grid-cols-4 pointer-events-none *:bg-black *:border *:border-[#FFFFFF54] h-screen z-[1000] fixed top-0 left-0 w-full">
+    <div className="loading-screen grid grid-cols-4 pointer-events-none *:bg-black *:border *:border-[#FFFFFF54] h-screen z-[1000] fixed top-0 left-0 w-full">
       <div className="col"></div>
       <div className="col"></div>
       <div className="col"></div>
