@@ -1,3 +1,7 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+.sbt-but {
+  @apply py-3 px-6 flex text-base rounded-[30px] items-center gap-3.5;
+}
