@@ -4,7 +4,7 @@ import img from "/public/main-bg.png";
 
 export default function Main() {
   return (
-    <div className="my-[38px] flex flex-col relative overflow-hidden h-[calc(100vh-76px)]  mx-[34px] rounded-[34px] w-auto bg-black text-white py-[30px] px-[70px]">
+    <div className="home-main my-[38px] flex flex-col relative overflow-hidden h-[calc(100vh-76px)]  mx-[34px] rounded-[34px] w-auto bg-black text-white py-[30px] px-[70px]">
       <Header />
       <Image
         src={img}

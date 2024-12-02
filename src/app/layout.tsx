@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
+import Root from "./root";
 
 const plusJakarta = localFont({
   src: [
@@ -56,7 +57,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${plusJakarta.className} antialiased`}>{children}</body>
+      <body className={`${plusJakarta.className} antialiased`}>
+        <Root>{children}</Root>
+      </body>
     </html>
   );
 }
