@@ -93,12 +93,12 @@ export default function About() {
             }}
           ></div>
           <div
-            className='gradient-box absolute bottom-[340px] right-0 z-[-1] h-[280px] w-[640px] bg-[#854CFF99]'
+            className='gradient-box absolute bottom-[600px] right-0 z-[-1] h-[280px] w-[640px] bg-[#854CFF99]'
             style={{
               filter: "blur(80px)",
             }}
           ></div>
-          <div className='mb-[140px] flex flex-col gap-8'>
+          <div className='flex flex-col gap-8'>
             <h3 className='text-[clamp(2.125rem,0.7083rem+2.9514vw,4.25rem)] leading-[110%]'>
               Company that empower your
               <br className='hidden sm:block' /> business to thrive in the future.
@@ -107,12 +107,16 @@ export default function About() {
               We specialize in IT solutions like Web Design, UI/UX Design, Branding, and App Development
             </p>
           </div>
+          <div className='line relative mx-[5%] mb-[64px] mt-[75px] h-[4px] w-[90%] bg-[#854CFF] md:mx-0 md:w-full'>
+            <div className='curve-line absolute bottom-0 right-[-46px] h-[264px] w-[62px] rounded-r-[48px] border-4 border-[#854CFF] border-l-transparent md:right-[-52px]'></div>
+            <div className='curve-line absolute left-[-55px] top-0 h-[550px] w-[62px] rounded-l-[48px] border-4 border-[#854CFF] border-r-transparent md:left-[-52px]'></div>
+          </div>
           <div className='mb-[140px] flex flex-col gap-8'>
             <h3 className='text-[clamp(2.125rem,0.7083rem+2.9514vw,4.25rem)] leading-[110%]'>
               Let’s work together
               <br className='hidden sm:block' /> with our us
             </h3>
-            <div className='flex items-end justify-between'>
+            <div className='flex flex-col justify-between gap-8 sm:flex-row sm:items-end'>
               <p className='max-w-[440px] text-base leading-[175%]'>
                 We help you build a modern, user-friendly website/Apps with a clean and elegant design.
               </p>
@@ -271,7 +275,7 @@ export default function About() {
             </div>
           </div>
         </div>
-        <p className='mx-[clamp(1.25rem,-10.4167rem+24.3056vw,18.75rem)] text-[clamp(1.25rem,1rem+0.5208vw,1.625rem)] leading-[138%]'>
+        <p className='mx-[clamp(1.25rem,-10.4167rem+24.3056vw,18.75rem)] mb-[50px] text-[clamp(1.25rem,1rem+0.5208vw,1.625rem)] leading-[138%]'>
           At Step by Tech, we fuse creativity with technology to craft innovative solutions. Our expert team is
           committed to turning ideas into impactful products that drive meaningful success.
         </p>
