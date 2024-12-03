@@ -10,8 +10,7 @@ export default function Loading() {
     }).set(".home-main", {
       margin: 0,
       borderRadius: 0,
-      //   calc(100vh - 76px)
-      height: "100vh",
+      // height: "calc(100vh - 76px)",
       padding: "68px 104px",
     });
     tl.to(
@@ -20,7 +19,7 @@ export default function Loading() {
         duration: 1,
         opacity: 1,
       },
-      "<"
+      "<",
     )
       .to(
         ".logo img",
@@ -29,7 +28,7 @@ export default function Loading() {
           duration: 1.6,
           ease: "expo.inOut",
         },
-        ">.25"
+        ">.25",
       )
       .to(
         ".col",
@@ -40,37 +39,37 @@ export default function Loading() {
           ease: "expo.inOut",
           stagger: 0.05,
         },
-        "< 0.25"
+        "< 0.25",
       )
       .to(
         ".home-main",
         {
-          height: "calc(100vh - 76px)",
+          // height: "auto",
           margin: "38px 34px",
           padding: "30px 70px",
           borderRadius: "34px",
           duration: 1.6,
           ease: "expo.inOut",
         },
-        "<0.5"
+        "<0.5",
       );
     tl.set("html", {
       cursor: "auto",
     });
   }, []);
   return (
-    <div className="loading-screen grid grid-cols-4 pointer-events-none *:bg-black *:border *:border-[#FFFFFF54] h-screen z-[1000] fixed top-0 left-0 w-full">
-      <div className="col"></div>
-      <div className="col"></div>
-      <div className="col"></div>
-      <div className="col"></div>
-      <div className="absolute !bg-transparent logo opacity-0 overflow-hidden top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 border-none">
+    <div className='loading-screen pointer-events-none fixed left-0 top-0 z-[1000] grid h-screen w-full grid-cols-4 *:border *:border-[#FFFFFF54] *:bg-black'>
+      <div className='col'></div>
+      <div className='col'></div>
+      <div className='col'></div>
+      <div className='col'></div>
+      <div className='logo absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 transform overflow-hidden border-none !bg-transparent opacity-0'>
         <Image
           src={"/logo.png"}
-          alt="Step By Tech Logo"
+          alt='Step By Tech Logo'
           width={140}
           height={140}
-          className="size-[5rem] md:size-[clamp(6.25rem,4.6658rem+3.3003vw,8.75rem)] "
+          className='size-[5rem] md:size-[clamp(6.25rem,4.6658rem+3.3003vw,8.75rem)]'
         />
       </div>
     </div>
