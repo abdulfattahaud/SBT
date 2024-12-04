@@ -10,11 +10,12 @@
   },
   "dependencies": {
     "@gsap/react": "^2.1.1",
+    "embla-carousel-react": "^8.5.1",
     "gsap": "^3.12.5",
     "next": "14.2.13",
+    "prettier-plugin-tailwindcss": "^0.6.8",
     "react": "^18",
-    "react-dom": "^18",
-    "prettier-plugin-tailwindcss": "^0.6.8"
+    "react-dom": "^18"
   },
   "devDependencies": {
     "@types/node": "^20",

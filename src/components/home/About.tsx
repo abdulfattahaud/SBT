@@ -3,6 +3,7 @@ import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/all";
 import Image from "next/image";
+import ProjectsSlider from "./ProjectsSlider";
 gsap.registerPlugin(ScrollTrigger);
 
 export default function About() {
@@ -77,7 +78,7 @@ export default function About() {
       </p>
       <div
         //  className="mx-[50px] md:p-[80px] p-[40px] lg:p-[120px] md:mx-[100px] lg:mx-[260px]"
-        className='relative mx-auto max-w-[1440px]'
+        className='relative mx-auto mb-[50px] max-w-[1440px]'
       >
         <div className='relative mb-[150px] overflow-hidden p-[40px] pb-[20px] md:p-[80px] md:pb-[30px] lg:p-[120px] lg:pb-[50px]'>
           <div
@@ -275,11 +276,12 @@ export default function About() {
             </div>
           </div>
         </div>
-        <p className='mx-[clamp(1.25rem,-10.4167rem+24.3056vw,18.75rem)] mb-[50px] text-[clamp(1.25rem,1rem+0.5208vw,1.625rem)] leading-[138%]'>
+        <p className='mx-[clamp(1.25rem,-10.4167rem+24.3056vw,18.75rem)] text-[clamp(1.25rem,1rem+0.5208vw,1.625rem)] leading-[138%]'>
           At Step by Tech, we fuse creativity with technology to craft innovative solutions. Our expert team is
           committed to turning ideas into impactful products that drive meaningful success.
         </p>
       </div>
+      <ProjectsSlider />
     </div>
   );
 }
