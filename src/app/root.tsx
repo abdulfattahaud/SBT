@@ -28,7 +28,7 @@ const Root: FC<RootProps> = ({ children }) => {
   }
   return (
     <div>
-      <Loading />
+      {/* <Loading /> */}
       {children}
     </div>
   );
