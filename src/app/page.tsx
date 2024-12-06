@@ -3,6 +3,7 @@ import Main from "../components/home/Main";
 import Links from "../components/home/Links";
 import Dev from "../components/home/Dev";
 import Join from "../components/home/Join";
+import Minds from "../components/home/Minds";
 
 export default function Home() {
   return (
@@ -12,6 +13,7 @@ export default function Home() {
       <Links />
       <Dev />
       <Join />
+      <Minds />
     </div>
   );
 }
