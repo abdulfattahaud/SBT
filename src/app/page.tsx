@@ -5,6 +5,7 @@ import Dev from "../components/home/Dev";
 import Join from "../components/home/Join";
 import Minds from "../components/home/Minds";
 import Clients from "../components/home/Clients";
+import Testimonials from "../components/home/Testimonials";
 
 export default function Home() {
   return (
@@ -16,6 +17,7 @@ export default function Home() {
       <Join />
       <Minds />
       <Clients />
+      <Testimonials />
     </div>
   );
 }
