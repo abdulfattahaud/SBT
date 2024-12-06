@@ -2,6 +2,7 @@ import About from "../components/home/About";
 import Main from "../components/home/Main";
 import Links from "../components/home/Links";
 import Dev from "../components/home/Dev";
+import Join from "../components/home/Join";
 
 export default function Home() {
   return (
@@ -10,6 +11,7 @@ export default function Home() {
       <About />
       <Links />
       <Dev />
+      <Join />
     </div>
   );
 }
