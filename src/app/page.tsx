@@ -6,6 +6,7 @@ import Join from "../components/home/Join";
 import Minds from "../components/home/Minds";
 import Clients from "../components/home/Clients";
 import Testimonials from "../components/home/Testimonials";
+import Footer from "../components/layout/Footer";
 
 export default function Home() {
   return (
@@ -18,6 +19,7 @@ export default function Home() {
       <Minds />
       <Clients />
       <Testimonials />
+      <Footer />
     </div>
   );
 }
