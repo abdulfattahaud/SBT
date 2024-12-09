@@ -1,6 +1,7 @@
 "use client";
+import ReactLenis from "lenis/react";
 import { FC, useEffect, useState } from "react";
-import Loading from "../components/layout/Loading";
+// import Loading from "../components/layout/Loading";
 interface RootProps {
   children: React.ReactNode;
 }
@@ -28,8 +29,19 @@ const Root: FC<RootProps> = ({ children }) => {
   }
   return (
     <div>
-      {/* <Loading /> */}
-      {children}
+      <ReactLenis
+        root
+        options={{
+          // lerp: 0.1,
+          // easing: (m) => Math.min(1, 1.001 - Math.pow(2, -10 * m)),
+          // infinite: true,
+          duration: 0.8,
+          easing: (i) => 1 - Math.pow(1 - i, 4),
+        }}
+      >
+        {/* <Loading /> */}
+        {children}
+      </ReactLenis>
     </div>
   );
 };
