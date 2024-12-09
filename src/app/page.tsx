@@ -1,3 +1,4 @@
+import Header from "../components/layout/Header";
 import About from "../components/home/About";
 import Main from "../components/home/Main";
 import Links from "../components/home/Links";
@@ -10,7 +11,8 @@ import Footer from "../components/layout/Footer";
 
 export default function Home() {
   return (
-    <div className='overflow-x-hidden'>
+    <div className='relative overflow-x-hidden'>
+      <Header />
       <Main />
       <About />
       <Links />

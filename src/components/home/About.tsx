@@ -46,7 +46,7 @@ export default function About() {
   }, []);
   return (
     <div
-      className='relative px-[40px]'
+      className='text-row relative px-[40px]'
       // ref={wrapper}
     >
       <Image
