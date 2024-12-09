@@ -15,7 +15,7 @@ deploy_test:
     - echo "Deploying to testing server..."
     #- curl --silent "https://gitlab.com/gitlab-org/incubation-engineering/mobile-devops/download-secure-files/-/raw/main/installer" | bash
     # Create directory to store pem file
-    #- mkdir -p ~/.ssh
+    - mkdir -p ~/.ssh
     # Set permissions for pem file
     #- chmod 400 .secure_files/sbt-landing-page-testing.pem
     # Add host key to known_hosts
