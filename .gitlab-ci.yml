@@ -21,7 +21,7 @@ deploy_test:
     # Add host key to known_hosts
     - ssh-keyscan -H 13.37.226.111 >> ~/.ssh/known_hosts
     # SSH into EC2 instance
-    - ssh -i .secure_files/sbt-landing-page-testing.pem ubuntu@13.37.226.111 "cd stepbytech-v3 && git pull && npm install && npm run build && pm2 start npm --name 'SBT-testingv3' -- start"
+    - ssh -i .secure_files/sbt-landing-page-testing.pem ubuntu@13.37.226.111 "cd /home/ubuntu/stepbytech-v3 && git pull && npm install && npm run build && pm2 delete SBT-testingv3 && pm2 start npm --name 'SBT-testingv3' -- start"
     - "echo 'Connected to EC2 instance'"
   only:
     - testing
