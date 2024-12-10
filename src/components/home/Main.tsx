@@ -1,8 +1,7 @@
 "use client";
 import Image from "next/image";
 import img from "/public/main-bg.png";
-import { textFadeIn, textFadeInPreset, textFadeUp } from "@/src/lib/animations";
-import { useEffect, useRef } from "react";
+import { useEffect } from "react";
 import { split } from "@/src/lib/splitType";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/all";
@@ -66,7 +65,7 @@ function Header() {
 }
 
 export default function Main() {
-  const wrapper = useRef<HTMLDivElement>(null);
+  // const wrapper = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const tl = gsap.timeline({
       defaults: {
