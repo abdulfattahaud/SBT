@@ -19,9 +19,9 @@ deploy_test:
     # Set permissions for pem file
     - chmod 400 .secure_files/sbt-landing-page-testing.pem
     # Add host key to known_hosts
-    - ssh-keyscan -H 13.37.226.111 >> ~/.ssh/known_hosts
+    - ssh-keyscan -H 15.237.180.126 >> ~/.ssh/known_hosts
     # SSH into EC2 instance
-    - ssh -i .secure_files/sbt-landing-page-testing.pem ubuntu@13.37.226.111 "cd /home/ubuntu/stepbytech-v3 && git pull && npm install && npm run build && pm2 delete SBT-testingv3 && pm2 start npm --name 'SBT-testingv3' -- start"
+    - ssh -i .secure_files/sbt-landing-page-testing.pem ubuntu@15.237.180.126 "cd /home/ubuntu/stepbytech-v3 && git pull && npm install && npm run build && pm2 delete SBT-testingv3 && pm2 start npm --name 'SBT-testingv3' -- start"
     - "echo 'Connected to EC2 instance'"
   only:
     - testing
