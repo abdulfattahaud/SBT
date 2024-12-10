@@ -71,3 +71,6 @@
 .embla__slide {
   flex: 1 0 50%;
 }
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
