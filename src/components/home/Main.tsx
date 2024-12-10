@@ -1,5 +1,12 @@
+"use client";
 import Image from "next/image";
 import img from "/public/main-bg.png";
+import { textFadeIn, textFadeInPreset, textFadeUp } from "@/src/lib/animations";
+import { useEffect, useRef } from "react";
+import { split } from "@/src/lib/splitType";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/all";
+gsap.registerPlugin(ScrollTrigger);
 
 function Header() {
   return (
@@ -59,6 +66,36 @@ function Header() {
 }
 
 export default function Main() {
+  const wrapper = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const tl = gsap.timeline({
+      defaults: {
+        ease: (i) => 1 - Math.pow(1 - i, 4),
+      },
+      paused: true,
+    });
+    split(".home-main .header-text", "lines");
+    split(".home-main footer p", "lines");
+    tl.fromTo(
+      [".home-main .header-text .line", ".header-p", ".home-main .content .sbt-but", ".home-main footer p .line"],
+      {
+        opacity: 0,
+        filter: "blur(15px)",
+        y: 100,
+      },
+      {
+        filter: "blur(0px)",
+        duration: 1,
+        opacity: 1,
+        y: 0,
+        stagger: 0.07,
+      },
+    );
+
+    setTimeout(() => {
+      tl.play();
+    }, 2500);
+  }, []);
   return (
     <div className='home-main relative mx-[34px] my-[38px] flex min-h-[calc(100vh-76px)] w-auto flex-col overflow-hidden rounded-[34px] bg-black px-[70px] py-[30px] text-white'>
       <Header />
@@ -70,20 +107,20 @@ export default function Main() {
         placeholder='blur'
         className='pointer-events-none absolute left-0 top-0 z-[0] size-full select-none object-cover'
       />
-      <main className='relative z-[1] mx-[clamp(3.125rem,-9.3502rem+25.9901vw,22.8125rem)] my-auto flex w-auto flex-col items-center justify-center gap-4 text-center lg:mt-[20px]'>
+      <main className='content relative z-[1] mx-[clamp(3.125rem,-9.3502rem+25.9901vw,22.8125rem)] my-auto flex w-auto flex-col items-center justify-center gap-4 text-center lg:mt-[20px]'>
         <h1
-          className='text-[clamp(3.125rem,1.3428rem+3.7129vw,5.9375rem)] font-normal leading-[110%]'
-          style={{
-            background: "linear-gradient(91.16deg, #9795FF 1.74%, #FFFFFF 43.71%, #FFFFFF 61.62%, #BE9FFF 102.48%)",
-            WebkitTextFillColor: "transparent",
-            WebkitBackgroundClip: "text",
-            backgroundClip: "text",
-            color: "transparent",
-          }}
+          className='header-text text-[clamp(3.125rem,1.3428rem+3.7129vw,5.9375rem)] font-normal leading-[110%] text-white'
+          // style={{
+          //   background: "linear-gradient(91.16deg, #9795FF 1.74%, #FFFFFF 43.71%, #FFFFFF 61.62%, #BE9FFF 102.48%)",
+          //   WebkitTextFillColor: "transparent",
+          //   WebkitBackgroundClip: "text",
+          //   backgroundClip: "text",
+          //   color: "transparent",
+          // }}
         >
           StepbyTech Where Innovation Meets Execution
         </h1>
-        <p className='text-base'>Turning cutting-edge technology into impactful results for your business.</p>
+        <p className='header-p text-base'>Turning cutting-edge technology into impactful results for your business.</p>
         <button className='sbt-but bg-[#F1F1F1] text-black'>
           Get Started
           <svg
