@@ -26,7 +26,7 @@ const plusJakarta = localFont({
       weight: "500",
     },
     {
-      path: "../fonts/Plus_Jakarta_Sans/PlusJakartaSans-Semibold.ttf",
+      path: "../fonts/Plus_Jakarta_Sans/PlusJakartaSans-SemiBold.ttf",
       style: "normal",
       weight: "600",
     },
