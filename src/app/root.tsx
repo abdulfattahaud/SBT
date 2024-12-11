@@ -1,5 +1,5 @@
 "use client";
-import { FC, useEffect, useRef, useState } from "react";
+import { FC, useEffect, useState } from "react";
 import Loading from "../components/layout/Loading";
 import LocomotiveScroll from "locomotive-scroll";
 import Header from "../components/layout/Header";

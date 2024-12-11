@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useRef } from "react";
+import { useEffect } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/all";
 import Image from "next/image";
@@ -11,7 +11,7 @@ export default function About() {
   gsap.config({ force3D: true });
   function roll(targets: string | string[], vars: gsap.TweenVars, reverse?: boolean) {
     vars = vars || {};
-    vars.ease || (vars.ease = "none");
+    // vars.ease || (vars.ease = "none");
     const tl = gsap.timeline({
         repeat: -1,
         // onReverseComplete() {
@@ -20,7 +20,7 @@ export default function About() {
       }),
       elements: HTMLElement[] = gsap.utils.toArray(targets),
       clones = elements.map((el) => {
-        let clone = el.cloneNode(true);
+        const clone = el.cloneNode(true);
         el.parentNode!.appendChild(clone);
         return clone;
       }),
@@ -36,7 +36,7 @@ export default function About() {
     positionClones();
     elements.forEach((el, i) => tl.to([el, clones[i]], { xPercent: reverse ? 100 : -100, ...vars }, 0));
     window.addEventListener("resize", () => {
-      let time = tl.totalTime(); // record the current time
+      const time = tl.totalTime(); // record the current time
       tl.totalTime(0); // rewind and clear out the timeline
       positionClones(); // reposition
       tl.totalTime(time); // jump back to the proper time
