@@ -11,52 +11,54 @@ gsap.registerPlugin(ScrollTrigger);
 export default function About() {
   let direction = 1; // 1 = forward, -1 = backward scroll
   gsap.config({ force3D: true });
+  gsap.defaults({ ease: "none" });
   const lenis = useLenis();
-  function roll(targets: string | string[], vars: gsap.TweenVars, reverse?: boolean) {
+  function roll(targets: string, vars: gsap.TweenVars, reverse?: boolean) {
     vars = vars || {};
-    // vars.ease || (vars.ease = "none");
+
     const tl = gsap.timeline({
-        repeat: -1,
-      }),
-      elements: HTMLElement[] = gsap.utils.toArray(targets),
-      clones = elements.map((el) => {
-        const clone = el.cloneNode(true);
-        el.parentNode!.appendChild(clone);
-        return clone;
-      }),
-      positionClones = () =>
-        elements.forEach((el, i) =>
-          gsap.set(clones[i], {
-            position: "absolute",
-            overwrite: false,
-            top: el.offsetTop,
-            left: el.offsetLeft + (reverse ? -el.offsetWidth : el.offsetWidth),
-          }),
-        );
-    positionClones();
-    elements.forEach((el, i) => tl.to([el, clones[i]], { xPercent: reverse ? 100 : -100, ...vars }, 0));
+      repeat: -1,
+    });
+    const element: HTMLElement = document.querySelector(targets) as HTMLElement;
+    const prevClone = document.querySelectorAll(".clone");
+    if (prevClone.length > 0) return;
+    const clone = element.cloneNode(true) as HTMLElement;
+    clone.classList.add("clone");
+    element.parentNode!.appendChild(clone);
+
+    const positionClone = () => {
+      gsap.set(clone, {
+        position: "absolute",
+        overwrite: false,
+        top: element.offsetTop,
+        left: element.offsetLeft + (reverse ? -element.offsetWidth : element.offsetWidth),
+      });
+    };
+    positionClone();
+    tl.to([element, clone], { xPercent: reverse ? 100 : -100, ...vars }, 0);
     window.addEventListener("resize", () => {
       const time = tl.totalTime(); // record the current time
       tl.totalTime(0); // rewind and clear out the timeline
-      positionClones(); // reposition
+      positionClone(); // reposition
       tl.totalTime(time); // jump back to the proper time
     });
     return tl;
   }
 
   useEffect(() => {
-    const roll1 = roll(".text-row .slider-container h1", { duration: 18 }),
-      roll2 = roll(".rollingText02", { duration: 10 }, true);
+    const roll1 = roll(".text-row .slider-container .dis-wrap", { duration: 18 });
     if (!lenis) return;
     const callback = (e: any) => {
       if (e.direction !== direction) {
         direction *= -1;
-        gsap.to([roll1, roll2], { timeScale: direction, overwrite: true });
+        gsap.to([roll1], { timeScale: direction, overwrite: true });
       }
     };
     lenis?.on("scroll", callback);
     return () => {
       lenis.off("scroll", callback);
+      // remove the html clones
+      document.querySelectorAll(".text-row .slider-container .clone").forEach((el) => el.remove());
     };
   }, []);
 
@@ -72,16 +74,18 @@ export default function About() {
         height={900}
         className='pointer-events-none absolute left-0 top-0 size-full select-none object-cover'
       />
-      <header className='relative flex whitespace-nowrap text-[clamp(7.5rem,4.3317rem+6.6007vw,12.5rem)] font-extralight'>
+      <header className='absolute flex whitespace-nowrap text-[clamp(7.5rem,4.3317rem+6.6007vw,12.5rem)] font-extralight'>
         <div
           // Use framer motion instead of this
           // data-scroll
           // data-scroll-speed='.2'
           // data-scroll-direction='horizontal'
           // data-scroll-position='top'
-          className='slider-container absolute top-0'
+          className='slider-container relative flex w-full'
         >
-          <h1>Discover the Minds Behind the Innovation </h1>
+          <div className='dis-wrap flex'>
+            <h1>Discover the Minds Behind the Innovation </h1>
+          </div>
           {/* <h1 ref={secondText} className='absolute left-[100%] top-0'>
             Discover the Minds Behind the Innovation
           </h1> */}
@@ -108,18 +112,21 @@ export default function About() {
             className='gradient-box absolute left-[-440px] top-[clamp(9.375rem,1.4583rem+16.4931vw,21.25rem)] z-[-1] h-[280px] w-[640px] bg-[#504CFF99]'
             style={{
               filter: "blur(80px)",
+              WebkitFilter: "blur(80px)",
             }}
           ></div>
           <div
             className='gradient-box absolute bottom-0 right-0 z-[-1] h-[280px] w-[640px] bg-[#854CFF99]'
             style={{
               filter: "blur(80px)",
+              WebkitFilter: "blur(80px)",
             }}
           ></div>
           <div
             className='gradient-box absolute bottom-[600px] right-0 z-[-1] h-[280px] w-[640px] bg-[#854CFF99]'
             style={{
               filter: "blur(80px)",
+              WebkitFilter: "blur(80px)",
             }}
           ></div>
           <div className='flex flex-col gap-8'>
@@ -224,6 +231,7 @@ export default function About() {
                 className='gradient-box absolute bottom-[-84px] right-[-364px] z-[1] h-[280px] w-[640px] bg-[#854CFF99]'
                 style={{
                   filter: "blur(80px)",
+                  WebkitFilter: "blur(80px)",
                 }}
               ></div>
             </div>
@@ -262,6 +270,7 @@ export default function About() {
                 className='gradient-box absolute bottom-[-230px] left-[-210px] z-[1] h-[280px] w-[640px] bg-[#854CFF99]'
                 style={{
                   filter: "blur(80px)",
+                  WebkitFilter: "blur(80px)",
                 }}
               ></div>
             </div>
