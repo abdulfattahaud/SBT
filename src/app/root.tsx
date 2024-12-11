@@ -3,12 +3,16 @@ import { FC, useEffect, useState } from "react";
 import Loading from "../components/layout/Loading";
 import LocomotiveScroll from "locomotive-scroll";
 import Header from "../components/layout/Header";
-
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useStore } from "../lib/store";
+gsap.registerPlugin(ScrollTrigger);
 interface RootProps {
   children: React.ReactNode;
 }
 const Root: FC<RootProps> = ({ children }) => {
   const [fontsLoaded, setFontsLoaded] = useState(false);
+  const { setScroll } = useStore();
   useEffect(() => {
     const loadFonts = async () => {
       const font1 = document.fonts.load('16px "plusJakarta"');
@@ -25,7 +29,11 @@ const Root: FC<RootProps> = ({ children }) => {
         duration: 0.8,
         easing: (i) => 1 - Math.pow(1 - i, 4),
       },
+      // scrollCallback: (instance) => {
+      //   ScrollTrigger.update();
+      // },
     });
+    setScroll(scroll);
     // scroll.on("scroll", () => ScrollTrigger.update());
 
     // ScrollTrigger.scrollerProxy('[data-scroll-container]', {

@@ -4,19 +4,18 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/all";
 import Image from "next/image";
 import ProjectsSlider from "./ProjectsSlider";
+import { useStore } from "@/src/lib/store";
 gsap.registerPlugin(ScrollTrigger);
 
 export default function About() {
   let direction = 1; // 1 = forward, -1 = backward scroll
+  const { scroll } = useStore();
   gsap.config({ force3D: true });
   function roll(targets: string | string[], vars: gsap.TweenVars, reverse?: boolean) {
     vars = vars || {};
     // vars.ease || (vars.ease = "none");
     const tl = gsap.timeline({
         repeat: -1,
-        // onReverseComplete() {
-        //   this.totalTime(this.rawTime() + this.duration() * 10); // otherwise when the playhead gets back to the beginning, it'd stop. So push the playhead forward 10 iterations (it could be any number)
-        // },
       }),
       elements: HTMLElement[] = gsap.utils.toArray(targets),
       clones = elements.map((el) => {
@@ -47,16 +46,22 @@ export default function About() {
   useEffect(() => {
     const roll1 = roll(".text-row .slider-container h1", { duration: 18 }),
       roll2 = roll(".rollingText02", { duration: 10 }, true);
-    ScrollTrigger.create({
-      trigger: document.querySelector("body"),
-      onUpdate(self) {
-        if (self.direction !== direction) {
-          direction *= -1;
-          gsap.to([roll1, roll2], { timeScale: direction, overwrite: true });
-        }
-      },
-    });
+
+    // ScrollTrigger.create({
+    //   onUpdate(self) {
+    //     if (self.direction !== direction) {
+    //       direction *= -1;
+    //       gsap.to([roll1, roll2], { timeScale: direction, overwrite: true });
+    //     }
+    //   },
+    // });
   }, []);
+
+  useEffect(() => {
+    // scroll!._onScrollToBind = () => {
+    //   console.log("test");
+    // };
+  }, [scroll]);
 
   return (
     <div
@@ -71,13 +76,7 @@ export default function About() {
         className='pointer-events-none absolute left-0 top-0 size-full select-none object-cover'
       />
       <header className='relative flex whitespace-nowrap text-[clamp(7.5rem,4.3317rem+6.6007vw,12.5rem)] font-extralight'>
-        <div
-          data-scroll=''
-          data-scroll-direction='horizontal'
-          data-scroll-speed={10}
-          data-scroll-position='top'
-          className='slider-container absolute top-0'
-        >
+        <div data-scroll data-scroll-speed='.2' className='slider-container absolute top-0'>
           <h1>Discover the Minds Behind the Innovation </h1>
           {/* <h1 ref={secondText} className='absolute left-[100%] top-0'>
             Discover the Minds Behind the Innovation
