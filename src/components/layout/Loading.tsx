@@ -4,6 +4,7 @@ import { gsap } from "gsap";
 
 export default function Loading() {
   useEffect(() => {
+    gsap.config({ force3D: true });
     const tl = gsap.timeline();
     tl.set("html", {
       cursor: "wait",

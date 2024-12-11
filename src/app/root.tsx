@@ -1,16 +1,14 @@
 "use client";
-import ReactLenis from "lenis/react";
 import { FC, useEffect, useRef, useState } from "react";
 import Loading from "../components/layout/Loading";
-import { LocomotiveScrollProvider } from "react-locomotive-scroll";
+import LocomotiveScroll from "locomotive-scroll";
+import Header from "../components/layout/Header";
 
 interface RootProps {
   children: React.ReactNode;
 }
 const Root: FC<RootProps> = ({ children }) => {
   const [fontsLoaded, setFontsLoaded] = useState(false);
-  const contRef = useRef<HTMLDivElement>(null);
-
   useEffect(() => {
     const loadFonts = async () => {
       const font1 = document.fonts.load('16px "plusJakarta"');
@@ -19,6 +17,16 @@ const Root: FC<RootProps> = ({ children }) => {
     };
 
     loadFonts();
+  }, []);
+
+  useEffect(() => {
+    const scroll = new LocomotiveScroll({
+      lenisOptions: {
+        duration: 0.8,
+        easing: (i) => 1 - Math.pow(1 - i, 4),
+      },
+    });
+    console.log(scroll);
   }, []);
   if (!fontsLoaded) {
     return (
@@ -32,25 +40,9 @@ const Root: FC<RootProps> = ({ children }) => {
   }
   return (
     <div>
-      {/* <ReactLenis
-        root
-        options={{
-          duration: 0.8,
-          easing: (i) => 1 - Math.pow(1 - i, 4),
-        }}
-      > */}
-      {/* <LocomotiveScrollProvider
-        containerRef={contRef}
-        options={{
-          smooth: false,
-        }}
-      > */}
-      <div ref={contRef}>
-        <Loading />
-        {children}
-      </div>
-      {/* </LocomotiveScrollProvider> */}
-      {/* </ReactLenis> */}
+      <Loading />
+      <Header />
+      {children}
     </div>
   );
 };

@@ -8,15 +8,15 @@ gsap.registerPlugin(ScrollTrigger);
 
 export default function About() {
   let direction = 1; // 1 = forward, -1 = backward scroll
-
+  gsap.config({ force3D: true });
   function roll(targets: string | string[], vars: gsap.TweenVars, reverse?: boolean) {
     vars = vars || {};
     vars.ease || (vars.ease = "none");
     const tl = gsap.timeline({
         repeat: -1,
-        onReverseComplete() {
-          this.totalTime(this.rawTime() + this.duration() * 10); // otherwise when the playhead gets back to the beginning, it'd stop. So push the playhead forward 10 iterations (it could be any number)
-        },
+        // onReverseComplete() {
+        //   this.totalTime(this.rawTime() + this.duration() * 10); // otherwise when the playhead gets back to the beginning, it'd stop. So push the playhead forward 10 iterations (it could be any number)
+        // },
       }),
       elements: HTMLElement[] = gsap.utils.toArray(targets),
       clones = elements.map((el) => {
@@ -60,14 +60,14 @@ export default function About() {
 
   return (
     <div
-      className='text-row relative px-[40px]'
+      className='text-row relative inline-block px-[40px]'
       // ref={wrapper}
     >
       <Image
         src='/about-circles.svg'
         alt=''
         width={1900}
-        height={1200}
+        height={900}
         className='pointer-events-none absolute left-0 top-0 size-full select-none object-cover'
       />
       <header className='relative flex whitespace-nowrap text-[clamp(7.5rem,4.3317rem+6.6007vw,12.5rem)] font-extralight'>

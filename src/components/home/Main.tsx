@@ -67,6 +67,7 @@ function Header() {
 export default function Main() {
   // const wrapper = useRef<HTMLDivElement>(null);
   useEffect(() => {
+    gsap.config({ force3D: true });
     const tl = gsap.timeline({
       defaults: {
         ease: (i) => 1 - Math.pow(1 - i, 4),

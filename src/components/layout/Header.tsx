@@ -8,6 +8,7 @@ import { ScrollTrigger } from "gsap/all";
 gsap.registerPlugin(ScrollTrigger);
 
 export default function Header() {
+  gsap.config({ force3D: true });
   const menuIn = () => {
     const tl = gsap.timeline();
     tl.set("html", {
@@ -147,7 +148,7 @@ export default function Header() {
         pointerEvents: "none",
         // opacity: 0,
       });
-    const main: HTMLElement = document.querySelector(".main")!;
+    const main: HTMLElement = document.querySelector("body")!;
     ScrollTrigger.create({
       start: "top -30%",
       markers: false,

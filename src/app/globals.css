@@ -6,6 +6,13 @@
   @apply flex items-center gap-3.5 rounded-[30px] px-6 py-3 text-base;
 }
 
+* {
+  /* safari animation performance issues */
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  /* -webkit-transform: translate3d(0, 0, 0); */
+}
+
 @layer base {
   :root {
     --background: 0 0% 100%;
@@ -72,10 +79,18 @@
   flex: 1 0 50%;
 }
 
-.main .menu-open {
+.menu-open {
   transform: scale(0);
   transition: transform 0.3s;
 }
-.main.scrolled .menu-open {
+.scrolled .menu-open {
   transform: scale(1);
+}
+
+html.has-smooth-scroll,
+html.has-smooth-scroll body {
+  overflow: hidden;
+}
+#scroller {
+  overflow-y: hidden !important;
 }
