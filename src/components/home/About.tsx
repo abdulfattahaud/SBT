@@ -71,7 +71,13 @@ export default function About() {
         className='pointer-events-none absolute left-0 top-0 size-full select-none object-cover'
       />
       <header className='relative flex whitespace-nowrap text-[clamp(7.5rem,4.3317rem+6.6007vw,12.5rem)] font-extralight'>
-        <div className='slider-container absolute top-0'>
+        <div
+          data-scroll=''
+          data-scroll-direction='horizontal'
+          data-scroll-speed={10}
+          data-scroll-position='top'
+          className='slider-container absolute top-0'
+        >
           <h1>Discover the Minds Behind the Innovation </h1>
           {/* <h1 ref={secondText} className='absolute left-[100%] top-0'>
             Discover the Minds Behind the Innovation
