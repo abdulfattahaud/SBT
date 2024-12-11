@@ -1,7 +1,9 @@
 "use client";
 import Image from "next/image";
-
+import { gsap } from "gsap";
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/src/components/ui/carousel";
+import { useEffect, useRef, useState } from "react";
+import { split } from "@/src/lib/splitType";
 
 interface SliderItem {
   title: string;
@@ -50,11 +52,74 @@ const sliderData: SliderItem[] = [
 ];
 
 const SliderCard = ({ title, index, des, image }: SliderItem) => {
+  const tl = gsap.timeline({ defaults: { ease: "power4.inOut" } });
+  const [played, setPlayed] = useState(false);
+  const contentBoxRef = useRef<HTMLDivElement>(null);
+
+  const showText = () => {
+    if (played) {
+      tl.fromTo(
+        contentBoxRef.current!.querySelectorAll(".hidden-text p .line"),
+        {
+          opacity: 1,
+          y: "0%",
+        },
+        {
+          y: "-100%",
+          opacity: 0,
+          duration: 0.25,
+          stagger: 0.05,
+        },
+      ).to(
+        contentBoxRef.current!.querySelector("img"),
+        {
+          scale: 1,
+          opacity: 1,
+          duration: 0.5,
+          filter: "blur(0px)",
+        },
+        "-=0.5",
+      );
+      setPlayed(false);
+      return;
+    } else {
+      tl.to(contentBoxRef.current!.querySelector("img"), {
+        scale: 0.85,
+        opacity: 0.3,
+        filter: "blur(10px)",
+      }).fromTo(
+        contentBoxRef.current!.querySelectorAll(".hidden-text p .line"),
+        {
+          y: "100%",
+          opacity: 0,
+        },
+        {
+          y: "0%",
+          opacity: 1,
+          duration: 0.4,
+          stagger: 0.05,
+        },
+        "-=0.4",
+      );
+      setPlayed(true);
+      return;
+    }
+  };
+  useEffect(() => {
+    split(".hidden-text p", "lines");
+    if (!contentBoxRef.current) return;
+    gsap.set(contentBoxRef.current.querySelector(".hidden-text p .line"), {
+      opacity: 0,
+    });
+  }, [contentBoxRef.current]);
   return (
     <div className='flex h-auto w-full flex-col gap-[32px] rounded-[56px] bg-[#DAC8FF8F] p-[30px] even:mt-[50px] even:bg-[#FECDFF52] sm:p-[clamp(1.5rem,0.8333rem+1.3889vw,2.5rem)]'>
       <header className='flex items-center justify-between'>
         <h4 className='text-[clamp(2.5rem,1.8333rem+1.3889vw,3.5rem)] font-black leading-[128%]'>{index}</h4>
-        <div className='flex h-[clamp(2.625rem,1.375rem+2.6042vw,4.5rem)] w-[clamp(3.625rem,2.375rem+2.6042vw,5.5rem)] items-center justify-center rounded-[50px] bg-white'>
+        <button
+          onClick={() => showText()}
+          className='flex h-[clamp(2.625rem,1.375rem+2.6042vw,4.5rem)] w-[clamp(3.625rem,2.375rem+2.6042vw,5.5rem)] items-center justify-center rounded-[50px] bg-white'
+        >
           <svg
             className='size-[clamp(0.75rem,0.5833rem+0.3472vw,1rem)]'
             width='16'
@@ -68,19 +133,31 @@ const SliderCard = ({ title, index, des, image }: SliderItem) => {
               fill='black'
             />
           </svg>
-        </div>
+        </button>
       </header>
       <div className='flex flex-col gap-2'>
         <h3 className='text-[clamp(1.25rem,1.0833rem+0.3472vw,1.5rem)] font-bold uppercase leading-[133%]'>{title}</h3>
         <p className='text-[clamp(1rem,0.8333rem+0.3472vw,1.25rem)] font-normal uppercase leading-[140%]'>{des}</p>
       </div>
-      <Image
-        src={image.src}
-        width={520}
-        height={390}
-        alt={image.alt}
-        className='h-[390px] w-auto rounded-[32px] object-cover'
-      />
+      <div className='content-box relative' ref={contentBoxRef}>
+        <Image
+          src={image.src}
+          width={520}
+          height={390}
+          alt={image.alt}
+          className='h-[390px] w-auto rounded-[32px] object-cover'
+        />
+        <div className='hidden-text absolute left-0 top-0'>
+          <p className='font-base leading-[162%] text-white *:opacity-0'>
+            We specialize in IT solutions like Web Design, UI/UX Design, Branding, and App DevelopmentWe specialize in
+            IT solutions like Web Design, UI/UX Design, Branding, and App DevelopmentWe specialize in IT solutions like
+            Web Design, UI/UX Design, Branding, and App DevelopmentWe specialize in IT solutions like Web Design, UI/UX
+            Design, Branding, and App DevelopmentWe specialize in IT solutions like Web Design, UI/UX Design, Branding,
+            and App DevelopmentWe specialize in IT solutions like Web Design, UI/UX Design, Branding, and App
+            Development
+          </p>
+        </div>
+      </div>
     </div>
   );
 };
