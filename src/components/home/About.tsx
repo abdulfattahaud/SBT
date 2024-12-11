@@ -7,43 +7,57 @@ import ProjectsSlider from "./ProjectsSlider";
 gsap.registerPlugin(ScrollTrigger);
 
 export default function About() {
-  const firstText = useRef<HTMLHeadingElement>(null);
-  const secondText = useRef<HTMLHeadingElement>(null);
-  //   const wrapper = useRef<HTMLDivElement>(null);
-  let xPercent = 0;
-  let direction = 1;
+  let direction = 1; // 1 = forward, -1 = backward scroll
 
-  const animation = () => {
-    if (firstText.current !== null || secondText.current !== null) {
-      if (xPercent <= -100) {
-        xPercent = 0;
-      }
-      if (xPercent > 0) {
-        xPercent = -100;
-      }
-      gsap.set(firstText.current, { xPercent: xPercent });
-      gsap.set(secondText.current, { xPercent: xPercent });
-    }
-
-    xPercent += 0.025 * direction;
-    requestAnimationFrame(animation);
-  };
+  function roll(targets: string | string[], vars: gsap.TweenVars, reverse?: boolean) {
+    vars = vars || {};
+    vars.ease || (vars.ease = "none");
+    const tl = gsap.timeline({
+        repeat: -1,
+        onReverseComplete() {
+          this.totalTime(this.rawTime() + this.duration() * 10); // otherwise when the playhead gets back to the beginning, it'd stop. So push the playhead forward 10 iterations (it could be any number)
+        },
+      }),
+      elements: HTMLElement[] = gsap.utils.toArray(targets),
+      clones = elements.map((el) => {
+        let clone = el.cloneNode(true);
+        el.parentNode!.appendChild(clone);
+        return clone;
+      }),
+      positionClones = () =>
+        elements.forEach((el, i) =>
+          gsap.set(clones[i], {
+            position: "absolute",
+            overwrite: false,
+            top: el.offsetTop,
+            left: el.offsetLeft + (reverse ? -el.offsetWidth : el.offsetWidth),
+          }),
+        );
+    positionClones();
+    elements.forEach((el, i) => tl.to([el, clones[i]], { xPercent: reverse ? 100 : -100, ...vars }, 0));
+    window.addEventListener("resize", () => {
+      let time = tl.totalTime(); // record the current time
+      tl.totalTime(0); // rewind and clear out the timeline
+      positionClones(); // reposition
+      tl.totalTime(time); // jump back to the proper time
+    });
+    return tl;
+  }
 
   useEffect(() => {
-    requestAnimationFrame(animation);
-    gsap.to(".slider-container", {
-      scrollTrigger: {
-        trigger: document.documentElement,
-        start: "0",
-        end: window.innerHeight,
-        scrub: 0.25,
-        onUpdate: (self) => {
-          direction = self.direction * -1;
-        },
+    const roll1 = roll(".text-row .slider-container h1", { duration: 18 }),
+      roll2 = roll(".rollingText02", { duration: 10 }, true);
+    ScrollTrigger.create({
+      trigger: document.querySelector("body"),
+      onUpdate(self) {
+        if (self.direction !== direction) {
+          direction *= -1;
+          gsap.to([roll1, roll2], { timeScale: direction, overwrite: true });
+        }
       },
-      x: "-=300",
     });
   }, []);
+
   return (
     <div
       className='text-row relative px-[40px]'
@@ -58,10 +72,10 @@ export default function About() {
       />
       <header className='relative flex whitespace-nowrap text-[clamp(7.5rem,4.3317rem+6.6007vw,12.5rem)] font-extralight'>
         <div className='slider-container absolute top-0'>
-          <h1 ref={firstText}>Discover the Minds Behind the Innovation </h1>
-          <h1 ref={secondText} className='absolute left-[100%] top-0'>
+          <h1>Discover the Minds Behind the Innovation </h1>
+          {/* <h1 ref={secondText} className='absolute left-[100%] top-0'>
             Discover the Minds Behind the Innovation
-          </h1>
+          </h1> */}
         </div>
       </header>
       <div className='mb-[130px] mt-[clamp(21.875rem,17.9146rem+8.2508vw,28.125rem)] flex flex-col items-center justify-center gap-5 text-center'>

@@ -71,6 +71,11 @@
 .embla__slide {
   flex: 1 0 50%;
 }
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+
+.main .menu-open {
+  transform: scale(0);
+  transition: transform 0.3s;
+}
+.main.scrolled .menu-open {
+  transform: scale(1);
+}

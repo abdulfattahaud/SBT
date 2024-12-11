@@ -128,7 +128,6 @@ export default function Header() {
   };
   useEffect(() => {
     const tl = gsap.timeline();
-    const scaleTl = gsap.timeline();
     tl.set(".award-section", {
       clipPath: "polygon(0% 0%, 0% 0%, 100% 0%, 100% 0%)",
     })
@@ -148,20 +147,16 @@ export default function Header() {
         pointerEvents: "none",
         // opacity: 0,
       });
-
-    scaleTl.to(".menu-open", {
-      scale: 1,
-      duration: 0.25,
-      ease: "power1.inOut",
-    });
-
+    const main: HTMLElement = document.querySelector(".main")!;
     ScrollTrigger.create({
-      trigger: ".text-row",
-      start: "top top",
-      end: "bottom bottom",
+      start: "top -30%",
       markers: false,
-      animation: scaleTl,
-      toggleActions: "play none play reverse",
+      onUpdate: () => {
+        main.classList.add("scrolled");
+      },
+      onLeaveBack: () => {
+        main.classList.remove("scrolled");
+      },
     });
   }, []);
   return (
