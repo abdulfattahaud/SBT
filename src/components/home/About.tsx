@@ -8,45 +8,44 @@ import { useStore } from "@/src/lib/store";
 gsap.registerPlugin(ScrollTrigger);
 
 export default function About() {
-  let direction = 1; // 1 = forward, -1 = backward scroll
+  // let direction = 1; // 1 = forward, -1 = backward scroll
   const { scroll } = useStore();
   gsap.config({ force3D: true });
-  function roll(targets: string | string[], vars: gsap.TweenVars, reverse?: boolean) {
-    vars = vars || {};
-    // vars.ease || (vars.ease = "none");
-    const tl = gsap.timeline({
-        repeat: -1,
-      }),
-      elements: HTMLElement[] = gsap.utils.toArray(targets),
-      clones = elements.map((el) => {
-        const clone = el.cloneNode(true);
-        el.parentNode!.appendChild(clone);
-        return clone;
-      }),
-      positionClones = () =>
-        elements.forEach((el, i) =>
-          gsap.set(clones[i], {
-            position: "absolute",
-            overwrite: false,
-            top: el.offsetTop,
-            left: el.offsetLeft + (reverse ? -el.offsetWidth : el.offsetWidth),
-          }),
-        );
-    positionClones();
-    elements.forEach((el, i) => tl.to([el, clones[i]], { xPercent: reverse ? 100 : -100, ...vars }, 0));
-    window.addEventListener("resize", () => {
-      const time = tl.totalTime(); // record the current time
-      tl.totalTime(0); // rewind and clear out the timeline
-      positionClones(); // reposition
-      tl.totalTime(time); // jump back to the proper time
-    });
-    return tl;
-  }
+  // function roll(targets: string | string[], vars: gsap.TweenVars, reverse?: boolean) {
+  //   vars = vars || {};
+  //   // vars.ease || (vars.ease = "none");
+  //   const tl = gsap.timeline({
+  //       repeat: -1,
+  //     }),
+  //     elements: HTMLElement[] = gsap.utils.toArray(targets),
+  //     clones = elements.map((el) => {
+  //       const clone = el.cloneNode(true);
+  //       el.parentNode!.appendChild(clone);
+  //       return clone;
+  //     }),
+  //     positionClones = () =>
+  //       elements.forEach((el, i) =>
+  //         gsap.set(clones[i], {
+  //           position: "absolute",
+  //           overwrite: false,
+  //           top: el.offsetTop,
+  //           left: el.offsetLeft + (reverse ? -el.offsetWidth : el.offsetWidth),
+  //         }),
+  //       );
+  //   positionClones();
+  //   elements.forEach((el, i) => tl.to([el, clones[i]], { xPercent: reverse ? 100 : -100, ...vars }, 0));
+  //   window.addEventListener("resize", () => {
+  //     const time = tl.totalTime(); // record the current time
+  //     tl.totalTime(0); // rewind and clear out the timeline
+  //     positionClones(); // reposition
+  //     tl.totalTime(time); // jump back to the proper time
+  //   });
+  //   return tl;
+  // }
 
   useEffect(() => {
-    const roll1 = roll(".text-row .slider-container h1", { duration: 18 }),
-      roll2 = roll(".rollingText02", { duration: 10 }, true);
-
+    // const roll1 = roll(".text-row .slider-container h1", { duration: 18 }),
+    //   roll2 = roll(".rollingText02", { duration: 10 }, true);
     // ScrollTrigger.create({
     //   onUpdate(self) {
     //     if (self.direction !== direction) {
