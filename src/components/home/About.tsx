@@ -5,6 +5,7 @@ import { ScrollTrigger } from "gsap/all";
 import Image from "next/image";
 import ProjectsSlider from "./ProjectsSlider";
 import { useLenis } from "@studio-freight/react-lenis";
+import { split } from "@/src/lib/splitType";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -60,6 +61,93 @@ export default function About() {
     // Without it it's not working because lenis not defined yet
   }, []);
 
+  useEffect(() => {
+    const titleTextTl = gsap.timeline({
+      defaults: {
+        ease: (i) => 1 - Math.pow(1 - i, 4),
+      },
+    });
+    const desTl = gsap.timeline({
+      defaults: {
+        ease: (i) => 1 - Math.pow(1 - i, 4),
+      },
+      // paused: true,
+    });
+    split(".title-text h2", "words");
+    split(".title-text p", "words");
+    split("p.des", "lines");
+    gsap.set("p.des .line", { y: "100%", opacity: 0 });
+    gsap.set([".title-text h2", ".title-text p"], {
+      perspective: 800,
+      transformStyle: "preserve-3d",
+    });
+    titleTextTl
+      .fromTo(
+        ".title-text h2 .word",
+        {
+          opacity: 0,
+          filter: "blur(15px)",
+          z: -200,
+        },
+        {
+          filter: "blur(0px)",
+          duration: 1,
+          opacity: 1,
+          z: 0,
+          stagger: 0.07,
+        },
+      )
+      .fromTo(
+        ".title-text p .word",
+        {
+          opacity: 0,
+          filter: "blur(15px)",
+          z: -200,
+        },
+        {
+          filter: "blur(0px)",
+          duration: 1,
+          opacity: 1,
+          z: 0,
+          stagger: 0.07,
+        },
+        "-=1",
+      );
+
+    desTl.fromTo(
+      "p.des .line",
+      {
+        opacity: 0,
+        filter: "blur(15px)",
+        z: -200,
+        y: 20,
+      },
+      {
+        filter: "blur(0px)",
+        // duration: 1,
+        opacity: 1,
+        z: 0,
+        y: 0,
+        stagger: 0.1,
+      },
+    );
+
+    ScrollTrigger.create({
+      trigger: ".title-text",
+      markers: false,
+      start: "top 50%",
+      animation: titleTextTl,
+      // toggleActions: "play reverse play reverse",
+    });
+    ScrollTrigger.create({
+      trigger: "p.des",
+      markers: false,
+      start: "top 50%",
+      animation: desTl,
+      // toggleActions: "play reverse play reverse",
+    });
+  }, []);
+
   return (
     <div
       className='text-row relative inline-block px-[40px]'
@@ -89,13 +177,13 @@ export default function About() {
           </h1> */}
         </div>
       </header>
-      <div className='mb-[130px] mt-[clamp(21.875rem,17.9146rem+8.2508vw,28.125rem)] flex flex-col items-center justify-center gap-5 text-center'>
+      <div className='title-text mb-[130px] mt-[clamp(21.875rem,17.9146rem+8.2508vw,28.125rem)] flex flex-col items-center justify-center gap-5 text-center'>
         <h2 className='text-[clamp(4.375rem,3.1869rem+2.4752vw,6.25rem)] font-normal leading-[93%]'>Who we Are ?</h2>
         <p className='text-[clamp(1.125rem,0.8874rem+0.495vw,1.5rem)] leading-[116%]'>
           Innovators driving impactful solutions through technology and creativity.
         </p>
       </div>
-      <p className='mx-auto mb-[150px] text-center text-[clamp(1.5rem,-0.2049rem+3.5519vw,3.125rem)] font-extralight leading-[100%] text-[#00000099] sm:max-w-[73%] xl:text-[50px]'>
+      <p className='des mx-auto mb-[150px] text-center text-[clamp(1.5rem,-0.2049rem+3.5519vw,3.125rem)] font-extralight leading-[100%] text-[#00000099] sm:max-w-[73%] xl:text-[50px]'>
         At Step by Tech, our mission is to empower businesses by delivering innovative, reliable, and scalable
         technology solutions. We strive to transform ideas into impactful realities, leveraging cutting-edge
         advancements to drive growth, efficiency, and success across industries. Through collaboration and creativity,
