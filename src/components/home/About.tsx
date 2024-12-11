@@ -37,10 +37,10 @@ export default function About() {
     positionClone();
     tl.to([element, clone], { xPercent: reverse ? 100 : -100, ...vars }, 0);
     window.addEventListener("resize", () => {
-      const time = tl.totalTime(); // record the current time
-      tl.totalTime(0); // rewind and clear out the timeline
-      positionClone(); // reposition
-      tl.totalTime(time); // jump back to the proper time
+      const time = tl.totalTime();
+      tl.totalTime(0);
+      positionClone();
+      tl.totalTime(time);
     });
     return tl;
   }
@@ -48,18 +48,16 @@ export default function About() {
   useEffect(() => {
     const roll1 = roll(".text-row .slider-container .dis-wrap", { duration: 18 });
     if (!lenis) return;
-    const callback = (e: any) => {
+
+    lenis?.on("scroll", (e: any) => {
       if (e.direction !== direction) {
         direction *= -1;
         gsap.to([roll1], { timeScale: direction, overwrite: true });
       }
-    };
-    lenis?.on("scroll", callback);
-    return () => {
-      lenis.off("scroll", callback);
-      // remove the html clones
-      document.querySelectorAll(".text-row .slider-container .clone").forEach((el) => el.remove());
-    };
+    });
+    // TypeError: Cannot read properties of undefined (reading '_gsap')
+    // }, [lenis]);
+    // Without it it's not working because lenis not defined yet
   }, []);
 
   return (
