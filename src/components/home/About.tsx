@@ -6,6 +6,7 @@ import Image from "next/image";
 import ProjectsSlider from "./ProjectsSlider";
 import { useLenis } from "@studio-freight/react-lenis";
 import { split } from "@/src/lib/splitType";
+import { TargetElement } from "split-type";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -46,75 +47,69 @@ export default function About() {
     return tl;
   }
 
-  useEffect(() => {
-    const roll1 = roll(".text-row .slider-container .dis-wrap", { duration: 18 });
-    if (!lenis) return;
-
-    lenis?.on("scroll", (e: any) => {
-      if (e.direction !== direction) {
-        direction *= -1;
-        gsap.to([roll1], { timeScale: direction, overwrite: true });
-      }
+  const titleTl = () => {
+    split(".title-text h2", "words");
+    split(".title-text p", "words");
+    gsap.set([".title-text h2", ".title-text p"], {
+      perspective: 800,
+      transformStyle: "preserve-3d",
     });
-    // TypeError: Cannot read properties of undefined (reading '_gsap')
-    // }, [lenis]);
-    // Without it it's not working because lenis not defined yet
-  }, []);
-
-  useEffect(() => {
-    const titleTextTl = gsap.timeline({
+    const tl = gsap.timeline({
       defaults: {
         ease: (i) => 1 - Math.pow(1 - i, 4),
       },
     });
-    const desTl = gsap.timeline({
+    tl.fromTo(
+      ".title-text h2 .word",
+      {
+        opacity: 0,
+        filter: "blur(15px)",
+        z: -200,
+      },
+      {
+        filter: "blur(0px)",
+        duration: 1,
+        opacity: 1,
+        z: 0,
+        stagger: 0.07,
+      },
+    ).fromTo(
+      ".title-text p .word",
+      {
+        opacity: 0,
+        filter: "blur(15px)",
+        z: -200,
+      },
+      {
+        filter: "blur(0px)",
+        duration: 1,
+        opacity: 1,
+        z: 0,
+        stagger: 0.07,
+      },
+      "-=1",
+    );
+
+    ScrollTrigger.create({
+      trigger: ".title-text",
+      markers: false,
+      start: "top 50%",
+      animation: tl,
+      // toggleActions: "play reverse play reverse",
+    });
+  };
+
+  const desTl = () => {
+    const tl = gsap.timeline({
       defaults: {
         ease: (i) => 1 - Math.pow(1 - i, 4),
       },
       // paused: true,
     });
-    split(".title-text h2", "words");
-    split(".title-text p", "words");
+
     split("p.des", "lines");
     gsap.set("p.des .line", { y: "100%", opacity: 0 });
-    gsap.set([".title-text h2", ".title-text p"], {
-      perspective: 800,
-      transformStyle: "preserve-3d",
-    });
-    titleTextTl
-      .fromTo(
-        ".title-text h2 .word",
-        {
-          opacity: 0,
-          filter: "blur(15px)",
-          z: -200,
-        },
-        {
-          filter: "blur(0px)",
-          duration: 1,
-          opacity: 1,
-          z: 0,
-          stagger: 0.07,
-        },
-      )
-      .fromTo(
-        ".title-text p .word",
-        {
-          opacity: 0,
-          filter: "blur(15px)",
-          z: -200,
-        },
-        {
-          filter: "blur(0px)",
-          duration: 1,
-          opacity: 1,
-          z: 0,
-          stagger: 0.07,
-        },
-        "-=1",
-      );
-
-    desTl.fromTo(
+    tl.fromTo(
       "p.des .line",
       {
         opacity: 0,
@@ -133,24 +128,104 @@ export default function About() {
     );
 
     ScrollTrigger.create({
-      trigger: ".title-text",
-      markers: false,
-      start: "top 50%",
-      animation: titleTextTl,
-      // toggleActions: "play reverse play reverse",
-    });
-    ScrollTrigger.create({
       trigger: "p.des",
       markers: false,
       start: "top 50%",
-      animation: desTl,
+      animation: tl,
       // toggleActions: "play reverse play reverse",
     });
+  };
+
+  const fadeIn = (items: TargetElement[], target: string | HTMLElement, splitType: any) => {
+    // split(".company .header-1 h3", "words");
+    // split(".company .header-1 p", "words");
+    const elements = gsap.utils.toArray(items);
+    elements.forEach((element, i) => {
+      split(items[i], splitType);
+    });
+    const tl = gsap.timeline({
+      defaults: {
+        ease: (i) => 1 - Math.pow(1 - i, 4),
+        duration: 1.25,
+      },
+    });
+    console.log(items);
+
+    const modifiedItems = items.map((item) => `${item} .${splitType.slice(0, -1)}`);
+
+    tl.fromTo(
+      modifiedItems,
+      {
+        opacity: 0,
+        filter: "blur(15px)",
+        z: -200,
+        y: 20,
+      },
+      {
+        filter: "blur(0px)",
+        opacity: 1,
+        z: 0,
+        y: 0,
+        stagger: 0.05,
+      },
+    );
+
+    ScrollTrigger.create({
+      trigger: target,
+      markers: false,
+      start: "top 50%",
+      animation: tl,
+      // toggleActions: "play reverse play reverse
+    });
+  };
+
+  useEffect(() => {
+    const roll1 = roll(".text-row .slider-container .dis-wrap", { duration: 18 });
+    if (!lenis) return;
+
+    lenis?.on("scroll", (e: any) => {
+      if (e.direction !== direction) {
+        direction *= -1;
+        gsap.to([roll1], { timeScale: direction, overwrite: true });
+      }
+    });
+    // TypeError: Cannot read properties of undefined (reading '_gsap')
+    // }, [lenis]);
+    // Without it it's not working because lenis not defined yet
+  }, []);
+
+  useEffect(() => {
+    const colBoxes = document.querySelectorAll(".col-box");
+    titleTl();
+    desTl();
+    fadeIn([".company .header-1 h3", ".company .header-1 p"], ".company .header-1", "words");
+    fadeIn([".company .header-2 h3", ".company .header-2 p"], ".company .header-2", "words");
+    fadeIn(
+      [".col-box:nth-child(1) .text-wrapper h4", ".col-box:nth-child(1) .text-wrapper p"],
+      ".col-box:nth-child(1)",
+      "words",
+    );
+    fadeIn(
+      [".col-box:nth-child(2) .text-wrapper h4", ".col-box:nth-child(2) .text-wrapper p"],
+      ".col-box:nth-child(2)",
+      "words",
+    );
+    fadeIn(
+      [".col-box:nth-child(3) .text-wrapper h4", ".col-box:nth-child(3) .text-wrapper p"],
+      ".col-box:nth-child(3)",
+      "words",
+    );
+    fadeIn(
+      [".col-box:nth-child(4) .text-wrapper h4", ".col-box:nth-child(4) .text-wrapper p"],
+      ".col-box:nth-child(4)",
+      "words",
+    );
+    fadeIn([".bottom-text"], ".bottom-text", "lines");
   }, []);
 
   return (
     <div
-      className='text-row relative inline-block px-[40px]'
+      className='text-row relative inline-block w-full px-[40px]'
       // ref={wrapper}
     >
       <Image
@@ -191,13 +266,28 @@ export default function About() {
       </p>
       <div
         //  className="mx-[50px] md:p-[80px] p-[40px] lg:p-[120px] md:mx-[100px] lg:mx-[260px]"
-        className='relative mx-auto mb-[50px] max-w-[1440px]'
+        className='company relative mx-auto mb-[50px] max-w-[1440px]'
       >
         <div className='relative mb-[150px] overflow-hidden p-[40px] pb-[20px] md:p-[80px] md:pb-[30px] lg:p-[120px] lg:pb-[50px]'>
-          <div className='gradient-box absolute left-[-440px] top-[clamp(9.375rem,1.4583rem+16.4931vw,21.25rem)] z-[-1] h-[280px] w-[640px] bg-[#504CFF99] blur-[80px] filter'></div>
-          <div className='gradient-box absolute bottom-0 right-0 z-[-1] h-[280px] w-[640px] bg-[#854CFF99] blur-[80px] filter'></div>
-          <div className='gradient-box absolute bottom-[600px] right-0 z-[-1] h-[280px] w-[640px] bg-[#854CFF99] blur-[80px] filter'></div>
-          <div className='flex flex-col gap-8'>
+          <div
+            className='gradient-box absolute left-[-440px] top-[clamp(9.375rem,1.4583rem+16.4931vw,21.25rem)] z-[-1] h-[280px] w-[640px] bg-[#504CFF99] blur-[80px] filter'
+            style={{
+              transform: "translate3d(0px, 0px, 0px)",
+            }}
+          ></div>
+          <div
+            className='gradient-box absolute bottom-0 right-0 z-[-1] h-[280px] w-[640px] bg-[#854CFF99] blur-[80px] filter'
+            style={{
+              transform: "translate3d(0px, 0px, 0px)",
+            }}
+          ></div>
+          <div
+            className='gradient-box absolute bottom-[600px] right-0 z-[-1] h-[280px] w-[640px] bg-[#854CFF99] blur-[80px] filter'
+            style={{
+              transform: "translate3d(0px, 0px, 0px)",
+            }}
+          ></div>
+          <div className='header-1 flex flex-col gap-8'>
             <h3 className='text-[clamp(2.125rem,0.7083rem+2.9514vw,4.25rem)] leading-[110%]'>
               Company that empower your
               <br className='hidden sm:block' /> business to thrive in the future.
@@ -210,7 +300,7 @@ export default function About() {
             <div className='curve-line absolute bottom-0 right-[-46px] h-[264px] w-[62px] rounded-r-[48px] border-4 border-[#854CFF] border-l-transparent md:right-[-52px]'></div>
             <div className='curve-line absolute left-[-55px] top-0 h-[550px] w-[62px] rounded-l-[48px] border-4 border-[#854CFF] border-r-transparent md:left-[-52px]'></div>
           </div>
-          <div className='mb-[140px] flex flex-col gap-8'>
+          <div className='header-2 mb-[140px] flex flex-col gap-8'>
             <h3 className='text-[clamp(2.125rem,0.7083rem+2.9514vw,4.25rem)] leading-[110%]'>
               Let’s work together
               <br className='hidden sm:block' /> with our us
@@ -232,10 +322,10 @@ export default function About() {
             </div>
           </div>
           <div className='grid grid-cols-7 grid-rows-2 gap-6'>
-            <div className='relative col-span-7 overflow-hidden rounded-[24px] bg-[#504CFF] px-[32px] py-[40px] text-white sm:col-span-4'>
+            <div className='col-box relative col-span-7 overflow-hidden rounded-[24px] bg-[#504CFF] px-[32px] py-[40px] text-white sm:col-span-4'>
               <div className='flex flex-col lg:max-w-[44%]'>
                 <Image src='/globe.svg' alt='Globe icon' width={60} height={60} className='mb-[24px] size-[60px]' />
-                <div className='flex flex-col gap-4'>
+                <div className='text-wrapper flex flex-col gap-4'>
                   <h4 className='text-[clamp(1.625rem,1.375rem+0.5208vw,2rem)] leading-[125%]'>Website Dev</h4>
                   <p className='text-base leading-[150%]'>
                     help you to build website company that is modern, user friendly, good CEO, and Clean design
@@ -264,10 +354,10 @@ export default function About() {
                 className='pointer-events-none absolute bottom-[-24px] right-[-130px] h-[340px] w-[460px] select-none'
               />
             </div>
-            <div className='relative col-span-7 overflow-hidden rounded-[24px] bg-[#151515] px-[32px] py-[40px] text-white sm:col-span-3'>
+            <div className='col-box relative col-span-7 overflow-hidden rounded-[24px] bg-[#151515] px-[32px] py-[40px] text-white sm:col-span-3'>
               <div className='relative z-[2] flex flex-col lg:max-w-[53%]'>
                 <Image src='/pen.svg' alt='Pen' width={60} height={60} className='mb-[24px] size-[60px]' />
-                <div className='flex flex-col gap-4'>
+                <div className='text-wrapper flex flex-col gap-4'>
                   <h4 className='text-[clamp(1.625rem,1.375rem+0.5208vw,2rem)] leading-[125%]'>UI/UX Design</h4>
                   <p className='text-base leading-[150%]'>
                     help you to build website company that is modern, user friendly, good CEO, and Clean design
@@ -295,12 +385,17 @@ export default function About() {
                 height={380}
                 className='pointer-events-none absolute bottom-[-70px] right-[-40px] z-[2] h-[380px] w-[220px] select-none'
               />
-              <div className='gradient-box absolute bottom-[-84px] right-[-364px] z-[1] h-[280px] w-[640px] bg-[#854CFF99] blur-[80px] filter'></div>
+              <div
+                className='gradient-box absolute bottom-[-84px] right-[-364px] z-[1] h-[280px] w-[640px] bg-[#854CFF99] blur-[80px] filter'
+                style={{
+                  transform: "translate3d(0px, 0px, 0px)",
+                }}
+              ></div>
             </div>
-            <div className='relative col-span-7 overflow-hidden rounded-[24px] bg-[#151515] px-[32px] py-[40px] text-white sm:col-span-3'>
+            <div className='col-box relative col-span-7 overflow-hidden rounded-[24px] bg-[#151515] px-[32px] py-[40px] text-white sm:col-span-3'>
               <div className='relative z-[2] flex flex-col lg:max-w-[61%]'>
                 <Image src='/sale.svg' alt='Sale' width={60} height={60} className='mb-[24px] size-[60px]' />
-                <div className='flex flex-col gap-4'>
+                <div className='text-wrapper flex flex-col gap-4'>
                   <h4 className='text-[clamp(1.625rem,1.375rem+0.5208vw,2rem)] leading-[125%]'>Game Dev</h4>
                   <p className='text-base leading-[150%]'>
                     help you to build website company that is modern, user friendly, good CEO, and Clean design
@@ -328,12 +423,17 @@ export default function About() {
                 height={490}
                 className='pointer-events-none absolute bottom-[-150px] right-[-150px] z-[2] h-[490px] w-[490px] select-none'
               />
-              <div className='gradient-box absolute bottom-[-230px] left-[-210px] z-[1] h-[280px] w-[640px] bg-[#854CFF99] blur-[80px] filter'></div>
+              <div
+                className='gradient-box absolute bottom-[-230px] left-[-210px] z-[1] h-[280px] w-[640px] bg-[#854CFF99] blur-[80px] filter'
+                style={{
+                  transform: "translate3d(0px, 0px, 0px)",
+                }}
+              ></div>
             </div>
-            <div className='relative col-span-7 overflow-hidden rounded-[24px] bg-[#854CFF] px-[32px] py-[40px] text-white sm:col-span-4'>
+            <div className='col-box relative col-span-7 overflow-hidden rounded-[24px] bg-[#854CFF] px-[32px] py-[40px] text-white sm:col-span-4'>
               <div className='flex flex-col lg:max-w-[44%]'>
                 <Image src='/shope.svg' alt='Shope icon' width={60} height={60} className='mb-[24px] size-[60px]' />
-                <div className='flex flex-col gap-4'>
+                <div className='text-wrapper flex flex-col gap-4'>
                   <h4 className='text-[clamp(1.625rem,1.375rem+0.5208vw,2rem)] leading-[125%]'>Mobile Dev</h4>
                   <p className='text-base leading-[150%]'>
                     help you to build website company that is modern, user friendly, good CEO, and Clean design
@@ -364,7 +464,7 @@ export default function About() {
             </div>
           </div>
         </div>
-        <p className='mx-[clamp(1.25rem,-10.4167rem+24.3056vw,18.75rem)] text-[clamp(1.25rem,1rem+0.5208vw,1.625rem)] leading-[138%]'>
+        <p className='bottom-text mx-[clamp(1.25rem,-10.4167rem+24.3056vw,18.75rem)] text-[clamp(1.25rem,1rem+0.5208vw,1.625rem)] leading-[138%]'>
           At Step by Tech, we fuse creativity with technology to craft innovative solutions. Our expert team is
           committed to turning ideas into impactful products that drive meaningful success.
         </p>
