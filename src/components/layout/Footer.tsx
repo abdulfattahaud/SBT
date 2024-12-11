@@ -81,7 +81,9 @@ export default function Footer() {
         <div className='flex items-end'>
           <ul className='flex flex-col gap-4 text-base'>
             <li className='flex items-end gap-[10px]'>
-              <Link href='/'>x</Link>
+              <Link href='/' className='!translate-y-0'>
+                x
+              </Link>
               <svg width='10' height='9' viewBox='0 0 10 9' fill='none' xmlns='http://www.w3.org/2000/svg'>
                 <path
                   d='M1.42383 8.0582L8.46303 1.01953M8.46303 1.01953L2.15564 1.01953M8.46303 1.01953V7.32692'
@@ -92,7 +94,9 @@ export default function Footer() {
               </svg>
             </li>
             <li className='flex items-end gap-[10px]'>
-              <Link href='/'>Instagram </Link>
+              <Link href='/' className='!translate-y-0'>
+                Instagram{" "}
+              </Link>
               <svg width='10' height='9' viewBox='0 0 10 9' fill='none' xmlns='http://www.w3.org/2000/svg'>
                 <path
                   d='M1.42383 8.0582L8.46303 1.01953M8.46303 1.01953L2.15564 1.01953M8.46303 1.01953V7.32692'
@@ -103,7 +107,9 @@ export default function Footer() {
               </svg>
             </li>
             <li className='flex items-end gap-[10px]'>
-              <Link href='/'>LinkedIn</Link>
+              <Link href='/' className='!translate-y-0'>
+                LinkedIn
+              </Link>
               <svg width='10' height='9' viewBox='0 0 10 9' fill='none' xmlns='http://www.w3.org/2000/svg'>
                 <path
                   d='M1.42383 8.0582L8.46303 1.01953M8.46303 1.01953L2.15564 1.01953M8.46303 1.01953V7.32692'

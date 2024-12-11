@@ -106,27 +106,9 @@ export default function About() {
         className='relative mx-auto mb-[50px] max-w-[1440px]'
       >
         <div className='relative mb-[150px] overflow-hidden p-[40px] pb-[20px] md:p-[80px] md:pb-[30px] lg:p-[120px] lg:pb-[50px]'>
-          <div
-            className='gradient-box absolute left-[-440px] top-[clamp(9.375rem,1.4583rem+16.4931vw,21.25rem)] z-[-1] h-[280px] w-[640px] bg-[#504CFF99]'
-            style={{
-              filter: "blur(80px)",
-              WebkitFilter: "blur(80px)",
-            }}
-          ></div>
-          <div
-            className='gradient-box absolute bottom-0 right-0 z-[-1] h-[280px] w-[640px] bg-[#854CFF99]'
-            style={{
-              filter: "blur(80px)",
-              WebkitFilter: "blur(80px)",
-            }}
-          ></div>
-          <div
-            className='gradient-box absolute bottom-[600px] right-0 z-[-1] h-[280px] w-[640px] bg-[#854CFF99]'
-            style={{
-              filter: "blur(80px)",
-              WebkitFilter: "blur(80px)",
-            }}
-          ></div>
+          <div className='gradient-box absolute left-[-440px] top-[clamp(9.375rem,1.4583rem+16.4931vw,21.25rem)] z-[-1] h-[280px] w-[640px] bg-[#504CFF99] blur-[80px] filter'></div>
+          <div className='gradient-box absolute bottom-0 right-0 z-[-1] h-[280px] w-[640px] bg-[#854CFF99] blur-[80px] filter'></div>
+          <div className='gradient-box absolute bottom-[600px] right-0 z-[-1] h-[280px] w-[640px] bg-[#854CFF99] blur-[80px] filter'></div>
           <div className='flex flex-col gap-8'>
             <h3 className='text-[clamp(2.125rem,0.7083rem+2.9514vw,4.25rem)] leading-[110%]'>
               Company that empower your
@@ -225,13 +207,7 @@ export default function About() {
                 height={380}
                 className='pointer-events-none absolute bottom-[-70px] right-[-40px] z-[2] h-[380px] w-[220px] select-none'
               />
-              <div
-                className='gradient-box absolute bottom-[-84px] right-[-364px] z-[1] h-[280px] w-[640px] bg-[#854CFF99]'
-                style={{
-                  filter: "blur(80px)",
-                  WebkitFilter: "blur(80px)",
-                }}
-              ></div>
+              <div className='gradient-box absolute bottom-[-84px] right-[-364px] z-[1] h-[280px] w-[640px] bg-[#854CFF99] blur-[80px] filter'></div>
             </div>
             <div className='relative col-span-7 overflow-hidden rounded-[24px] bg-[#151515] px-[32px] py-[40px] text-white sm:col-span-3'>
               <div className='relative z-[2] flex flex-col lg:max-w-[61%]'>
@@ -264,13 +240,7 @@ export default function About() {
                 height={490}
                 className='pointer-events-none absolute bottom-[-150px] right-[-150px] z-[2] h-[490px] w-[490px] select-none'
               />
-              <div
-                className='gradient-box absolute bottom-[-230px] left-[-210px] z-[1] h-[280px] w-[640px] bg-[#854CFF99]'
-                style={{
-                  filter: "blur(80px)",
-                  WebkitFilter: "blur(80px)",
-                }}
-              ></div>
+              <div className='gradient-box absolute bottom-[-230px] left-[-210px] z-[1] h-[280px] w-[640px] bg-[#854CFF99] blur-[80px] filter'></div>
             </div>
             <div className='relative col-span-7 overflow-hidden rounded-[24px] bg-[#854CFF] px-[32px] py-[40px] text-white sm:col-span-4'>
               <div className='flex flex-col lg:max-w-[44%]'>
