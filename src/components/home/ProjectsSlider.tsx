@@ -174,10 +174,10 @@ export default function ProjectsSlider() {
           height={1400}
           className='absolute left-0 top-0 z-[-1] h-full w-full object-contain'
         />
-        <div className='line relative z-0 mb-[250px] h-[4px] w-full bg-[#854CFF]'>
+        {/* <div className='line relative z-0 mb-[250px] h-[4px] w-full bg-[#854CFF]'>
           <div className='curve-line absolute bottom-0 right-[-46px] h-[264px] w-[62px] rounded-br-[48px] border-4 border-[#854CFF] border-l-transparent md:right-[-52px]'></div>
           <div className='curve-line absolute left-[clamp(-2.25rem,-1.4583rem+-1.6493vw,-3.4375rem)] top-0 h-[550px] w-[54px] rounded-l-[48px] border-4 border-[#854CFF] border-r-transparent md:left-[-52px]'></div>
-        </div>
+        </div> */}
         <Carousel>
           <CarouselContent>
             {sliderData.map((item, index) => (

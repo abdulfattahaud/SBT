@@ -179,6 +179,52 @@ export default function About() {
     fadeIn([".bottom-text"], ".bottom-text", "lines");
   }, []);
 
+  useEffect(() => {
+    const tl = gsap.timeline();
+    tl.to(".curve-line-1", {
+      clipPath: "polygon(94% 0%, 100% 0%, 100% 33%, 94% 33%)",
+      ease: "none",
+    })
+      .to(".curve-line-1", {
+        clipPath: "polygon(0% 0%, 100% 0%, 100% 33%, 0% 33%)",
+        ease: "none",
+      })
+      .to(".curve-line-1", {
+        clipPath: "polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)",
+        ease: "none",
+      });
+    ScrollTrigger.create({
+      trigger: ".curve-line-1",
+      start: "top 60%",
+      end: "bottom 60%",
+      markers: false,
+      scrub: true,
+      once: true,
+      animation: tl,
+    });
+    tl.to(".curve-line-2", {
+      clipPath: "polygon(94% 0%, 100% 0%, 100% 24%, 94% 24%)",
+      ease: "none",
+    })
+      .to(".curve-line-2", {
+        clipPath: "polygon(0% 0%, 100% 0%, 100% 24%, 0% 24%)",
+        ease: "none",
+      })
+      .to(".curve-line-2", {
+        clipPath: "polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)",
+        ease: "none",
+      });
+    ScrollTrigger.create({
+      trigger: ".curve-line-2",
+      start: "top 60%",
+      end: "bottom 60%",
+      markers: false,
+      scrub: true,
+      once: true,
+      animation: tl,
+    });
+  }, []);
+
   return (
     <div
       className='text-row relative inline-block w-full px-[40px]'
@@ -244,7 +290,7 @@ export default function About() {
               transform: "translate3d(0px, 0px, 0px)",
             }}
           ></div>
-          <div className='header-1 flex flex-col gap-8'>
+          <div className='header-1 mb-[150px] flex flex-col gap-8'>
             <h3 className='text-[clamp(2.125rem,0.7083rem+2.9514vw,4.25rem)] leading-[110%]'>
               Company that empower your
               <br className='hidden sm:block' /> business to thrive in the future.
@@ -253,9 +299,15 @@ export default function About() {
               We specialize in IT solutions like Web Design, UI/UX Design, Branding, and App Development
             </p>
           </div>
-          <div className='line relative mx-[5%] mb-[64px] mt-[75px] h-[4px] w-[90%] bg-[#854CFF] md:mx-0 md:w-full'>
-            <div className='curve-line absolute bottom-0 right-[-46px] h-[264px] w-[62px] rounded-r-[48px] border-4 border-[#854CFF] border-l-transparent md:right-[-52px]'></div>
-            <div className='curve-line absolute left-[-55px] top-0 h-[550px] w-[62px] rounded-l-[48px] border-4 border-[#854CFF] border-r-transparent md:left-[-52px]'></div>
+          <div
+            className='curve-line-1 absolute left-[20px] top-[clamp(0rem,-6.6667rem+13.8889vw,10rem)] flex w-[calc(100%-40px)] flex-col md:left-[40px] md:w-[calc(100%-80px)] lg:left-[80px] lg:w-[calc(100%-120px)]'
+            style={{
+              clipPath: "polygon(100% 0, 100% 0, 100% 0, 100% 0)",
+            }}
+          >
+            <div className='curve-line bottom-0 right-[-46px] ml-auto h-[264px] w-[62px] rounded-r-[48px] border-4 border-[#854CFF] border-l-transparent md:right-[-52px]'></div>
+            <div className='line relative ml-[60px] mt-[-4px] h-[4px] w-[calc(100%-120px)] bg-[#854CFF] md:ml-[40px] md:w-[calc(100%-80px)] lg:ml-[56px] lg:w-[calc(100%-114px)]'></div>
+            <div className='curve-line left-[-55px] top-0 mt-[-4px] h-[550px] w-[62px] rounded-l-[48px] border-4 border-[#854CFF] border-r-transparent md:left-[-52px]'></div>
           </div>
           <div className='header-2 mb-[140px] flex flex-col gap-8'>
             <h3 className='text-[clamp(2.125rem,0.7083rem+2.9514vw,4.25rem)] leading-[110%]'>
@@ -425,6 +477,16 @@ export default function About() {
           At Step by Tech, we fuse creativity with technology to craft innovative solutions. Our expert team is
           committed to turning ideas into impactful products that drive meaningful success.
         </p>
+        <div
+          className='curve-line-2 absolute bottom-[-640px] left-[20px] flex w-[calc(100%-40px)] flex-col md:left-[40px] md:w-[calc(100%-80px)] lg:left-[80px] lg:w-[calc(100%-120px)]'
+          style={{
+            clipPath: "polygon(100% 0, 100% 0, 100% 0, 100% 0)",
+          }}
+        >
+          <div className='curve-line bottom-0 right-[-46px] ml-auto h-[144px] w-[62px] rounded-br-[48px] border-4 border-[#854CFF] border-l-transparent border-t-transparent md:right-[-52px]'></div>
+          <div className='line relative ml-[60px] mt-[-4px] h-[4px] w-[calc(100%-120px)] bg-[#854CFF] md:ml-[40px] md:w-[calc(100%-80px)] lg:ml-[56px] lg:w-[calc(100%-114px)]'></div>
+          <div className='curve-line left-[-55px] top-0 mt-[-4px] h-[550px] w-[62px] rounded-l-[48px] border-4 border-[#854CFF] border-r-transparent md:left-[-52px]'></div>
+        </div>
       </div>
       <ProjectsSlider />
     </div>
