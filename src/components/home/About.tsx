@@ -228,7 +228,7 @@ export default function About() {
       // ref={wrapper}
     >
       <Image
-        src='/about-circles.svg'
+        src='/about-circles.png'
         alt=''
         width={1900}
         height={900}

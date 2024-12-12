@@ -8,8 +8,8 @@
 
 * {
   /* safari animation performance issues */
-  -webkit-backface-visibility: hidden;
-  backface-visibility: hidden;
+  /* -webkit-backface-visibility: hidden;
+  backface-visibility: hidden; */
   /* -webkit-transform: translate3d(0, 0, 0); */
 }
 

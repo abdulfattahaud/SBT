@@ -57,6 +57,7 @@ const SliderCard = ({ title, index, des, image }: SliderItem) => {
   const contentBoxRef = useRef<HTMLDivElement>(null);
 
   const showText = () => {
+    gsap.config({ force3D: true });
     if (played) {
       tl.fromTo(
         contentBoxRef.current!.querySelectorAll(".hidden-text p .line"),
@@ -67,8 +68,8 @@ const SliderCard = ({ title, index, des, image }: SliderItem) => {
         {
           y: "-100%",
           opacity: 0,
-          duration: 0.25,
-          stagger: 0.05,
+          duration: 0.5,
+          // stagger: 0.025,
         },
       ).to(
         contentBoxRef.current!.querySelector("img"),
@@ -97,7 +98,7 @@ const SliderCard = ({ title, index, des, image }: SliderItem) => {
           y: "0%",
           opacity: 1,
           duration: 0.4,
-          stagger: 0.05,
+          stagger: 0.025,
         },
         "-=0.4",
       );
