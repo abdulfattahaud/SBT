@@ -1,6 +1,5 @@
 "use client";
 import { fadeIn } from "@/src/lib/animations";
-import { split } from "@/src/lib/splitType";
 import Image from "next/image";
 import { useEffect } from "react";
 import { gsap } from "gsap";

@@ -2,34 +2,34 @@
 import { fadeIn } from "@/src/lib/animations";
 import Image from "next/image";
 import { useEffect } from "react";
-import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/src/components/ui/carousel";
+// import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/src/components/ui/carousel";
 
-const testimonials = [
-  {
-    img: {
-      src: "/testimonials/2.png",
-      alt: "",
-    },
-    des: "Step by Tech exceeded our expectations! Their team delivered a sleek, user-friendly website that has transformed our online presence. Their professionalism and creativity made the entire process seamless",
-    name: "Sarah L., Mark Media Marketing Manager",
-  },
-  {
-    img: {
-      src: "/testimonials/2.png",
-      alt: "",
-    },
-    des: "Step by Tech exceeded our expectations! Their team delivered a sleek, user-friendly website that has transformed our online presence. Their professionalism and creativity made the entire process seamless",
-    name: "Sarah L., Mark Media Marketing Manager",
-  },
-  {
-    img: {
-      src: "/testimonials/2.png",
-      alt: "",
-    },
-    des: "Step by Tech exceeded our expectations! Their team delivered a sleek, user-friendly website that has transformed our online presence. Their professionalism and creativity made the entire process seamless",
-    name: "Sarah L., Mark Media Marketing Manager",
-  },
-];
+// const testimonials = [
+//   {
+//     img: {
+//       src: "/testimonials/2.png",
+//       alt: "",
+//     },
+//     des: "Step by Tech exceeded our expectations! Their team delivered a sleek, user-friendly website that has transformed our online presence. Their professionalism and creativity made the entire process seamless",
+//     name: "Sarah L., Mark Media Marketing Manager",
+//   },
+//   {
+//     img: {
+//       src: "/testimonials/2.png",
+//       alt: "",
+//     },
+//     des: "Step by Tech exceeded our expectations! Their team delivered a sleek, user-friendly website that has transformed our online presence. Their professionalism and creativity made the entire process seamless",
+//     name: "Sarah L., Mark Media Marketing Manager",
+//   },
+//   {
+//     img: {
+//       src: "/testimonials/2.png",
+//       alt: "",
+//     },
+//     des: "Step by Tech exceeded our expectations! Their team delivered a sleek, user-friendly website that has transformed our online presence. Their professionalism and creativity made the entire process seamless",
+//     name: "Sarah L., Mark Media Marketing Manager",
+//   },
+// ];
 
 export default function Testimonials() {
   useEffect(() => {
