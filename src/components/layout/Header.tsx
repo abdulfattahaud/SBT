@@ -2,7 +2,6 @@
 // import Image from "next/image";
 import { gsap } from "gsap";
 import Image from "next/image";
-import Link from "next/link";
 import { useEffect } from "react";
 import { ScrollTrigger } from "gsap/all";
 import { useLenis } from "lenis/react";
