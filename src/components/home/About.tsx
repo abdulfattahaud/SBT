@@ -181,6 +181,7 @@ export default function About() {
 
   useEffect(() => {
     const tl = gsap.timeline();
+    const tl2 = gsap.timeline();
     tl.to(".curve-line-1", {
       clipPath: "polygon(94% 0%, 100% 0%, 100% 33%, 94% 33%)",
       ease: "none",
@@ -202,10 +203,11 @@ export default function About() {
       once: true,
       animation: tl,
     });
-    tl.to(".curve-line-2", {
-      clipPath: "polygon(94% 0%, 100% 0%, 100% 24%, 94% 24%)",
-      ease: "none",
-    })
+    tl2
+      .to(".curve-line-2", {
+        clipPath: "polygon(94% 0%, 100% 0%, 100% 24%, 94% 24%)",
+        ease: "none",
+      })
       .to(".curve-line-2", {
         clipPath: "polygon(0% 0%, 100% 0%, 100% 24%, 0% 24%)",
         ease: "none",
@@ -221,7 +223,7 @@ export default function About() {
       markers: false,
       scrub: true,
       once: true,
-      animation: tl,
+      animation: tl2,
     });
   }, []);
 
@@ -480,7 +482,7 @@ export default function About() {
         <div
           className='curve-line-2 absolute bottom-[-640px] left-[20px] flex w-[calc(100%-40px)] flex-col md:left-[40px] md:w-[calc(100%-80px)] lg:left-[80px] lg:w-[calc(100%-120px)]'
           style={{
-            clipPath: "polygon(100% 0, 100% 0, 100% 0, 100% 0)",
+            clipPath: "polygon(94% 0%, 100% 0%, 100% 0%, 94% 0%)",
           }}
         >
           <div className='curve-line bottom-0 right-[-46px] ml-auto h-[144px] w-[62px] rounded-br-[48px] border-4 border-[#854CFF] border-l-transparent border-t-transparent md:right-[-52px]'></div>
