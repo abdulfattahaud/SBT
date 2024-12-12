@@ -1,6 +1,8 @@
 "use client";
 import Image from "next/image";
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/src/components/ui/carousel";
+import { useEffect } from "react";
+import { fadeIn } from "@/src/lib/animations";
 
 const SliderItem = ({ img }: { img: { src: string; alt: string } }) => {
   return (
@@ -11,10 +13,14 @@ const SliderItem = ({ img }: { img: { src: string; alt: string } }) => {
 };
 
 export default function Clients() {
+  useEffect(() => {
+    fadeIn([".clients-header h2"], ".clients-header", "words");
+    fadeIn([".clients-header p"], ".clients-header", "lines", { delay: 0.5, stagger: 0.1 });
+  }, []);
   return (
     <div className='mx-[20px] my-[190px] flex max-w-[1440px] sm:mx-[100px] lg:mx-auto'>
       <div className='mx-auto flex w-full max-w-[1200px] flex-col items-center gap-[75px] text-center'>
-        <header className='flex flex-col items-center gap-[50px]'>
+        <header className='clients-header flex flex-col items-center gap-[50px]'>
           <h2 className='text-[clamp(3.75rem,2.0833rem+3.4722vw,6.25rem)] leading-[93%]'>Our Client</h2>
           <p className='text-[clamp(1.3125rem,0.8542rem+0.9549vw,2rem)] leading-[120%]'>
             At Step by Tech, we proudly collaborate with clients across diverse industries, turning their ideas into

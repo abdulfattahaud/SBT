@@ -1,9 +1,43 @@
+"use client";
+import { fadeIn } from "@/src/lib/animations";
 import Image from "next/image";
+import { useEffect } from "react";
+import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/src/components/ui/carousel";
+
+const testimonials = [
+  {
+    img: {
+      src: "/testimonials/2.png",
+      alt: "",
+    },
+    des: "Step by Tech exceeded our expectations! Their team delivered a sleek, user-friendly website that has transformed our online presence. Their professionalism and creativity made the entire process seamless",
+    name: "Sarah L., Mark Media Marketing Manager",
+  },
+  {
+    img: {
+      src: "/testimonials/2.png",
+      alt: "",
+    },
+    des: "Step by Tech exceeded our expectations! Their team delivered a sleek, user-friendly website that has transformed our online presence. Their professionalism and creativity made the entire process seamless",
+    name: "Sarah L., Mark Media Marketing Manager",
+  },
+  {
+    img: {
+      src: "/testimonials/2.png",
+      alt: "",
+    },
+    des: "Step by Tech exceeded our expectations! Their team delivered a sleek, user-friendly website that has transformed our online presence. Their professionalism and creativity made the entire process seamless",
+    name: "Sarah L., Mark Media Marketing Manager",
+  },
+];
 
 export default function Testimonials() {
+  useEffect(() => {
+    fadeIn([".testimonial-header h1"], ".testimonial-header", "words");
+  }, []);
   return (
     <div className='mx-[20px] mb-[300px] flex max-w-[1400px] flex-col items-center pl-[200px] sm:mx-[50px] md:mx-[100px] lg:mx-auto'>
-      <header className='mb-[80px]'>
+      <header className='testimonial-header mb-[80px]'>
         <h1 className='text-[clamp(4.375rem,3.1869rem+2.4752vw,6.25rem)] leading-[93%]'>Testimonials</h1>
       </header>
       <div className='relative z-[1] grid h-[420px] max-w-[1000px] grid-cols-4 items-center gap-[64px] rounded-[60px] bg-[#6C2CC00D] pr-[46px]'>
@@ -46,6 +80,33 @@ export default function Testimonials() {
             Sarah L., Mark Media Marketing Manager
           </p>
         </div>
+        {/* <Carousel className='h-full w-full overflow-visible *:h-full *:overflow-visible'>
+          <CarouselContent className='flex h-full w-full overflow-visible'>
+            {testimonials.map((testimonial, index) => (
+              <CarouselItem key={index} className='mr-[300px]'>
+                <div className='grid h-full w-[120%] basis-full grid-cols-4 items-center'>
+                  <div className='img-wrapper relative size-[240px] max-w-full overflow-hidden rounded-[40px] bg-[#F2EFF4] leading-3'>
+                    <Image
+                      src={testimonial.img.src}
+                      alt={testimonial.img.alt}
+                      width={240}
+                      height={240}
+                      className='h-full w-full translate-x-[30px] translate-y-[30px] -rotate-45 object-cover object-top'
+                    />
+                  </div>
+                  <div className='col-span-3 flex flex-col gap-16'>
+                    <p className='text-[clamp(1rem,0.75rem+0.5208vw,1.375rem)] leading-[145%] text-[#292D34]'>
+                      {testimonial.des}
+                    </p>
+                    <p className='text-[clamp(1.25rem,1.25rem+0vw,1.25rem)] font-bold leading-[140%] text-[#292D34]'>
+                      {testimonial.name}
+                    </p>
+                  </div>
+                </div>
+              </CarouselItem>
+            ))}
+          </CarouselContent>
+        </Carousel> */}
       </div>
     </div>
   );

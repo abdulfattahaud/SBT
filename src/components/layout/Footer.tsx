@@ -1,6 +1,19 @@
+"use client";
+import { useLenis } from "lenis/react";
 import Link from "next/link";
 
 export default function Footer() {
+  const lenis = useLenis();
+  // const handleClick = () => {
+  //   lenis!.scrollTo(100, {
+  //     lerp: 0.1,
+  //     duration: 1,
+  //     easing: (t) => t,
+  //     onComplete: () => {
+  //       console.log("Complete!");
+  //     },
+  //   });
+  // };
   return (
     <footer className='mx-1 mb-1 flex h-[300px] flex-col justify-between bg-black p-6 text-white'>
       <div className='flex items-start justify-between'>
@@ -71,11 +84,19 @@ export default function Footer() {
             </defs>
           </svg>
         </div>
-        <div className='flex size-[40px] items-center justify-center rounded-full bg-white'>
+        <button
+          onClick={() =>
+            lenis?.scrollTo(0, {
+              duration: 1,
+              easing: (i) => 1 - Math.pow(1 - i, 4),
+            })
+          }
+          className='test flex size-[40px] items-center justify-center rounded-full bg-white'
+        >
           <svg width='15' height='16' viewBox='0 0 15 16' fill='none' xmlns='http://www.w3.org/2000/svg'>
             <path d='M7.5 16L7.5 2M7.5 2L1.5 8M7.5 2L13.5 8' stroke='#18191B' strokeWidth='1.5' />
           </svg>
-        </div>
+        </button>
       </div>
       <div className='grid grid-cols-[repeat(3,minmax(0,1fr))max-content] px-[20px] pb-[14px]'>
         <div className='flex items-end'>

@@ -4,7 +4,7 @@ import Loading from "../components/layout/Loading";
 import Header from "../components/layout/Header";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ReactLenis } from "@studio-freight/react-lenis";
+import { ReactLenis } from "lenis/react";
 
 gsap.registerPlugin(ScrollTrigger);
 interface RootProps {

@@ -3,7 +3,7 @@ import { gsap } from "gsap";
 import { TargetElement } from "split-type";
 import { split } from "./splitType";
 
-const fadeIn = (items: TargetElement[], target: string | HTMLElement, splitType: any) => {
+const fadeIn = (items: TargetElement[], target: string | HTMLElement, splitType: any, additionalProps?: any) => {
   const elements = gsap.utils.toArray(items);
   elements.forEach((element, i) => {
     split(items[i], splitType);
@@ -14,7 +14,6 @@ const fadeIn = (items: TargetElement[], target: string | HTMLElement, splitType:
       duration: 1.25,
     },
   });
-  console.log(items);
 
   const modifiedItems = items.map((item) => `${item} .${splitType.slice(0, -1)}`);
 
@@ -32,6 +31,7 @@ const fadeIn = (items: TargetElement[], target: string | HTMLElement, splitType:
       z: 0,
       y: 0,
       stagger: 0.07,
+      ...additionalProps,
     },
   );
 
