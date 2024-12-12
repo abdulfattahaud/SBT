@@ -195,7 +195,6 @@ export default function About() {
   }, []);
 
   useEffect(() => {
-    const colBoxes = document.querySelectorAll(".col-box");
     titleTl();
     desTl();
     fadeIn([".company .header-1 h3", ".company .header-1 p"], ".company .header-1", "words");
