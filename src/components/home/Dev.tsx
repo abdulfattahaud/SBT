@@ -1,9 +1,15 @@
+"use client";
+import { fadeIn } from "@/src/lib/animations";
 import Image from "next/image";
+import { useEffect } from "react";
 
 const Header = () => {
+  useEffect(() => {
+    fadeIn([".dev-header h1"], ".dev-header", "words");
+  }, []);
   return (
     <div className='relative z-[1] mb-[clamp(12.5rem,4.1667rem+17.3611vw,25rem)] px-[40px] sm:px-[80px] md:px-[160px]'>
-      <header className='flex items-start justify-between pt-[30px]'>
+      <header className='dev-header flex items-start justify-between pt-[30px]'>
         <h1 className='text-[clamp(3.75rem,1.75rem+4.1667vw,6.75rem)] leading-[120%] text-white'>
           {"{SMART}"}
           <br />
@@ -67,8 +73,11 @@ const Cards = () => {
 };
 
 const Text = () => {
+  useEffect(() => {
+    fadeIn([".dev-footer-text h3", ".dev-footer-text p"], ".dev-footer-text", "lines");
+  }, []);
   return (
-    <div className='mx-[20px] flex max-w-[900px] flex-col items-center gap-[clamp(1.5rem,0.4167rem+2.2569vw,3.125rem)] pb-[100px] pt-[34px] text-white sm:mx-[100px] lg:mx-auto'>
+    <div className='dev-footer-text mx-[20px] flex max-w-[900px] flex-col items-center gap-[clamp(1.5rem,0.4167rem+2.2569vw,3.125rem)] pb-[100px] pt-[34px] text-white sm:mx-[100px] lg:mx-auto'>
       <h3 className='text-[clamp(0.875rem,0.4583rem+0.8681vw,1.5rem)]'>Projects We’re Proud Of</h3>
       <p className='text-center text-[clamp(1rem,0.3333rem+1.3889vw,2rem)] leading-[118%]'>
         Explore the innovative solutions we’ve crafted across diverse industries. Each project reflects our commitment

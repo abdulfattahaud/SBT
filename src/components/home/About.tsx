@@ -6,7 +6,7 @@ import Image from "next/image";
 import ProjectsSlider from "./ProjectsSlider";
 import { useLenis } from "@studio-freight/react-lenis";
 import { split } from "@/src/lib/splitType";
-import { TargetElement } from "split-type";
+import { fadeIn } from "@/src/lib/animations";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -133,49 +133,6 @@ export default function About() {
       start: "top 50%",
       animation: tl,
       // toggleActions: "play reverse play reverse",
-    });
-  };
-
-  const fadeIn = (items: TargetElement[], target: string | HTMLElement, splitType: any) => {
-    // split(".company .header-1 h3", "words");
-    // split(".company .header-1 p", "words");
-    const elements = gsap.utils.toArray(items);
-    elements.forEach((element, i) => {
-      split(items[i], splitType);
-    });
-    const tl = gsap.timeline({
-      defaults: {
-        ease: (i) => 1 - Math.pow(1 - i, 4),
-        duration: 1.25,
-      },
-    });
-    console.log(items);
-
-    const modifiedItems = items.map((item) => `${item} .${splitType.slice(0, -1)}`);
-
-    tl.fromTo(
-      modifiedItems,
-      {
-        opacity: 0,
-        filter: "blur(15px)",
-        z: -200,
-        y: 20,
-      },
-      {
-        filter: "blur(0px)",
-        opacity: 1,
-        z: 0,
-        y: 0,
-        stagger: 0.05,
-      },
-    );
-
-    ScrollTrigger.create({
-      trigger: target,
-      markers: false,
-      start: "top 50%",
-      animation: tl,
-      // toggleActions: "play reverse play reverse
     });
   };
 

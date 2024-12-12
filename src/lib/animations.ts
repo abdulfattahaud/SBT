@@ -1,73 +1,46 @@
 import { ScrollTrigger } from "gsap/all";
 import { gsap } from "gsap";
+import { TargetElement } from "split-type";
+import { split } from "./splitType";
 
-const textFadeUp = async (e: unknown[], trigger: HTMLElement | null) => {
-  return new Promise((resolve) => {
-    const tl = gsap.timeline();
-    tl.fromTo(
-      e,
-      {
-        //   opacity: 0,
-        filter: "blur(10px)",
-        y: 100,
-      },
-      {
-        filter: "blur(0px)",
-        duration: 1,
-        //   opacity: 1,
-        y: 0,
-        stagger: 0.07,
-        ease: (i) => 1 - Math.pow(1 - i, 4),
-        onComplete: () => {
-          resolve(true);
-        },
-      },
-    );
-    ScrollTrigger.create({
-      trigger: trigger,
-      animation: tl,
-      start: "top 80%",
-      toggleActions: "play none none none",
-    });
+const fadeIn = (items: TargetElement[], target: string | HTMLElement, splitType: any) => {
+  const elements = gsap.utils.toArray(items);
+  elements.forEach((element, i) => {
+    split(items[i], splitType);
   });
-};
-
-const textFadeInPreset = (e: unknown[]) => {
-  gsap.set(e, {
-    transformOrigin: "center",
-    transformStyle: "preserve-3d",
-    perspective: 500,
-    filter: "blur(10px)",
-    z: -100,
-    opacity: 0,
+  const tl = gsap.timeline({
+    defaults: {
+      ease: (i) => 1 - Math.pow(1 - i, 4),
+      duration: 1.25,
+    },
   });
-};
+  console.log(items);
 
-const textFadeIn = (e: unknown[], trigger: HTMLElement | null) => {
-  const tl = gsap.timeline();
+  const modifiedItems = items.map((item) => `${item} .${splitType.slice(0, -1)}`);
 
   tl.fromTo(
-    e,
+    modifiedItems,
     {
-      //   opacity: 0,
-      filter: "blur(10px)",
-      z: -100,
+      opacity: 0,
+      filter: "blur(15px)",
+      z: -200,
+      y: 40,
     },
     {
       filter: "blur(0px)",
-      duration: 1,
       opacity: 1,
       z: 0,
+      y: 0,
       stagger: 0.07,
-      ease: (i) => 1 - Math.pow(1 - i, 4),
     },
   );
+
   ScrollTrigger.create({
-    trigger: trigger,
+    trigger: target,
+    markers: false,
+    start: "top 50%",
     animation: tl,
-    start: "top 80%",
-    toggleActions: "play none none none",
+    // toggleActions: "play reverse play reverse
   });
 };
-
-export { textFadeUp, textFadeIn, textFadeInPreset };
+export { fadeIn };
