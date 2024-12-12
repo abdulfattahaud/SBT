@@ -5,10 +5,13 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect } from "react";
 import { ScrollTrigger } from "gsap/all";
+import { useLenis } from "lenis/react";
 gsap.registerPlugin(ScrollTrigger);
 
 export default function Header() {
   gsap.config({ force3D: true });
+  const lenis = useLenis();
+
   const menuIn = () => {
     const tl = gsap.timeline();
     tl.set("html", {
@@ -51,7 +54,7 @@ export default function Header() {
         "start+=0.5",
       )
       .to(
-        "li a",
+        "li span",
         {
           yPercent: 0,
           ease: "expo.out",
@@ -97,7 +100,7 @@ export default function Header() {
         "start",
       )
       .to(
-        "li a",
+        "li span",
         {
           yPercent: -100,
           ease: "expo.in",
@@ -127,6 +130,18 @@ export default function Header() {
         "start+=0.25",
       );
   };
+
+  const scrollTo = (id: string | number) => {
+    menuOut();
+    setTimeout(() => {
+      lenis?.scrollTo(id, {
+        lerp: 0.1,
+        duration: 1,
+        easing: (i) => 1 - Math.pow(1 - i, 4),
+      });
+    }, 1000);
+  };
+
   useEffect(() => {
     const tl = gsap.timeline();
     tl.set(".award-section", {
@@ -138,7 +153,7 @@ export default function Header() {
       .set(".text-head", {
         clipPath: "polygon(0% 0%, 0% 100%, 0% 100%, 0% 0%)",
       })
-      .set("li a", {
+      .set("li span", {
         yPercent: -100,
       })
       .set(".close-but", {
@@ -213,25 +228,17 @@ export default function Header() {
               <span className='h-[1px] w-[85px] bg-black'></span>
             </div>
             <ul className='flex cursor-pointer flex-col gap-4 text-[clamp(2.5rem,1.5rem+2.0833vw,4rem)] font-light leading-[100%]'>
-              <li className='overflow-hidden leading-[100%]'>
-                <Link className='block leading-[100%]' href='/'>
-                  Home
-                </Link>
+              <li onClick={() => scrollTo(0)} className='overflow-hidden leading-[100%]'>
+                <span className='block leading-[100%]'>Home</span>
               </li>
-              <li className='overflow-hidden leading-[100%]'>
-                <Link className='block leading-[100%]' href='/'>
-                  About Us
-                </Link>
+              <li onClick={() => scrollTo("#about-us")} className='overflow-hidden leading-[100%]'>
+                <span className='block leading-[100%]'>About Us</span>
               </li>
-              <li className='overflow-hidden leading-[100%]'>
-                <Link className='block leading-[100%]' href='/'>
-                  Services
-                </Link>
+              <li onClick={() => scrollTo("#services")} className='overflow-hidden leading-[100%]'>
+                <span className='block leading-[100%]'>Services</span>
               </li>
-              <li className='overflow-hidden leading-[100%]'>
-                <Link className='block leading-[100%]' href='/'>
-                  Work
-                </Link>
+              <li onClick={() => scrollTo("#work")} className='overflow-hidden leading-[100%]'>
+                <span className='block leading-[100%]'>Work</span>
               </li>
             </ul>
           </div>

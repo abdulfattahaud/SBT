@@ -62,7 +62,10 @@ export default function Links() {
     });
   }, []);
   return (
-    <div className='mx-[40px] flex max-w-[1440px] flex-col items-center justify-between py-[40px] md:mx-[100px] lg:mx-auto'>
+    <div
+      id='services'
+      className='mx-[40px] flex max-w-[1440px] flex-col items-center justify-between py-[40px] md:mx-[100px] lg:mx-auto'
+    >
       <div className='links-wrapper grid grid-cols-10 gap-[clamp(0.75rem,-0.75rem+3.125vw,3rem)]'>
         <div className='flex translate-y-[80px] flex-col gap-[50px]'>
           <Image

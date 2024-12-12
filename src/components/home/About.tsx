@@ -183,6 +183,7 @@ export default function About() {
     <div
       className='text-row relative inline-block w-full px-[40px]'
       // ref={wrapper}
+      id='about-us'
     >
       <Image
         src='/about-circles.png'

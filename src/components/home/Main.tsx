@@ -5,9 +5,18 @@ import { useEffect } from "react";
 import { split } from "@/src/lib/splitType";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/all";
+import { useLenis } from "lenis/react";
 gsap.registerPlugin(ScrollTrigger);
 
 function Header() {
+  const lenis = useLenis();
+  const scrollTo = (id: string | number) => {
+    lenis?.scrollTo(id, {
+      lerp: 0.1,
+      duration: 1,
+      easing: (i) => 1 - Math.pow(1 - i, 4),
+    });
+  };
   return (
     <header className='relative z-[1] grid grid-cols-[max-content_max-content] items-center justify-between md:grid-cols-[max-content_auto_270px] lg:grid-cols-[270px_auto_270px]'>
       <Image
@@ -19,10 +28,10 @@ function Header() {
       />
       <nav className='hidden rounded-full bg-[#FFFFFF12] px-[clamp(1rem,0.2079rem+1.6502vw,2.25rem)] md:block'>
         <ul className='flex items-center gap-4 text-base font-semibold *:cursor-pointer *:px-[clamp(1rem,0.3663rem+1.3201vw,2rem)] *:py-[1.125rem]'>
-          <li>Home</li>
-          <li>About Us</li>
-          <li>Services</li>
-          <li>Work</li>
+          <li onClick={() => scrollTo(0)}>Home</li>
+          <li onClick={() => scrollTo("#about-us")}>About Us</li>
+          <li onClick={() => scrollTo("#services")}>Services</li>
+          <li onClick={() => scrollTo("#work")}>Work</li>
         </ul>
       </nav>
       <div className='flex gap-4'>
@@ -97,7 +106,10 @@ export default function Main() {
     }, 2500);
   }, []);
   return (
-    <div className='home-main relative mx-[34px] my-[38px] flex min-h-[calc(100vh-76px)] w-auto flex-col overflow-hidden rounded-[34px] bg-black px-[70px] py-[30px] text-white'>
+    <div
+      id='home'
+      className='home-main relative mx-[34px] my-[38px] flex min-h-[calc(100vh-76px)] w-auto flex-col overflow-hidden rounded-[34px] bg-black px-[70px] py-[30px] text-white'
+    >
       <Header />
       <Image
         src={img}

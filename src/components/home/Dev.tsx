@@ -89,7 +89,7 @@ const Text = () => {
 
 export default function Dev() {
   return (
-    <div className='mx-[20px] w-[calc(100%-40px)] overflow-hidden rounded-[20px] bg-black pb-[50px]'>
+    <div id='work' className='mx-[20px] w-[calc(100%-40px)] overflow-hidden rounded-[20px] bg-black pb-[50px]'>
       <Header />
       <Cards />
       <Text />
