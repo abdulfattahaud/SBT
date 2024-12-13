@@ -216,8 +216,8 @@ export default function Header() {
             fill='none'
             xmlns='http://www.w3.org/2000/svg'
           >
-            <line x1='23.3501' y1='21.4543' x2='63.9127' y2='68.3522' stroke='white' stroke-width='4' />
-            <line x1='68.7379' y1='24.497' x2='22.3262' y2='65.615' stroke='white' stroke-width='4' />
+            <line x1='23.3501' y1='21.4543' x2='63.9127' y2='68.3522' stroke='white' strokeWidth='4' />
+            <line x1='68.7379' y1='24.497' x2='22.3262' y2='65.615' stroke='white' strokeWidth='4' />
           </svg>
         </button>
         <div className='flex flex-1 justify-between gap-[20px]'>

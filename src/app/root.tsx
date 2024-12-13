@@ -24,8 +24,8 @@ const Root: FC<RootProps> = ({ children }) => {
 
   if (!fontsLoaded) {
     return (
-      <div className='fixed left-0 top-0 grid h-screen w-full grid-cols-4 *:border *:border-[#FFFFFF54] *:bg-black'>
-        <div></div>
+      <div className='fixed left-0 top-0 grid h-screen w-full grid-cols-4 *:border-r-[0.5px] *:border-[#FFFFFF54] *:bg-black'>
+        <div className='border-l-[0.5px]'></div>
         <div></div>
         <div></div>
         <div></div>

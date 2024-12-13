@@ -8,23 +8,27 @@ const Header = () => {
     fadeIn([".dev-header h1"], ".dev-header", "words");
   }, []);
   return (
-    <div className='relative z-[1] mb-[clamp(12.5rem,4.1667rem+17.3611vw,25rem)] px-[40px] sm:px-[80px] md:px-[160px]'>
-      <header className='dev-header flex items-start justify-between pt-[30px]'>
-        <h1 className='text-[clamp(3.75rem,1.75rem+4.1667vw,6.75rem)] leading-[120%] text-white'>
-          {"{SMART}"}
+    <div className='relative z-[1] mb-[150px] px-[40px] sm:px-[80px] md:px-[160px]'>
+      <header className='dev-header flex flex-col items-center justify-between gap-[12px] pt-[30px]'>
+        <div className='rounded-[30px] bg-[#4D2F8C] px-[14px] py-[5px] text-[14px] font-medium text-[#E59CFF]'>
+          Lorem
+        </div>
+        <h1 className='text-center text-[48px] leading-[116%] text-white'>
+          loremloremlorem
           <br />
-          DEVELOPMENT
+          loremloremloremloremlorem
         </h1>
-        <h1 className='text-[clamp(6.25rem,3.3333rem+6.0764vw,10.625rem)] leading-[118%] text-[#FFFFFF66]'>**</h1>
       </header>
-      <div className='mx-auto mt-[40px] w-max'>
-        <Image
-          src='/cards.png'
-          alt='Cards'
-          width={780}
-          height={820}
-          className='h-auto w-[clamp(28.75rem,15.4167rem+27.7778vw,48.75rem)]'
-        />
+      <div className='mx-auto mt-[180px] flex w-max flex-col items-center justify-center text-white'>
+        <p className='max-w-[520px] text-center'>
+          Explore the innovative solutions we’ve crafted across diverse industries. Each project reflects our commitment
+          to excellence and our passion for turning ideas into impactful realities.
+        </p>
+        <Image src='/pricing-background.png' alt='bg' width={740} height={840} />
+        <p className='max-w-[520px] text-center text-white'>
+          Explore the innovative solutions we’ve crafted across diverse industries. Each project reflects our commitment
+          to excellence and our passion for turning ideas into impactful realities.
+        </p>
       </div>
       <Image
         src='/bg-vector.svg'
@@ -33,41 +37,6 @@ const Header = () => {
         height={1220}
         className='absolute left-0 top-0 z-[-1] w-full'
       />
-    </div>
-  );
-};
-
-const Cards = () => {
-  return (
-    <div className='mb-[120px] grid grid-cols-5 grid-rows-2 gap-[25px]'>
-      <div className='overflow-hidden rounded-[10px] md:rounded-[40px]'>
-        <Image src='/cards/image-0.png' alt='' width={365} height={770} className='w-full' />
-      </div>
-      <div className='overflow-hidden rounded-[10px] md:rounded-[40px]'>
-        <Image src='/cards/image-1.png' alt='' width={365} height={770} className='w-full' />
-      </div>
-      <div className='translate-y-[-50%] overflow-hidden rounded-[10px] md:rounded-[40px]'>
-        <Image src='/cards/image-8.png' alt='' width={365} height={770} className='w-full' />
-      </div>
-      <div className='overflow-hidden rounded-[10px] md:rounded-[40px]'>
-        <Image src='/cards/image-2.png' alt='' width={365} height={770} className='w-full' />
-      </div>
-      <div className='overflow-hidden rounded-[10px] md:rounded-[40px]'>
-        <Image src='/cards/image-3.png' alt='' width={365} height={770} className='w-full' />
-      </div>
-      <div className='overflow-hidden rounded-[10px] md:rounded-[40px]'>
-        <Image src='/cards/image-4.png' alt='' width={365} height={770} className='w-full' />
-      </div>
-      <div className='overflow-hidden rounded-[10px] md:rounded-[40px]'>
-        <Image src='/cards/image-5.png' alt='' width={365} height={770} className='w-full' />
-      </div>
-      <div className='overflow-hidden rounded-[10px] md:rounded-[40px]'></div>
-      <div className='overflow-hidden rounded-[10px] md:rounded-[40px]'>
-        <Image src='/cards/image-6.png' alt='' width={365} height={770} className='w-full' />
-      </div>
-      <div className='overflow-hidden rounded-[10px] md:rounded-[40px]'>
-        <Image src='/cards/image-7.png' alt='' width={365} height={770} className='w-full' />
-      </div>
     </div>
   );
 };
@@ -89,9 +58,9 @@ const Text = () => {
 
 export default function Dev() {
   return (
-    <div id='work' className='mx-[20px] w-[calc(100%-40px)] overflow-hidden rounded-[20px] bg-black pb-[50px]'>
+    <div id='work' className='mx-[20px] w-[calc(100%-40px)] overflow-hidden rounded-t-[20px] bg-black pb-[50px]'>
       <Header />
-      <Cards />
+      {/* <Cards /> */}
       <Text />
     </div>
   );

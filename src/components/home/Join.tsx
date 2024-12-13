@@ -8,7 +8,7 @@ export default function Join() {
     fadeIn([".join-text h2", ".join-text p"], ".join-text", "words");
   }, []);
   return (
-    <div className='relative z-[1] mx-[20px] flex flex-col items-start justify-between gap-8 bg-black px-[58px] py-[56px] text-white sm:flex-row'>
+    <div className='relative z-[1] mx-[20px] flex flex-col items-start justify-between gap-8 overflow-hidden rounded-b-[20px] bg-black px-[58px] py-[56px] text-white sm:flex-row'>
       <div className='flex-[1_0_400px] flex-col rounded-[20px] bg-[#7640FBBA] p-[clamp(1.875rem,0.625rem+2.6042vw,3.75rem)] text-white sm:max-w-[340px] md:max-w-[420px]'>
         <Image
           src='/award.svg'

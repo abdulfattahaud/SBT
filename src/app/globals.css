@@ -94,3 +94,12 @@ html.has-smooth-scroll body {
 #scroller {
   overflow-y: hidden !important;
 }
+
+.rotate-anim {
+  animation: rotate 6s linear infinite;
+}
+@keyframes rotate {
+  100% {
+    transform: rotate(-360deg);
+  }
+}

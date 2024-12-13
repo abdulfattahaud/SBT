@@ -4,6 +4,7 @@ import { gsap } from "gsap";
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/src/components/ui/carousel";
 import { useEffect, useRef, useState } from "react";
 import { split } from "@/src/lib/splitType";
+import { WheelGesturesPlugin } from "embla-carousel-wheel-gestures";
 
 interface SliderItem {
   title: string;
@@ -114,7 +115,7 @@ const SliderCard = ({ title, index, des, image }: SliderItem) => {
     });
   }, [contentBoxRef.current]);
   return (
-    <div className='flex h-auto w-full flex-col gap-[32px] rounded-[56px] bg-[#DAC8FF8F] p-[30px] even:mt-[50px] even:bg-[#FECDFF52] sm:p-[clamp(1.5rem,0.8333rem+1.3889vw,2.5rem)]'>
+    <div className='flex h-full w-full flex-col gap-[32px] rounded-[56px] bg-[#DAC8FF8F] p-[30px] even:mt-[50px] even:bg-[#FECDFF52] sm:p-[clamp(1.5rem,0.8333rem+1.3889vw,2.5rem)]'>
       <header className='flex items-center justify-between'>
         <h4 className='text-[clamp(2.5rem,1.8333rem+1.3889vw,3.5rem)] font-black leading-[128%]'>{index}</h4>
         <button
@@ -140,13 +141,13 @@ const SliderCard = ({ title, index, des, image }: SliderItem) => {
         <h3 className='text-[clamp(1.25rem,1.0833rem+0.3472vw,1.5rem)] font-bold uppercase leading-[133%]'>{title}</h3>
         <p className='text-[clamp(1rem,0.8333rem+0.3472vw,1.25rem)] font-normal uppercase leading-[140%]'>{des}</p>
       </div>
-      <div className='content-box relative' ref={contentBoxRef}>
+      <div className='content-box relative h-[390px]' ref={contentBoxRef}>
         <Image
           src={image.src}
           width={520}
           height={390}
           alt={image.alt}
-          className='h-[390px] w-auto rounded-[32px] object-cover'
+          className='absolute left-0 top-0 size-full rounded-[32px] object-cover'
         />
         <div className='hidden-text absolute left-0 top-0'>
           <p className='font-base leading-[162%] text-white *:opacity-0'>
@@ -166,7 +167,7 @@ const SliderCard = ({ title, index, des, image }: SliderItem) => {
 export default function ProjectsSlider() {
   return (
     <div className='relative mx-auto max-w-[1440px]'>
-      <div className='relative mb-[150px] overflow-hidden p-[60px_40px_20px] pt-[60px] md:p-[120px_80px_30px] lg:p-[180px_120px_50px]'>
+      <div className='relative mb-[150px] flex h-screen min-h-[800px] items-center justify-center overflow-hidden p-[60px_40px_20px] pt-[60px] md:p-[120px_80px_30px] lg:p-[180px_120px_80px]'>
         <Image
           src='/grade.png'
           alt='grade'
@@ -178,7 +179,13 @@ export default function ProjectsSlider() {
           <div className='curve-line absolute bottom-0 right-[-46px] h-[264px] w-[62px] rounded-br-[48px] border-4 border-[#854CFF] border-l-transparent md:right-[-52px]'></div>
           <div className='curve-line absolute left-[clamp(-2.25rem,-1.4583rem+-1.6493vw,-3.4375rem)] top-0 h-[550px] w-[54px] rounded-l-[48px] border-4 border-[#854CFF] border-r-transparent md:left-[-52px]'></div>
         </div> */}
-        <Carousel>
+        <Carousel
+          opts={{
+            align: "start",
+          }}
+          plugins={[WheelGesturesPlugin({ forceWheelAxis: "x" })]}
+          className='flex flex-col justify-between gap-[20px]'
+        >
           <CarouselContent>
             {sliderData.map((item, index) => (
               <CarouselItem key={index} className='md:basis-1/2'>
@@ -186,7 +193,7 @@ export default function ProjectsSlider() {
               </CarouselItem>
             ))}
           </CarouselContent>
-          <div className='mt-[150px] flex items-center justify-center gap-4'>
+          <div className='flex items-center justify-center gap-4'>
             <CarouselPrevious className='static size-[60px] translate-x-0 translate-y-0 border-4 border-[#DAC8FF] bg-[#000000] text-white sm:size-[100px] sm:border-8 [&_svg]:size-6 sm:[&_svg]:size-8' />
             <CarouselNext className='static size-[60px] translate-x-0 translate-y-0 border-4 border-[#DAC8FF] bg-[#000000] text-white sm:size-[100px] sm:border-8 [&_svg]:size-6 sm:[&_svg]:size-8' />
           </div>

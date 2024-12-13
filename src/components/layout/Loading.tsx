@@ -17,7 +17,7 @@ export default function Loading() {
     tl.to(
       ".logo",
       {
-        duration: 1,
+        duration: 0.5,
         opacity: 1,
       },
       "<",
@@ -26,7 +26,7 @@ export default function Loading() {
         ".logo img",
         {
           yPercent: -140,
-          duration: 1.6,
+          duration: 1.2,
           ease: "expo.inOut",
         },
         ">.25",
@@ -36,7 +36,7 @@ export default function Loading() {
         {
           yPercent: -110,
           // duration: ,
-          duration: 1.6,
+          duration: 1.2,
           ease: "expo.inOut",
           stagger: 0.05,
         },
@@ -49,7 +49,7 @@ export default function Loading() {
           margin: "38px 34px",
           padding: "30px 70px",
           borderRadius: "34px",
-          duration: 1.6,
+          duration: 1.2,
           ease: "expo.inOut",
         },
         "<0.5",
@@ -59,8 +59,8 @@ export default function Loading() {
     });
   }, []);
   return (
-    <div className='loading-screen pointer-events-none fixed left-0 top-0 z-[1000] grid h-screen w-full grid-cols-4 *:border *:border-[#FFFFFF54] *:bg-black'>
-      <div className='col'></div>
+    <div className='loading-screen pointer-events-none fixed left-0 top-0 z-[1000] grid h-screen w-full grid-cols-4 *:border-r-[0.5px] *:border-[#FFFFFF54] *:bg-black'>
+      <div className='col border-l-[0.5px]'></div>
       <div className='col'></div>
       <div className='col'></div>
       <div className='col'></div>

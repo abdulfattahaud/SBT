@@ -21,7 +21,7 @@ export default function Footer() {
           <div className='flex items-start gap-2'>
             <h2 className='text-[28px] font-medium leading-[100%]'>Stepbytech</h2>
             <svg width='8' height='8' viewBox='0 0 8 8' fill='none' xmlns='http://www.w3.org/2000/svg'>
-              <path opacity='0.6' d='M0.5 7L6.5 1M6.5 1L1.35714 1M6.5 1V6.14286' stroke='#D4D5D9' stroke-width='1.25' />
+              <path opacity='0.6' d='M0.5 7L6.5 1M6.5 1L1.35714 1M6.5 1V6.14286' stroke='#D4D5D9' strokeWidth='1.25' />
             </svg>
           </div>
           <svg width='103' height='43' viewBox='0 0 103 43' fill='none' xmlns='http://www.w3.org/2000/svg'>
