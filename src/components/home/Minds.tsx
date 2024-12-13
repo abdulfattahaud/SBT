@@ -1,7 +1,7 @@
 "use client";
 import { fadeIn } from "@/src/lib/animations";
 import Image from "next/image";
-import { useEffect, useRef } from "react";
+import { useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Clients from "./Clients";
