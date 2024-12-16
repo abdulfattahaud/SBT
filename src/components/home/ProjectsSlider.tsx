@@ -9,6 +9,7 @@ import { WheelGesturesPlugin } from "embla-carousel-wheel-gestures";
 interface SliderItem {
   title: string;
   des: string;
+  pText: string;
   index: string;
   image: { src: string; alt: string };
 }
@@ -17,6 +18,9 @@ const sliderData: SliderItem[] = [
   {
     title: "GRAPHIC DESIGN",
     des: "IDEATION / WEBDESIGN / PRODUCT",
+    pText: `
+    We specialize in IT solutions like Web Design, UI/UX Design, Branding, and App DevelopmentWe specialize in IT solutions like Web Design, UI/UX Design, Branding, and App DevelopmentWe specialize in IT solutions like Web Design, UI/UX Design, Branding, and App DevelopmentWe specialize in IT solutions like Web Design, UI/UX Design, Branding, and App DevelopmentWe specialize in IT solutions like Web Design, UI/UX Design, Branding, and App DevelopmentWe specialize in IT solutions like Web Design, UI/UX Design, Branding, and App Development
+    `,
     image: {
       src: "/slider-01.png",
       alt: "slider-01",
@@ -26,6 +30,9 @@ const sliderData: SliderItem[] = [
   {
     title: "3D - MADE",
     des: "IDEATION / WEBDESIGN",
+    pText: `
+    We specialize in IT solutions like Web Design, UI/UX Design, Branding, and App DevelopmentWe specialize in IT solutions like Web Design, UI/UX Design, Branding, and App DevelopmentWe specialize in IT solutions like Web Design, UI/UX Design, Branding, and App DevelopmentWe specialize in IT solutions like Web Design, UI/UX Design, Branding, and App DevelopmentWe specialize in IT solutions like Web Design, UI/UX Design, Branding, and App DevelopmentWe specialize in IT solutions like Web Design, UI/UX Design, Branding, and App Development
+    `,
     image: {
       src: "/slider-02.png",
       alt: "slider-02",
@@ -35,6 +42,8 @@ const sliderData: SliderItem[] = [
   {
     title: "GRAPHIC DESIGN",
     des: "IDEATION / WEBDESIGN / PRODUCT",
+    pText: `
+    We specialize in IT solutions like Web Design, UI/UX Design, Branding, and App DevelopmentWe specialize in IT solutions like Web Design, UI/UX Design, Branding, and App DevelopmentWe specialize in IT solutions like Web Design, UI/UX Design, Branding, and App DevelopmentWe specialize in IT solutions like Web Design, UI/UX Design, Branding, and App DevelopmentWe specialize in IT solutions like Web Design, UI/UX Design, Branding, and App DevelopmentWe specialize in IT solutions like Web Design, UI/UX Design, Branding, and App Development`,
     image: {
       src: "/slider-01.png",
       alt: "slider-01",
@@ -44,6 +53,9 @@ const sliderData: SliderItem[] = [
   {
     title: "3D - MADE",
     des: "IDEATION / WEBDESIGN",
+    pText: `
+    We specialize in IT solutions like Web Design, UI/UX Design, Branding, and App DevelopmentWe specialize in IT solutions like Web Design, UI/UX Design, Branding, and App DevelopmentWe specialize in IT solutions like Web Design, UI/UX Design, Branding, and App DevelopmentWe specialize in IT solutions like Web Design, UI/UX Design, Branding, and App DevelopmentWe specialize in IT solutions like Web Design, UI/UX Design, Branding, and App DevelopmentWe specialize in IT solutions like Web Design, UI/UX Design, Branding, and App Development
+    `,
     image: {
       src: "/slider-02.png",
       alt: "slider-02",
@@ -52,10 +64,11 @@ const sliderData: SliderItem[] = [
   },
 ];
 
-const SliderCard = ({ title, index, des, image }: SliderItem) => {
+const SliderCard = ({ title, index, des, pText, image }: SliderItem) => {
   const tl = gsap.timeline({ defaults: { ease: "power4.inOut" } });
   const [played, setPlayed] = useState(false);
   const contentBoxRef = useRef<HTMLDivElement>(null);
+  const item = useRef<HTMLDivElement>(null);
 
   const showText = () => {
     gsap.config({ force3D: true });
@@ -72,16 +85,24 @@ const SliderCard = ({ title, index, des, image }: SliderItem) => {
           duration: 0.5,
           // stagger: 0.025,
         },
-      ).to(
-        contentBoxRef.current!.querySelector("img"),
-        {
-          scale: 1,
-          opacity: 1,
-          duration: 0.5,
-          filter: "blur(0px)",
-        },
-        "-=0.5",
-      );
+      )
+        .to(
+          contentBoxRef.current!.querySelector("img"),
+          {
+            scale: 1,
+            opacity: 1,
+            duration: 0.5,
+            filter: "blur(0px)",
+          },
+          "-=0.5",
+        )
+        .to(
+          item.current?.querySelector(".arr") as Element,
+          {
+            rotate: 0,
+          },
+          0,
+        );
       setPlayed(false);
       return;
     } else {
@@ -89,20 +110,30 @@ const SliderCard = ({ title, index, des, image }: SliderItem) => {
         scale: 0.85,
         opacity: 0.3,
         filter: "blur(10px)",
-      }).fromTo(
-        contentBoxRef.current!.querySelectorAll(".hidden-text p .line"),
-        {
-          y: "100%",
-          opacity: 0,
-        },
-        {
-          y: "0%",
-          opacity: 1,
-          duration: 0.4,
-          stagger: 0.025,
-        },
-        "-=0.4",
-      );
+      })
+        .fromTo(
+          contentBoxRef.current!.querySelectorAll(".hidden-text p .line"),
+          {
+            y: "100%",
+            opacity: 0,
+          },
+          {
+            y: "0%",
+            opacity: 1,
+            duration: 0.4,
+            stagger: 0.025,
+          },
+          "-=0.4",
+        )
+        .to(
+          item.current?.querySelector(".arr") as Element,
+          {
+            rotate: 180,
+            duration: 0.5,
+            // ease: ''
+          },
+          0,
+        );
       setPlayed(true);
       return;
     }
@@ -113,9 +144,12 @@ const SliderCard = ({ title, index, des, image }: SliderItem) => {
     gsap.set(contentBoxRef.current.querySelector(".hidden-text p .line"), {
       opacity: 0,
     });
-  }, [contentBoxRef.current]);
+  }, []);
   return (
-    <div className='flex h-full w-full flex-col gap-[32px] rounded-[56px] bg-[#DAC8FF8F] p-[30px] even:mt-[50px] even:bg-[#FECDFF52] sm:p-[clamp(1.5rem,0.8333rem+1.3889vw,2.5rem)]'>
+    <div
+      ref={item}
+      className='flex h-full w-full flex-col gap-[32px] rounded-[56px] bg-[#DAC8FF8F] p-[30px] even:mt-[50px] even:bg-[#FECDFF52] sm:p-[clamp(1.5rem,0.8333rem+1.3889vw,2.5rem)]'
+    >
       <header className='flex items-center justify-between'>
         <h4 className='text-[clamp(2.5rem,1.8333rem+1.3889vw,3.5rem)] font-black leading-[128%]'>{index}</h4>
         <button
@@ -123,7 +157,7 @@ const SliderCard = ({ title, index, des, image }: SliderItem) => {
           className='flex h-[clamp(2.625rem,1.375rem+2.6042vw,4.5rem)] w-[clamp(3.625rem,2.375rem+2.6042vw,5.5rem)] items-center justify-center rounded-[50px] bg-white'
         >
           <svg
-            className='size-[clamp(0.75rem,0.5833rem+0.3472vw,1rem)]'
+            className='arr size-[clamp(0.75rem,0.5833rem+0.3472vw,1rem)]'
             width='16'
             height='16'
             viewBox='0 0 16 16'
@@ -150,14 +184,7 @@ const SliderCard = ({ title, index, des, image }: SliderItem) => {
           className='absolute left-0 top-0 size-full rounded-[32px] object-cover'
         />
         <div className='hidden-text absolute left-0 top-0'>
-          <p className='font-base leading-[162%] text-white *:opacity-0'>
-            We specialize in IT solutions like Web Design, UI/UX Design, Branding, and App DevelopmentWe specialize in
-            IT solutions like Web Design, UI/UX Design, Branding, and App DevelopmentWe specialize in IT solutions like
-            Web Design, UI/UX Design, Branding, and App DevelopmentWe specialize in IT solutions like Web Design, UI/UX
-            Design, Branding, and App DevelopmentWe specialize in IT solutions like Web Design, UI/UX Design, Branding,
-            and App DevelopmentWe specialize in IT solutions like Web Design, UI/UX Design, Branding, and App
-            Development
-          </p>
+          <p className='font-base leading-[162%] *:opacity-0'>{pText}</p>
         </div>
       </div>
     </div>
