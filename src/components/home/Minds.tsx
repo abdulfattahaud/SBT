@@ -30,10 +30,10 @@ export default function Minds() {
       trigger: ref.current,
       // start: "top 0%",
       // end: "+=100%",
-      markers: true,
+      markers: false,
       scrub: true,
       pin: true,
-      once: true,
+      // once: true,
       animation: tl,
     });
     tl.fromTo(
@@ -43,7 +43,7 @@ export default function Minds() {
       },
       {
         width: "100%",
-        duration: 1,
+        duration: 1.5,
         ease: "expo.inOut",
       },
     ).fromTo(
@@ -58,7 +58,7 @@ export default function Minds() {
         // opacity: 1,
         // filter: "blur(0px)",
         ease: "expo.out",
-        duration: 2,
+        duration: 1.5,
         stagger: 0.05,
       },
     );
