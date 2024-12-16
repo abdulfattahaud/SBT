@@ -273,7 +273,7 @@ export default function Main() {
           }}
           className='flex h-[62px] w-[250px] items-center justify-between gap-4 rounded-[30px] bg-black py-2 pl-[38px] pr-[8px] text-[18px] font-bold text-white'
         >
-          <span className='uppercase'>Let's Talk</span>
+          <span className='uppercase'>Let&apos;s Talk</span>
           <div className='flex h-full items-center justify-center rounded-full bg-white px-[25px]'>
             <svg width='17' height='14' viewBox='0 0 17 14' fill='none' xmlns='http://www.w3.org/2000/svg'>
               <path
