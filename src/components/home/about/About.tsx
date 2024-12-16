@@ -2,7 +2,6 @@
 import { useEffect } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/all";
-import Image from "next/image";
 import ProjectsSlider from "./ProjectsSlider";
 import { fadeIn } from "@/src/lib/animations";
 import MarqueText from "./MarqueText";
@@ -47,13 +46,6 @@ export default function About() {
       // ref={wrapper}
       id='about-us'
     >
-      <Image
-        src='/about-circles.png'
-        alt=''
-        width={1900}
-        height={900}
-        className='pointer-events-none absolute left-0 top-0 size-full select-none object-cover'
-      />
       <MarqueText />
       <AboutText />
       <Company />
