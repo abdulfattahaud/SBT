@@ -5,6 +5,7 @@ import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious
 import { useEffect, useRef, useState } from "react";
 import { split } from "@/src/lib/splitType";
 import { WheelGesturesPlugin } from "embla-carousel-wheel-gestures";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 interface SliderItem {
   title: string;
@@ -192,6 +193,32 @@ const SliderCard = ({ title, index, des, pText, image }: SliderItem) => {
 };
 
 export default function ProjectsSlider() {
+  useEffect(() => {
+    const tl2 = gsap.timeline();
+
+    tl2
+      .to(".curve-line-2", {
+        clipPath: "polygon(94% 0%, 100% 0%, 100% 24%, 94% 24%)",
+        ease: "none",
+      })
+      .to(".curve-line-2", {
+        clipPath: "polygon(0% 0%, 100% 0%, 100% 24%, 0% 24%)",
+        ease: "none",
+      })
+      .to(".curve-line-2", {
+        clipPath: "polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)",
+        ease: "none",
+      });
+    ScrollTrigger.create({
+      trigger: ".curve-line-2",
+      start: "top 60%",
+      end: "bottom 60%",
+      markers: false,
+      scrub: true,
+      once: true,
+      animation: tl2,
+    });
+  }, []);
   return (
     <div className='relative mx-auto max-w-[1440px]'>
       <div className='relative mb-[150px] flex h-screen min-h-[800px] items-center justify-center overflow-hidden p-[60px_40px_20px] pt-[60px] md:p-[120px_80px_30px] lg:p-[180px_120px_80px]'>

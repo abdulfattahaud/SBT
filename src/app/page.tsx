@@ -1,4 +1,4 @@
-import About from "../components/home/About";
+import About from "../components/home/about/About";
 import Main from "../components/home/Main";
 import Links from "../components/home/Links";
 import Dev from "../components/home/Dev";

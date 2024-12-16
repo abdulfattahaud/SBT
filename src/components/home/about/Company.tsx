@@ -1,0 +1,187 @@
+import Image from "next/image";
+import { useEffect } from "react";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+export default function Company() {
+  useEffect(() => {
+    const tl = gsap.timeline();
+    tl.to(".curve-line-1", {
+      clipPath: "polygon(94% 0%, 100% 0%, 100% 33%, 94% 33%)",
+      ease: "none",
+    })
+      .to(".curve-line-1", {
+        clipPath: "polygon(0% 0%, 100% 0%, 100% 33%, 0% 33%)",
+        ease: "none",
+      })
+      .to(".curve-line-1", {
+        clipPath: "polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)",
+        ease: "none",
+      });
+    ScrollTrigger.create({
+      trigger: ".curve-line-1",
+      start: "top 60%",
+      end: "bottom 60%",
+      markers: false,
+      scrub: true,
+      once: true,
+      animation: tl,
+    });
+  }, []);
+  return (
+    <div
+      //  className="mx-[50px] md:p-[80px] p-[40px] lg:p-[120px] md:mx-[100px] lg:mx-[260px]"
+      id='services'
+      className='company relative mx-auto mb-[50px] max-w-[1440px]'
+    >
+      <div className='relative mb-[150px] overflow-hidden p-[40px] pb-[20px] md:p-[80px] md:pb-[30px] lg:p-[120px] lg:pb-[50px]'>
+        <div
+          className='gradient-box absolute left-[-440px] top-[clamp(9.375rem,1.4583rem+16.4931vw,21.25rem)] z-[-1] h-[280px] w-[640px] bg-[#504CFF99] blur-[80px] filter'
+          style={{
+            transform: "translate3d(0px, 0px, 0px)",
+          }}
+        ></div>
+        <div
+          className='gradient-box absolute bottom-0 right-0 z-[-1] h-[280px] w-[640px] bg-[#854CFF99] blur-[80px] filter'
+          style={{
+            transform: "translate3d(0px, 0px, 0px)",
+          }}
+        ></div>
+        <div
+          className='gradient-box absolute bottom-[600px] right-0 z-[-1] h-[280px] w-[640px] bg-[#854CFF99] blur-[80px] filter'
+          style={{
+            transform: "translate3d(0px, 0px, 0px)",
+          }}
+        ></div>
+        <div className='header-1 mb-[150px] flex flex-col gap-8'>
+          <h3 className='text-[clamp(2.125rem,0.7083rem+2.9514vw,4.25rem)] leading-[110%]'>
+            Company that empower your
+            <br className='hidden sm:block' /> business to thrive in the future.
+          </h3>
+          <p className='max-w-[440px] text-base leading-[175%]'>
+            We specialize in IT solutions like Web Design, UI/UX Design, Branding, and App Development
+          </p>
+        </div>
+        <div
+          className='curve-line-1 absolute left-[20px] top-[clamp(0rem,-6.6667rem+13.8889vw,10rem)] flex w-[calc(100%-40px)] flex-col md:left-[40px] md:w-[calc(100%-80px)] lg:left-[80px] lg:w-[calc(100%-120px)]'
+          style={{
+            clipPath: "polygon(100% 0, 100% 0, 100% 0, 100% 0)",
+          }}
+        >
+          <div className='curve-line bottom-0 right-[-46px] ml-auto h-[264px] w-[62px] rounded-r-[48px] border-4 border-[#854CFF] border-l-transparent md:right-[-52px]'></div>
+          <div className='line relative ml-[60px] mt-[-4px] h-[4px] w-[calc(100%-120px)] bg-[#854CFF] md:ml-[40px] md:w-[calc(100%-80px)] lg:ml-[56px] lg:w-[calc(100%-114px)]'></div>
+          <div className='curve-line left-[-55px] top-0 mt-[-4px] h-[550px] w-[62px] rounded-l-[48px] border-4 border-[#854CFF] border-r-transparent md:left-[-52px]'></div>
+        </div>
+        <div className='header-2 mb-[140px] flex flex-col gap-8'>
+          <h3 className='text-[clamp(2.125rem,0.7083rem+2.9514vw,4.25rem)] leading-[110%]'>
+            Let’s work together
+            <br className='hidden sm:block' /> with our us
+          </h3>
+          <p className='max-w-[440px] text-base leading-[175%]'>
+            We help you build a modern, user-friendly website/Apps with a clean and elegant design.
+          </p>
+        </div>
+        <div className='grid grid-cols-7 grid-rows-2 gap-6'>
+          <div className='col-box relative col-span-7 overflow-hidden rounded-[24px] bg-[#504CFF] px-[32px] py-[40px] text-white sm:col-span-4'>
+            <div className='flex flex-col lg:max-w-[44%]'>
+              <Image src='/globe.svg' alt='Globe icon' width={60} height={60} className='mb-[24px] size-[60px]' />
+              <div className='text-wrapper flex flex-col gap-4'>
+                <h4 className='text-[clamp(1.625rem,1.375rem+0.5208vw,2rem)] leading-[125%]'>Website Dev</h4>
+                <p className='text-base leading-[150%]'>
+                  help you to build website company that is modern, user friendly, good CEO, and Clean design
+                </p>
+              </div>
+            </div>
+            <Image
+              src='/website-dev.svg'
+              alt='Website Dev'
+              width={460}
+              height={340}
+              className='pointer-events-none absolute bottom-[-24px] right-[-130px] h-[340px] w-[460px] select-none'
+            />
+          </div>
+          <div className='col-box relative col-span-7 overflow-hidden rounded-[24px] bg-[#151515] px-[32px] py-[40px] text-white sm:col-span-3'>
+            <div className='relative z-[2] flex flex-col lg:max-w-[53%]'>
+              <Image src='/pen.svg' alt='Pen' width={60} height={60} className='mb-[24px] size-[60px]' />
+              <div className='text-wrapper flex flex-col gap-4'>
+                <h4 className='text-[clamp(1.625rem,1.375rem+0.5208vw,2rem)] leading-[125%]'>UI/UX Design</h4>
+                <p className='text-base leading-[150%]'>
+                  help you to build website company that is modern, user friendly, good CEO, and Clean design
+                </p>
+              </div>
+            </div>
+            <Image
+              src='/ui-ux-design.svg'
+              alt='ui-ux-design'
+              width={220}
+              height={380}
+              className='pointer-events-none absolute bottom-[-70px] right-[-40px] z-[2] h-[380px] w-[220px] select-none'
+            />
+            <div
+              className='gradient-box absolute bottom-[-84px] right-[-364px] z-[1] h-[280px] w-[640px] bg-[#854CFF99] blur-[80px] filter'
+              style={{
+                transform: "translate3d(0px, 0px, 0px)",
+              }}
+            ></div>
+          </div>
+          <div className='col-box relative col-span-7 overflow-hidden rounded-[24px] bg-[#151515] px-[32px] py-[40px] text-white sm:col-span-3'>
+            <div className='relative z-[2] flex flex-col lg:max-w-[61%]'>
+              <Image src='/sale.svg' alt='Sale' width={60} height={60} className='mb-[24px] size-[60px]' />
+              <div className='text-wrapper flex flex-col gap-4'>
+                <h4 className='text-[clamp(1.625rem,1.375rem+0.5208vw,2rem)] leading-[125%]'>Game Dev</h4>
+                <p className='text-base leading-[150%]'>
+                  help you to build website company that is modern, user friendly, good CEO, and Clean design
+                </p>
+              </div>
+            </div>
+            <Image
+              src='/sale-ticket.svg'
+              alt='sale-ticket'
+              width={490}
+              height={490}
+              className='pointer-events-none absolute bottom-[-150px] right-[-150px] z-[2] h-[490px] w-[490px] select-none'
+            />
+            <div
+              className='gradient-box absolute bottom-[-230px] left-[-210px] z-[1] h-[280px] w-[640px] bg-[#854CFF99] blur-[80px] filter'
+              style={{
+                transform: "translate3d(0px, 0px, 0px)",
+              }}
+            ></div>
+          </div>
+          <div className='col-box relative col-span-7 overflow-hidden rounded-[24px] bg-[#854CFF] px-[32px] py-[40px] text-white sm:col-span-4'>
+            <div className='flex flex-col lg:max-w-[44%]'>
+              <Image src='/shope.svg' alt='Shope icon' width={60} height={60} className='mb-[24px] size-[60px]' />
+              <div className='text-wrapper flex flex-col gap-4'>
+                <h4 className='text-[clamp(1.625rem,1.375rem+0.5208vw,2rem)] leading-[125%]'>Mobile Dev</h4>
+                <p className='text-base leading-[150%]'>
+                  help you to build website company that is modern, user friendly, good CEO, and Clean design
+                </p>
+              </div>
+            </div>
+            <Image
+              src='/game-dev.svg'
+              alt='Game Dev'
+              width={200}
+              height={300}
+              className='pointer-events-none absolute right-0 top-[20px] h-[300px] w-[200px] select-none'
+            />
+          </div>
+        </div>
+      </div>
+      <p className='bottom-text mx-[clamp(1.25rem,-10.4167rem+24.3056vw,18.75rem)] text-[clamp(1.25rem,1rem+0.5208vw,1.625rem)] leading-[138%]'>
+        At Step by Tech, we fuse creativity with technology to craft innovative solutions. Our expert team is committed
+        to turning ideas into impactful products that drive meaningful success.
+      </p>
+      <div
+        className='curve-line-2 absolute bottom-[-640px] left-[20px] flex w-[calc(100%-40px)] flex-col md:left-[40px] md:w-[calc(100%-80px)] lg:left-[80px] lg:w-[calc(100%-120px)]'
+        style={{
+          clipPath: "polygon(94% 0%, 100% 0%, 100% 0%, 94% 0%)",
+        }}
+      >
+        <div className='curve-line bottom-0 right-[-46px] ml-auto h-[144px] w-[62px] rounded-br-[48px] border-4 border-[#854CFF] border-l-transparent border-t-transparent md:right-[-52px]'></div>
+        <div className='line relative ml-[60px] mt-[-4px] h-[4px] w-[calc(100%-120px)] bg-[#854CFF] md:ml-[40px] md:w-[calc(100%-80px)] lg:ml-[56px] lg:w-[calc(100%-114px)]'></div>
+        <div className='curve-line left-[-55px] top-0 mt-[-4px] h-[550px] w-[62px] rounded-l-[48px] border-4 border-[#854CFF] border-r-transparent md:left-[-52px]'></div>
+      </div>
+    </div>
+  );
+}
