@@ -227,7 +227,7 @@ export default function AboutText() {
     ScrollTrigger.create({
       trigger: ".about-text-wrapper",
       start: "top 0%",
-      markers: true,
+      markers: false,
       scrub: true,
       pin: true,
       toggleActions: "play reverse play reverse",

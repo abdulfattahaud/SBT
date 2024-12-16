@@ -1,10 +1,10 @@
-import { useLenis } from "lenis/react";
+// import { useLenis } from "lenis/react";
 import { useEffect } from "react";
 import { gsap } from "gsap";
 
 export default function MarqueText() {
-  let direction = 1; // 1 = forward, -1 = backward scroll
-  const lenis = useLenis();
+  //   let direction = 1; // 1 = forward, -1 = backward scroll
+  //   const lenis = useLenis();
 
   function roll(targets: string, vars: gsap.TweenVars, reverse?: boolean) {
     vars = vars || {};
@@ -40,17 +40,17 @@ export default function MarqueText() {
 
   useEffect(() => {
     const roll1 = roll(".text-row .slider-container .dis-wrap", { duration: 18 });
-    if (!lenis) return;
+    //     if (!lenis) return;
 
-    lenis?.on("scroll", (e: any) => {
-      if (e.direction !== direction) {
-        direction *= -1;
-        gsap.to([roll1], { timeScale: direction, overwrite: true });
-      }
-    });
-    // TypeError: Cannot read properties of undefined (reading '_gsap')
-    // }, [lenis]);
-    // Without it it's not working because lenis not defined yet
+    //     lenis?.on("scroll", (e: any) => {
+    //       if (e.direction !== direction) {
+    //         direction *= -1;
+    //         gsap.to([roll1], { timeScale: direction, overwrite: true });
+    //       }
+    //     });
+    //     // TypeError: Cannot read properties of undefined (reading '_gsap')
+    //     // }, [lenis]);
+    //     // Without it it's not working because lenis not defined yet
   }, []);
   return (
     <header className='absolute flex whitespace-nowrap text-[clamp(7.5rem,4.3317rem+6.6007vw,12.5rem)] font-extralight'>
