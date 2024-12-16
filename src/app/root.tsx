@@ -41,7 +41,7 @@ const Root: FC<RootProps> = ({ children }) => {
         easing: (i) => 1 - Math.pow(1 - i, 4),
       }}
     >
-      <Loading />
+      {/* <Loading /> */}
       <Header />
       <Toaster />
       {children}

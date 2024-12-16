@@ -4,8 +4,6 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/all";
 import Image from "next/image";
 import ProjectsSlider from "./ProjectsSlider";
-import { useLenis } from "lenis/react";
-import { split } from "@/src/lib/splitType";
 import { fadeIn } from "@/src/lib/animations";
 import MarqueText from "./MarqueText";
 import AboutText from "./AboutText";

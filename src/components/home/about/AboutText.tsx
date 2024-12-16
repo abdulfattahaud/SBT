@@ -2,6 +2,8 @@ import { useEffect } from "react";
 import { split } from "@/src/lib/splitType";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { TargetElement } from "split-type";
+import { useGSAP } from "@gsap/react";
 
 export default function AboutText() {
   const titleTl = () => {
@@ -55,60 +57,215 @@ export default function AboutText() {
       // toggleActions: "play reverse play reverse",
     });
   };
-  const desTl = () => {
-    const tl = gsap.timeline({
-      defaults: {
-        ease: (i) => 1 - Math.pow(1 - i, 4),
-      },
-      // paused: true,
-    });
+  //   const desTl = () => {
+  //     const tl = gsap.timeline({
+  //       defaults: {
+  //         ease: (i) => 1 - Math.pow(1 - i, 4),
+  //       },
+  //       // paused: true,
+  //     });
 
-    split("p.des", "lines");
-    gsap.set("p.des .line", { y: "100%", opacity: 0 });
-    tl.fromTo(
-      "p.des .line",
-      {
-        opacity: 0,
-        filter: "blur(15px)",
-        z: -200,
-        y: 20,
-      },
-      {
-        filter: "blur(0px)",
-        // duration: 1,
-        opacity: 1,
-        z: 0,
-        y: 0,
-        stagger: 0.1,
-      },
-    );
+  //     split("p.des", "lines");
+  //     gsap.set("p.des .line", { y: "100%", opacity: 0 });
+  //     tl.fromTo(
+  //       "p.des .line",
+  //       {
+  //         opacity: 0,
+  //         filter: "blur(15px)",
+  //         z: -200,
+  //         y: 20,
+  //       },
+  //       {
+  //         filter: "blur(0px)",
+  //         // duration: 1,
+  //         opacity: 1,
+  //         z: 0,
+  //         y: 0,
+  //         stagger: 0.1,
+  //       },
+  //     );
+
+  //     ScrollTrigger.create({
+  //       trigger: "p.des",
+  //       markers: false,
+  //       start: "top 50%",
+  //       animation: tl,
+  //       // toggleActions: "play reverse play reverse",
+  //     });
+  //   };
+  const desTl = () => {
+    const tl = gsap.timeline();
+    const texts = document.querySelectorAll(".des-text");
+    texts.forEach((text) => {
+      split(text as TargetElement, "lines", "outer-line");
+      split(text.querySelectorAll(".line") as TargetElement, "lines", "inner-line");
+      //   gsap.set(text, { y: "100%", opacity: 0 });
+      gsap.set(text.querySelectorAll(".line"), { paddingBottom: "8px", marginBottom: "-8px" });
+    });
+    gsap.set(".line", {
+      overflow: "hidden",
+    });
+    gsap.set([texts[1].querySelectorAll(".inner-line"), texts[2].querySelectorAll(".inner-line")], {
+      // opacity: 0,
+      y: "100%",
+    });
+    // tl.add("start", 0);
+    // tl.add(() => {
+    //   if (tl.scrollTrigger!.direction === 1) {
+    //     gsap.to(texts[0].querySelectorAll(".inner-line"), {
+    //       y: "-102%",
+    //       // opacity: 1,
+    //       duration: 1,
+    //       // stagger: 0.1,
+    //     });
+    //     gsap.to(texts[1].querySelectorAll(".inner-line"), {
+    //       y: "0%",
+    //       // opacity: 1,
+    //       duration: 1,
+    //       delay: 0.5,
+    //       // stagger: 0.1,
+    //     });
+    //   } else {
+    //     gsap.to(texts[0].querySelectorAll(".inner-line"), {
+    //       y: "0%",
+    //       // opacity: 1,
+    //       duration: 1,
+    //       delay: 0.5,
+    //       // stagger: 0.1,
+    //     });
+    //     gsap.to(texts[1].querySelectorAll(".inner-line"), {
+    //       y: "100%",
+    //       // opacity: 1,
+    //       duration: 1,
+    //       // stagger: 0.1,
+    //     });
+    //   }
+    // })
+    //   .to({}, { duration: 1 })
+    //   .add(() => {
+    //     if (tl.scrollTrigger!.direction === 1) {
+    //       gsap.to(texts[1].querySelectorAll(".inner-line"), {
+    //         y: "-102%",
+    //         // opacity: 1,
+    //         duration: 1,
+    //         delay: 0.5,
+    //         // stagger: 0.1,
+    //       });
+    //       gsap.to(texts[2].querySelectorAll(".inner-line"), {
+    //         y: "0%",
+    //         // opacity: 1,
+    //         duration: 1,
+    //         delay: 1,
+    //         // stagger: 0.1,
+    //       });
+    //     } else {
+    //       gsap.to(texts[1].querySelectorAll(".inner-line"), {
+    //         y: "0%",
+    //         // opacity: 1,
+    //         duration: 1,
+    //         delay: 1,
+    //         // stagger: 0.1,
+    //       });
+    //       gsap.to(texts[2].querySelectorAll(".inner-line"), {
+    //         y: "100%",
+    //         // opacity: 1,
+    //         duration: 1,
+    //         delay: 0.5,
+    //         // stagger: 0.1,
+    //       });
+    //     }
+    //   })
+    //   .to({}, { duration: 1 });
+
+    // ScrollTrigger.create({
+    //   trigger: ".about-text-wrapper",
+    //   start: "top 0%",
+    //   markers: true,
+    //   scrub: true,
+    //   pin: true,
+    //   //   toggleActions: "play reverse play reverse",
+    //   animation: tl,
+    // });
+
+    tl.to(texts[0].querySelectorAll(".inner-line"), {
+      y: "-102%",
+      // opacity: 1,
+      duration: 1,
+      // stagger: 0.1,
+    })
+      .to(
+        texts[1].querySelectorAll(".inner-line"),
+        {
+          y: "0%",
+          // opacity: 1,
+          duration: 1,
+          // stagger: 0.1,
+        },
+        // "+=0.5",
+      )
+      .to(
+        texts[1].querySelectorAll(".inner-line"),
+        {
+          y: "-102%",
+          // opacity: 1,
+          duration: 1,
+          // stagger: 0.1,
+        },
+        "+=1",
+      )
+      .to(
+        texts[2].querySelectorAll(".inner-line"),
+        {
+          y: "0%",
+          // opacity: 1,
+          duration: 1,
+          // stagger: 0.1,
+        },
+        "-=.75",
+      );
 
     ScrollTrigger.create({
-      trigger: "p.des",
-      markers: false,
-      start: "top 50%",
+      trigger: ".about-text-wrapper",
+      start: "top 0%",
+      markers: true,
+      scrub: true,
+      pin: true,
+      toggleActions: "play reverse play reverse",
       animation: tl,
-      // toggleActions: "play reverse play reverse",
     });
   };
-  useEffect(() => {
+  useGSAP(() => {
     titleTl();
     desTl();
   }, []);
   return (
-    <div className=''>
-      <div className='title-text mb-[130px] mt-[clamp(21.875rem,17.9146rem+8.2508vw,28.125rem)] flex flex-col items-center justify-center gap-5 text-center'>
-        <h2 className='text-[clamp(4.375rem,3.1869rem+2.4752vw,6.25rem)] font-normal leading-[93%]'>Who we Are ?</h2>
-        <p className='text-[clamp(1.125rem,0.8874rem+0.495vw,1.5rem)] leading-[116%]'>
-          Innovators driving impactful solutions through technology and creativity.
-        </p>
+    <div className='mt-[clamp(21.875rem,17.9146rem+8.2508vw,28.125rem)]'>
+      <div className='about-text-wrapper flex h-screen w-full flex-col items-center justify-center'>
+        <div className='title-text mb-[130px] flex flex-col items-center justify-center gap-5 text-center'>
+          <h2 className='text-[clamp(4.375rem,3.1869rem+2.4752vw,6.25rem)] font-normal leading-[93%]'>Who we Are ?</h2>
+          <p className='text-[clamp(1.125rem,0.8874rem+0.495vw,1.5rem)] leading-[116%]'>
+            Innovators driving impactful solutions through technology and creativity.
+          </p>
+        </div>
+        <div className='relative mx-auto sm:max-w-[73%]'>
+          <p className='des-text mx-auto mb-[150px] text-center text-[clamp(1.5rem,-0.2049rem+3.5519vw,3.125rem)] font-extralight leading-[100%] text-[#00000099] xl:text-[50px]'>
+            At Step by Tech, our mission is to empower businesses by delivering innovative, reliable, and scalable
+            technology solutions. We strive to transform ideas into impactful realities, leveraging cutting-edge
+            advancements to drive growth, efficiency, and success across industries. Through collaboration and
+            creativity, we aim to shape a smarter, more connected future
+          </p>
+          <p className='des-text absolute left-0 top-0 text-center text-[clamp(1.5rem,-0.2049rem+3.5519vw,3.125rem)] font-extralight leading-[100%] text-[#00000099] xl:text-[50px]'>
+            At Step by Tech, our vision is to be a global leader in technology innovation, creating transformative
+            solutions that inspire progress and redefine possibilities. We aim to build a future where technology
+            seamlessly empowers businesses and individuals to achieve their full potential.
+          </p>
+          <p className='des-text absolute left-0 top-0 text-center text-[clamp(1.5rem,-0.2049rem+3.5519vw,3.125rem)] font-extralight leading-[100%] text-[#00000099] xl:text-[50px]'>
+            At Step by Tech, our goal is to deliver exceptional technology solutions that drive innovation, enhance user
+            experiences, and create measurable value for our clients. We aim to consistently exceed expectations by
+            staying ahead of industry trends and fostering long-term partnerships built on trust and excellence.
+          </p>
+        </div>
       </div>
-      <p className='des mx-auto mb-[150px] text-center text-[clamp(1.5rem,-0.2049rem+3.5519vw,3.125rem)] font-extralight leading-[100%] text-[#00000099] sm:max-w-[73%] xl:text-[50px]'>
-        At Step by Tech, our mission is to empower businesses by delivering innovative, reliable, and scalable
-        technology solutions. We strive to transform ideas into impactful realities, leveraging cutting-edge
-        advancements to drive growth, efficiency, and success across industries. Through collaboration and creativity,
-        we aim to shape a smarter, more connected future
-      </p>
     </div>
   );
 }
