@@ -1,6 +1,5 @@
 "use client";
 import Image from "next/image";
-import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/src/components/ui/carousel";
 import { useEffect } from "react";
 import { fadeIn } from "@/src/lib/animations";
 
@@ -28,32 +27,14 @@ export default function Clients() {
             excellence every step of the way
           </p>
         </header>
-        <Carousel className='w-full'>
-          <CarouselContent className=''>
-            <CarouselItem className='sm:basis-1/2 md:basis-1/3'>
-              <SliderItem img={{ src: "/clients/zadlaw.png", alt: "" }} />
-            </CarouselItem>
-            <CarouselItem className='sm:basis-1/2 md:basis-1/3'>
-              <SliderItem img={{ src: "/clients/vidnik.png", alt: "" }} />
-            </CarouselItem>
-            <CarouselItem className='sm:basis-1/2 md:basis-1/3'>
-              <SliderItem img={{ src: "/clients/mark.png", alt: "" }} />
-            </CarouselItem>
-            <CarouselItem className='sm:basis-1/2 md:basis-1/3'>
-              <SliderItem img={{ src: "/clients/zadlaw.png", alt: "" }} />
-            </CarouselItem>
-            <CarouselItem className='sm:basis-1/2 md:basis-1/3'>
-              <SliderItem img={{ src: "/clients/vidnik.png", alt: "" }} />
-            </CarouselItem>
-            <CarouselItem className='sm:basis-1/2 md:basis-1/3'>
-              <SliderItem img={{ src: "/clients/mark.png", alt: "" }} />
-            </CarouselItem>
-          </CarouselContent>
-          <div className='mt-[72px] flex items-center justify-center gap-4'>
-            <CarouselPrevious className='static size-[60px] translate-x-0 translate-y-0 border-4 border-[#DAC8FF] bg-[#000000] text-white sm:size-[100px] sm:border-8 [&_svg]:size-6 sm:[&_svg]:size-8' />
-            <CarouselNext className='static size-[60px] translate-x-0 translate-y-0 border-4 border-[#DAC8FF] bg-[#000000] text-white sm:size-[100px] sm:border-8 [&_svg]:size-6 sm:[&_svg]:size-8' />
-          </div>
-        </Carousel>
+        <div className='grid grid-cols-3 grid-rows-2 gap-x-5 gap-y-7'>
+          <SliderItem img={{ src: "/clients/zadlaw.png", alt: "" }} />
+          <SliderItem img={{ src: "/clients/vidnik.png", alt: "" }} />
+          <SliderItem img={{ src: "/clients/mark.png", alt: "" }} />
+          <SliderItem img={{ src: "/clients/zadlaw.png", alt: "" }} />
+          <SliderItem img={{ src: "/clients/vidnik.png", alt: "" }} />
+          <SliderItem img={{ src: "/clients/mark.png", alt: "" }} />
+        </div>
       </div>
     </div>
   );

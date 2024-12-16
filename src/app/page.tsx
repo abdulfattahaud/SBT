@@ -16,7 +16,6 @@ export default function Home() {
       <Dev />
       <Join />
       <Minds />
-
       <Testimonials />
       <Footer />
     </div>
