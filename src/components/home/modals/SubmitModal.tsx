@@ -176,14 +176,11 @@ export default function SubmitModal() {
   };
 
   return (
-    <div className='modal-wrapper fixed left-0 top-0 z-[100] flex h-screen w-full items-center justify-center bg-[#3837373D]'>
-      <div
-        data-lenis-prevent
-        className='modal relative h-[80vh] w-[95%] overflow-scroll rounded-[32px] bg-white p-[40px] sm:w-[80%]'
-      >
+    <div className='modal-wrapper submit-modal'>
+      <div data-lenis-prevent className='modal'>
         <div
           onClick={() => {
-            document.body.classList.remove("modal-open");
+            document.body.classList.remove("submit-modal-open");
             document.body.classList.remove("overflow-hidden");
             document.body.removeAttribute("data-lenis-prevent");
             lenis?.start();
@@ -192,14 +189,14 @@ export default function SubmitModal() {
         >
           <svg width='10' height='10' viewBox='0 0 10 10' fill='none' xmlns='http://www.w3.org/2000/svg'>
             <path
-              fill-rule='evenodd'
-              clip-rule='evenodd'
+              fillRule='evenodd'
+              clipRule='evenodd'
               d='M9.06575 0.934026C9.35865 1.22692 9.35865 1.70179 9.06575 1.99469L1.99469 9.06575C1.70179 9.35865 1.22692 9.35865 0.934026 9.06575C0.641133 8.77286 0.641133 8.29799 0.934026 8.00509L8.00509 0.934026C8.29799 0.641132 8.77286 0.641132 9.06575 0.934026Z'
               fill='white'
             />
             <path
-              fill-rule='evenodd'
-              clip-rule='evenodd'
+              fillRule='evenodd'
+              clipRule='evenodd'
               d='M9.06575 9.06575C8.77286 9.35865 8.29799 9.35865 8.00509 9.06575L0.934025 1.99469C0.641132 1.70179 0.641132 1.22692 0.934025 0.934025C1.22692 0.641132 1.70179 0.641132 1.99469 0.934025L9.06575 8.00509C9.35865 8.29799 9.35865 8.77286 9.06575 9.06575Z'
               fill='white'
             />

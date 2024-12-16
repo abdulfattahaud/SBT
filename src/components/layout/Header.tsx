@@ -128,23 +128,12 @@ export default function Header() {
           scale: 0,
           // duration: 1.6,
           ease: "expo.inOut",
-        },
-        "start",
-      )
-      .to(
-        ".menu-col",
-        {
-          y: "-100%",
-          // duration: ,
-          duration: 1.6,
-          ease: "expo.inOut",
-          stagger: 0.05,
           onComplete: () => {
             lenis?.start();
             gsap.set(".menu-screen-wrapper", { pointerEvents: "none" });
           },
         },
-        "start+=0.25",
+        "start",
       )
       .to(
         ".menu-screen-wrapper",
@@ -165,7 +154,7 @@ export default function Header() {
         duration: 1,
         easing: (i) => 1 - Math.pow(1 - i, 4),
       });
-    }, 1000);
+    }, 500);
   };
 
   useEffect(() => {
@@ -237,7 +226,7 @@ export default function Header() {
               <path
                 d='M28.0872 1.82194L1.29963 21.7297M1.29963 21.7297C4.67621 19.2204 12.8893 16.166 18.7289 24.0237M1.29963 21.7297C4.67621 19.2204 9.96947 12.2372 4.12985 4.37948'
                 stroke='white'
-                stroke-width='4'
+                strokeWidth='4'
               />
             </svg>
           </button>

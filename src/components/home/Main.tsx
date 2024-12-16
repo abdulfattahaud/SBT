@@ -37,7 +37,7 @@ function Header() {
       <div className='flex gap-4'>
         <button
           onClick={() => {
-            document.body.classList.add("modal-open");
+            document.body.classList.add("submit-modal-open");
             lenis?.stop();
             document.body.setAttribute("data-lenis-prevent", "true");
             document.body.classList.add("overflow-hidden");
@@ -75,6 +75,7 @@ function Header() {
 }
 
 export default function Main() {
+  const lenis = useLenis();
   useEffect(() => {
     gsap.config({ force3D: true });
     const tl = gsap.timeline({
@@ -141,15 +142,15 @@ export default function Main() {
             <path
               d='M8.51682 12.5456C8.51682 10.4076 9.36612 8.35723 10.8779 6.84546C12.3897 5.33368 14.4401 4.48438 16.5781 4.48438C18.716 4.48438 20.7664 5.33368 22.2782 6.84546C23.79 8.35723 24.6393 10.4076 24.6393 12.5456V20.6069C24.6393 22.7448 23.79 24.7952 22.2782 26.307C20.7664 27.8188 18.716 28.6681 16.5781 28.6681C14.4401 28.6681 12.3897 27.8188 10.8779 26.307C9.36612 24.7952 8.51682 22.7448 8.51682 20.6069V12.5456Z'
               stroke='white'
-              stroke-width='2.01537'
-              stroke-linejoin='round'
+              strokeWidth='2.01537'
+              strokeLinejoin='round'
             />
             <path
               d='M16.5798 9.85889V15.232'
               stroke='white'
-              stroke-width='2.01537'
-              stroke-linecap='round'
-              stroke-linejoin='round'
+              strokeWidth='2.01537'
+              strokeLinecap='round'
+              strokeLinejoin='round'
             />
           </svg>
           <svg
@@ -263,8 +264,16 @@ export default function Main() {
           transformative solutions. Our expertise spans diverse industries, turning visions into impactful realities.
           Together, we shape a smarter, more connected future.
         </p>
-        <button className='flex h-[62px] w-[250px] items-center justify-between gap-4 rounded-[30px] bg-black py-2 pl-[38px] pr-[8px] text-[18px] font-bold text-white'>
-          <span className='uppercase'>Let’s Talk</span>
+        <button
+          onClick={() => {
+            document.body.classList.add("talk-modal-open");
+            document.body.classList.add("overflow-hidden");
+            document.body.setAttribute("data-lenis-prevent", "true");
+            lenis?.start();
+          }}
+          className='flex h-[62px] w-[250px] items-center justify-between gap-4 rounded-[30px] bg-black py-2 pl-[38px] pr-[8px] text-[18px] font-bold text-white'
+        >
+          <span className='uppercase'>Let's Talk</span>
           <div className='flex h-full items-center justify-center rounded-full bg-white px-[25px]'>
             <svg width='17' height='14' viewBox='0 0 17 14' fill='none' xmlns='http://www.w3.org/2000/svg'>
               <path

@@ -1,0 +1,197 @@
+"use client";
+import { useToast } from "@/src/hooks/use-toast";
+import { useLenis } from "lenis/react";
+import Link from "next/link";
+import { useForm } from "react-hook-form";
+
+export default function TalkModal() {
+  const lenis = useLenis();
+  const { toast } = useToast();
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+    resetField,
+  } = useForm({
+    defaultValues: {
+      fullName: "",
+      email: "",
+      phone: "",
+      message: "",
+    },
+  });
+  const submit = (data: any) => {
+    toast({
+      title: "Success",
+      description: "Message sent successfully",
+    });
+    resetField("fullName");
+    resetField("email");
+    resetField("phone");
+    resetField("message");
+    document.body.classList.remove("talk-modal-open");
+    document.body.classList.remove("overflow-hidden");
+    document.body.removeAttribute("data-lenis-prevent");
+    lenis?.start();
+  };
+  return (
+    <div className='modal-wrapper talk-modal'>
+      <div className='modal'>
+        <div
+          onClick={() => {
+            document.body.classList.remove("talk-modal-open");
+            document.body.classList.remove("overflow-hidden");
+            document.body.removeAttribute("data-lenis-prevent");
+            lenis?.start();
+          }}
+          className='absolute right-[25px] top-[22px] flex size-[40px] cursor-pointer items-center justify-center rounded-full bg-black'
+        >
+          <svg width='10' height='10' viewBox='0 0 10 10' fill='none' xmlns='http://www.w3.org/2000/svg'>
+            <path
+              fillRule='evenodd'
+              clipRule='evenodd'
+              d='M9.06575 0.934026C9.35865 1.22692 9.35865 1.70179 9.06575 1.99469L1.99469 9.06575C1.70179 9.35865 1.22692 9.35865 0.934026 9.06575C0.641133 8.77286 0.641133 8.29799 0.934026 8.00509L8.00509 0.934026C8.29799 0.641132 8.77286 0.641132 9.06575 0.934026Z'
+              fill='white'
+            />
+            <path
+              fillRule='evenodd'
+              clipRule='evenodd'
+              d='M9.06575 9.06575C8.77286 9.35865 8.29799 9.35865 8.00509 9.06575L0.934025 1.99469C0.641132 1.70179 0.641132 1.22692 0.934025 0.934025C1.22692 0.641132 1.70179 0.641132 1.99469 0.934025L9.06575 8.00509C9.35865 8.29799 9.35865 8.77286 9.06575 9.06575Z'
+              fill='white'
+            />
+          </svg>
+        </div>
+        <header className='mb-[24px]'>
+          <h2
+            className='text-[clamp(0.875rem,0.5578rem+1.5198vw,1.5rem)] leading-[144%] md:text-[clamp(1.5rem,0.5647rem+1.5086vw,2.375rem)]'
+            style={{
+              background: "linear-gradient(180deg, #FFFFFF 0%, #000000 100%)",
+              WebkitBackgroundClip: "text",
+              WebkitTextFillColor: "transparent",
+              color: "transparent",
+            }}
+          >
+            Ready for the SBT effect? Get in touch.
+          </h2>
+        </header>
+        <div className='mb-[30px] flex gap-4'>
+          <Link href='google.com' className='w-max rounded-[65px] border-2 px-5 py-2 text-base'>
+            LinkedIn
+          </Link>
+          <Link href='google.com' className='w-max rounded-[65px] border-2 px-5 py-2 text-base'>
+            Facebook
+          </Link>
+          <Link href='google.com' className='w-max rounded-[65px] border-2 px-5 py-2 text-base'>
+            Twitter(x)
+          </Link>
+          <Link href='google.com' className='w-max rounded-[65px] border-2 px-5 py-2 text-base'>
+            Instagram
+          </Link>
+        </div>
+        <form onSubmit={handleSubmit(submit)}>
+          <div className='inputs mb-[20px] grid grid-cols-2 gap-5 text-black'>
+            <div className='relative col-span-2 rounded-[14px] border border-[#00000033] px-[24px] py-[18px]'>
+              <input
+                type='text'
+                placeholder='Full Name'
+                {...register("fullName", {
+                  required: {
+                    value: true,
+                    message: "Full Name is required",
+                  },
+                })}
+                className='w-full text-[20px] leading-[26px] text-[#000000] outline-none'
+              />
+              {errors.fullName && (
+                <span className='absolute right-[24px] top-1/2 translate-y-[-50%] text-red-500'>
+                  {errors.fullName.message}
+                </span>
+              )}
+            </div>
+            <div className='relative rounded-[14px] border border-[#00000033] px-[24px] py-[18px]'>
+              <input
+                type='text'
+                placeholder='Email'
+                {...register("email", {
+                  required: {
+                    value: true,
+                    message: "Email is required",
+                  },
+                  pattern: {
+                    value: /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,4}$/i,
+                    message: "Invalid email",
+                  },
+                })}
+                className='w-full text-[20px] leading-[26px] text-[#000000] outline-none'
+              />
+              {errors.email && (
+                <span className='absolute right-[24px] top-1/2 translate-y-[-50%] text-red-500'>
+                  {errors.email.message}
+                </span>
+              )}
+            </div>
+            <div className='relative rounded-[14px] border border-[#00000033] px-[24px] py-[18px]'>
+              <input
+                type='text'
+                placeholder='Phone'
+                {...register("phone", {
+                  required: {
+                    value: true,
+                    message: "Phone is required",
+                  },
+                  pattern: {
+                    value: /^[0-9]{7,15}$/,
+                    message: "Invalid phone number",
+                  },
+                })}
+                className='w-full text-[20px] leading-[26px] text-[#000000] outline-none'
+              />
+              {errors.phone && (
+                <span className='absolute right-[24px] top-1/2 translate-y-[-50%] text-red-500'>
+                  {errors.phone.message}
+                </span>
+              )}
+            </div>
+
+            <div className='relative col-span-2 h-[200px] rounded-[14px] border border-[#00000033] px-[24px] py-[18px]'>
+              <textarea
+                {...register("message", {
+                  required: {
+                    value: true,
+                    message: "Message is required",
+                  },
+                })}
+                className='h-full w-full resize-none outline-none'
+              />
+              {errors.message && (
+                <span className='absolute bottom-0 left-[24px] translate-y-[-50%] text-red-500'>
+                  {errors.message.message}
+                </span>
+              )}
+            </div>
+          </div>
+          <button
+            id='submit'
+            type='submit'
+            className='mx-auto mt-[20px] flex h-[60px] w-[300px] cursor-pointer items-center justify-end gap-[30px] rounded-[80px] bg-white p-2 text-[24px] font-medium'
+            style={{
+              boxShadow: "0px 4px 100px 0px #55555540",
+            }}
+          >
+            <label htmlFor='submit' className=''>
+              Submit
+            </label>
+            <div className='flex h-full w-[88px] items-center justify-center self-end rounded-full bg-[#854CFF] px-[25px]'>
+              <svg width='17' height='14' viewBox='0 0 17 14' fill='none' xmlns='http://www.w3.org/2000/svg'>
+                <path
+                  d='M16.8456 1.63536C16.8456 1.16223 16.3418 0.778675 15.7204 0.778675L5.59354 0.778675C4.9721 0.778675 4.46833 1.16223 4.46833 1.63536C4.46833 2.1085 4.9721 2.49205 5.59354 2.49205H14.5952V9.34557C14.5952 9.8187 15.0989 10.2023 15.7204 10.2023C16.3418 10.2023 16.8456 9.8187 16.8456 9.34557L16.8456 1.63536ZM2.21654 13.1282L16.516 2.24113L14.9247 1.02959L0.625259 11.9167L2.21654 13.1282Z'
+                  fill='white'
+                />
+              </svg>
+            </div>
+          </button>
+        </form>
+      </div>
+    </div>
+  );
+}

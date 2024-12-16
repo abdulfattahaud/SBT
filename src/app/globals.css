@@ -91,8 +91,16 @@
   opacity: 0;
   transition: opacity 0.3s;
   pointer-events: none;
+  @apply fixed left-0 top-0 z-[100] flex h-screen w-full items-center justify-center bg-[#3837373D];
+  .modal {
+    @apply relative h-[80vh] w-[95%] overflow-scroll rounded-[32px] bg-white p-[40px] sm:w-[80%];
+  }
 }
-.modal-open .modal-wrapper {
+.submit-modal-open .submit-modal {
+  opacity: 1;
+  pointer-events: auto;
+}
+.talk-modal-open .talk-modal {
   opacity: 1;
   pointer-events: auto;
 }
