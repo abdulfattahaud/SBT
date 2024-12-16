@@ -74,8 +74,6 @@ function Header() {
 
 export default function Main() {
   useEffect(() => {
-    console.log("test");
-
     gsap.config({ force3D: true });
     const tl = gsap.timeline({
       defaults: {
@@ -100,6 +98,8 @@ export default function Main() {
         stagger: 0.07,
         onComplete: () => {
           ScrollTrigger.refresh();
+          split(".home-main .header-text", "lines").revert();
+          split(".home-main footer p", "lines").revert();
         },
       },
     );
@@ -122,8 +122,8 @@ export default function Main() {
         placeholder='blur'
         className='pointer-events-none absolute left-0 top-0 z-[0] size-full select-none object-cover'
       />
-      <main className='content relative z-[1] mx-[clamp(3.125rem,-9.3502rem+25.9901vw,22.8125rem)] my-auto flex w-auto flex-col items-center justify-center gap-4 text-center lg:mt-[20px]'>
-        <h1 className='header-text text-[clamp(3.125rem,1.3428rem+3.7129vw,5.9375rem)] font-normal leading-[110%] text-white'>
+      <main className='content relative z-[1] my-auto flex w-auto flex-col items-center justify-center gap-4 text-center sm:mx-[clamp(3.125rem,-9.3502rem+25.9901vw,22.8125rem)] lg:mt-[20px]'>
+        <h1 className='header-text text-[clamp(1.5rem,0.4383rem+3.9506vw,3.5rem)] font-normal leading-[110%] text-white lg:text-[clamp(3.5rem,0.8173rem+3.4615vw,4.0625rem)] xl:text-[clamp(4.0625rem,-2.6339rem+7.1429vw,5.9375rem)]'>
           StepbyTech Where Innovation Meets Execution
         </h1>
         <p className='header-p text-base'>Turning cutting-edge technology into impactful results for your business.</p>
