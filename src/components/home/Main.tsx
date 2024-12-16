@@ -18,7 +18,7 @@ function Header() {
     });
   };
   return (
-    <header className='relative z-[1] grid grid-cols-[max-content_max-content] items-center justify-between md:grid-cols-[max-content_auto_270px] lg:grid-cols-[270px_auto_270px]'>
+    <header className='relative z-[1] grid grid-cols-[max-content_max-content] items-center justify-between md:grid-cols-[max-content_auto_206px] lg:grid-cols-[206px_auto_206px]'>
       <Image
         src={"/logo.png"}
         alt='Step By Tech Logo'
@@ -35,7 +35,13 @@ function Header() {
         </ul>
       </nav>
       <div className='flex gap-4'>
-        <button className='sbt-but !hidden bg-[#F1F1F1] text-black md:!flex'>
+        <button
+          onClick={() => {
+            document.body.classList.add("modal-open");
+            lenis?.stop();
+          }}
+          className='sbt-but !hidden bg-[#F1F1F1] text-black md:!flex'
+        >
           <svg
             className='size-[1.125rem]'
             width='18'
@@ -60,13 +66,6 @@ function Header() {
             />
           </svg>
           <span>Become a Client</span>
-        </button>
-        <button className='flex size-12 items-center justify-center rounded-full bg-[#FFFFFF66]'>
-          <svg width='19' height='14' viewBox='0 0 19 14' fill='none' xmlns='http://www.w3.org/2000/svg'>
-            <rect x='8.18994' width='10' height='2' rx='1' fill='white' />
-            <rect x='0.189941' y='6' width='18' height='2' rx='1' fill='white' />
-            <rect x='0.189941' y='12' width='10' height='2' rx='1' fill='white' />
-          </svg>
         </button>
       </div>
     </header>

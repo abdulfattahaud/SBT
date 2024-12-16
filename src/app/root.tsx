@@ -5,6 +5,7 @@ import Header from "../components/layout/Header";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ReactLenis } from "lenis/react";
+import { Toaster } from "../components/ui/toaster";
 
 gsap.registerPlugin(ScrollTrigger);
 interface RootProps {
@@ -42,6 +43,7 @@ const Root: FC<RootProps> = ({ children }) => {
     >
       <Loading />
       <Header />
+      <Toaster />
       {children}
     </ReactLenis>
   );

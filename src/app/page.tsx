@@ -6,6 +6,7 @@ import Join from "../components/home/Join";
 import Minds from "../components/home/Minds";
 import Testimonials from "../components/home/Testimonials";
 import Footer from "../components/layout/Footer";
+import SubmitModal from "../components/home/SubmitModal";
 
 export default function Home() {
   return (
@@ -17,6 +18,7 @@ export default function Home() {
       <Join />
       <Minds />
       <Testimonials />
+      <SubmitModal />
       <Footer />
     </div>
   );

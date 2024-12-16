@@ -57,7 +57,6 @@ export default function Links() {
     ScrollTrigger.create({
       trigger: ".links-wrapper",
       start: "top 50%",
-      toggleActions: "play reverse play reverse",
       animation: tl,
     });
   }, []);

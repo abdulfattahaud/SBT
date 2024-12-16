@@ -87,6 +87,16 @@
   transform: scale(1);
 }
 
+.modal-wrapper {
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+}
+.modal-open .modal-wrapper {
+  opacity: 1;
+  pointer-events: auto;
+}
+
 html.has-smooth-scroll,
 html.has-smooth-scroll body {
   overflow: hidden;
