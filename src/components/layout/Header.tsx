@@ -54,7 +54,7 @@ export default function Header() {
         "start+=.75",
       )
       .to(
-        "li span",
+        ".items-list li span",
         {
           y: 0,
           ease: "expo.out",
@@ -64,7 +64,7 @@ export default function Header() {
         "start+=.75",
       )
       .to(
-        "li svg",
+        ".items-list li svg",
         {
           y: 0,
           ease: "expo.out",
@@ -113,7 +113,7 @@ export default function Header() {
         "start",
       )
       .to(
-        ["li span", "li svg"],
+        [".items-list li span", ".items-list li svg"],
         {
           y: "-62px",
           ease: "expo.in",
@@ -141,6 +141,7 @@ export default function Header() {
           stagger: 0.05,
           onComplete: () => {
             lenis?.start();
+            gsap.set(".menu-screen-wrapper", { pointerEvents: "none" });
           },
         },
         "start+=0.25",
@@ -148,7 +149,6 @@ export default function Header() {
       .to(
         ".menu-screen-wrapper",
         {
-          pointerEvents: "none",
           opacity: 0,
           duration: 0.5,
           ease: "expo.inOut",
@@ -176,7 +176,7 @@ export default function Header() {
       .set(".text-head", {
         clipPath: "polygon(0% 0%, 0% 100%, 0% 100%, 0% 0%)",
       })
-      .set(["li span", "li svg"], {
+      .set([".items-list li span", ".items-list li svg"], {
         y: "-62px",
       })
       .set(".close-but", {
@@ -247,7 +247,7 @@ export default function Header() {
                 <span className='text-[12px]'>Navigation</span>
                 <span className='h-[1px] w-[85px] bg-black'></span>
               </div>
-              <ul className='flex cursor-pointer flex-col gap-4 text-[clamp(2.5rem,1.5rem+2.0833vw,4rem)] font-light leading-[100%]'>
+              <ul className='items-list flex cursor-pointer flex-col gap-4 text-[clamp(2.5rem,1.5rem+2.0833vw,4rem)] font-light leading-[100%]'>
                 <li
                   onClick={() => scrollTo(0)}
                   className='flex cursor-pointer items-end gap-[30px] overflow-hidden leading-[100%]'

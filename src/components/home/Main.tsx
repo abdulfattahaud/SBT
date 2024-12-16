@@ -39,6 +39,8 @@ function Header() {
           onClick={() => {
             document.body.classList.add("modal-open");
             lenis?.stop();
+            document.body.setAttribute("data-lenis-prevent", "true");
+            document.body.classList.add("overflow-hidden");
           }}
           className='sbt-but !hidden bg-[#F1F1F1] text-black md:!flex'
         >

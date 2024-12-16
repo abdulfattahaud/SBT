@@ -17,51 +17,52 @@ interface SliderItem {
 
 const sliderData: SliderItem[] = [
   {
-    title: "GRAPHIC DESIGN",
-    des: "IDEATION / WEBDESIGN / PRODUCT",
+    title: "UI/UX design",
+    des: "Designing Experiences That Delight",
     pText: `
-    We specialize in IT solutions like Web Design, UI/UX Design, Branding, and App DevelopmentWe specialize in IT solutions like Web Design, UI/UX Design, Branding, and App DevelopmentWe specialize in IT solutions like Web Design, UI/UX Design, Branding, and App DevelopmentWe specialize in IT solutions like Web Design, UI/UX Design, Branding, and App DevelopmentWe specialize in IT solutions like Web Design, UI/UX Design, Branding, and App DevelopmentWe specialize in IT solutions like Web Design, UI/UX Design, Branding, and App Development
+    At Step by Tech, we believe great design is the foundation of exceptional user experiences. Our UI/UX design process begins with understanding your users and their needs. From wireframes to prototypes, we focus on crafting intuitive, visually appealing interfaces that drive engagement and usability. By blending creativity with functionality, we ensure every interaction leaves a lasting impression.
     `,
     image: {
-      src: "/slider-01.png",
+      src: "/projects/01.png",
       alt: "slider-01",
     },
     index: "01",
   },
   {
-    title: "3D - MADE",
-    des: "IDEATION / WEBDESIGN",
+    title: "Motion / 3D",
+    des: "Bringing Ideas to Life in Motion",
     pText: `
-    We specialize in IT solutions like Web Design, UI/UX Design, Branding, and App DevelopmentWe specialize in IT solutions like Web Design, UI/UX Design, Branding, and App DevelopmentWe specialize in IT solutions like Web Design, UI/UX Design, Branding, and App DevelopmentWe specialize in IT solutions like Web Design, UI/UX Design, Branding, and App DevelopmentWe specialize in IT solutions like Web Design, UI/UX Design, Branding, and App DevelopmentWe specialize in IT solutions like Web Design, UI/UX Design, Branding, and App Development
+    At Step by Tech, we specialize in creating stunning motion graphics and 3D animations that captivate and inspire. Our process begins with understanding your vision and crafting dynamic visuals that align with your brand identity. From concept to final render, we combine creativity and cutting-edge technology to deliver immersive experiences that elevate your storytelling and engage your audience.
     `,
     image: {
-      src: "/slider-02.png",
+      src: "/projects/02.png",
       alt: "slider-02",
     },
     index: "02",
   },
   {
-    title: "GRAPHIC DESIGN",
-    des: "IDEATION / WEBDESIGN / PRODUCT",
+    title: "Graphic design",
+    des: "Designing Visuals That Speak Volumes",
     pText: `
-    We specialize in IT solutions like Web Design, UI/UX Design, Branding, and App DevelopmentWe specialize in IT solutions like Web Design, UI/UX Design, Branding, and App DevelopmentWe specialize in IT solutions like Web Design, UI/UX Design, Branding, and App DevelopmentWe specialize in IT solutions like Web Design, UI/UX Design, Branding, and App DevelopmentWe specialize in IT solutions like Web Design, UI/UX Design, Branding, and App DevelopmentWe specialize in IT solutions like Web Design, UI/UX Design, Branding, and App Development`,
-    image: {
-      src: "/slider-01.png",
-      alt: "slider-01",
-    },
-    index: "01",
-  },
-  {
-    title: "3D - MADE",
-    des: "IDEATION / WEBDESIGN",
-    pText: `
-    We specialize in IT solutions like Web Design, UI/UX Design, Branding, and App DevelopmentWe specialize in IT solutions like Web Design, UI/UX Design, Branding, and App DevelopmentWe specialize in IT solutions like Web Design, UI/UX Design, Branding, and App DevelopmentWe specialize in IT solutions like Web Design, UI/UX Design, Branding, and App DevelopmentWe specialize in IT solutions like Web Design, UI/UX Design, Branding, and App DevelopmentWe specialize in IT solutions like Web Design, UI/UX Design, Branding, and App Development
+    At Step by Tech, our graphic design process is all about turning ideas into impactful visuals. We collaborate closely with you to understand your brand’s identity and message, creating designs that resonate with your audience. From logos and branding to marketing materials, we combine creativity, precision, and modern design trends to deliver compelling visuals that make your brand stand out.
     `,
     image: {
-      src: "/slider-02.png",
-      alt: "slider-02",
+      src: "/projects/03.png",
+      alt: "slider-03",
     },
-    index: "02",
+    index: "03",
+  },
+  {
+    title: "Product branding",
+    des: "Building Brands That Leave a Lasting Impression",
+    pText: `
+    At Step by Tech, we help you craft a powerful and cohesive brand identity that resonates with your audience. Our product branding process includes in-depth market research, creative strategy, and visual storytelling to ensure your brand stands out in a competitive market. From logos and color palettes to messaging and tone, we align every element to reflect your vision and values, creating a brand that inspires trust and loyalty.
+    `,
+    image: {
+      src: "/projects/04.png",
+      alt: "slider-04",
+    },
+    index: "04",
   },
 ];
 
@@ -149,7 +150,7 @@ const SliderCard = ({ title, index, des, pText, image }: SliderItem) => {
   return (
     <div
       ref={item}
-      className='flex h-full w-full flex-col gap-[32px] rounded-[56px] bg-[#DAC8FF8F] p-[30px] even:mt-[50px] even:bg-[#FECDFF52] sm:p-[clamp(1.5rem,0.8333rem+1.3889vw,2.5rem)]'
+      className='flex h-full w-full flex-col gap-[32px] rounded-[56px] bg-[#DAC8FF8F] p-[30px] even:bg-[#FECDFF52] sm:p-[clamp(1.5rem,0.8333rem+1.3889vw,2.5rem)]'
     >
       <header className='flex items-center justify-between'>
         <h4 className='text-[clamp(2.5rem,1.8333rem+1.3889vw,3.5rem)] font-black leading-[128%]'>{index}</h4>
@@ -176,7 +177,7 @@ const SliderCard = ({ title, index, des, pText, image }: SliderItem) => {
         <h3 className='text-[clamp(1.25rem,1.0833rem+0.3472vw,1.5rem)] font-bold uppercase leading-[133%]'>{title}</h3>
         <p className='text-[clamp(1rem,0.8333rem+0.3472vw,1.25rem)] font-normal uppercase leading-[140%]'>{des}</p>
       </div>
-      <div className='content-box relative h-[390px]' ref={contentBoxRef}>
+      <div className='content-box relative h-[300px]' ref={contentBoxRef}>
         <Image
           src={image.src}
           width={520}
@@ -221,7 +222,7 @@ export default function ProjectsSlider() {
   }, []);
   return (
     <div className='relative mx-auto max-w-[1440px]'>
-      <div className='relative mb-[150px] flex h-screen min-h-[800px] items-center justify-center overflow-hidden p-[60px_40px_20px] pt-[60px] md:p-[120px_80px_30px] lg:p-[180px_120px_80px]'>
+      <div className='relative mb-[150px] flex min-h-screen items-center justify-center overflow-hidden p-[60px_40px_20px] pt-[60px] md:p-[120px_80px_30px] lg:p-[180px_120px_80px]'>
         <Image
           src='/grade.png'
           alt='grade'
@@ -240,9 +241,9 @@ export default function ProjectsSlider() {
           plugins={[WheelGesturesPlugin({ forceWheelAxis: "x" })]}
           className='flex flex-col justify-between gap-[20px]'
         >
-          <CarouselContent>
+          <CarouselContent className='items-end'>
             {sliderData.map((item, index) => (
-              <CarouselItem key={index} className='md:basis-1/2'>
+              <CarouselItem key={index} className='odd:mb-[50px] md:basis-1/2 md:pl-[88px]'>
                 <SliderCard {...item} />
               </CarouselItem>
             ))}

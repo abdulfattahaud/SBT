@@ -88,7 +88,8 @@ export default function Company() {
               <div className='text-wrapper flex flex-col gap-4'>
                 <h4 className='text-[clamp(1.625rem,1.375rem+0.5208vw,2rem)] leading-[125%]'>Website Dev</h4>
                 <p className='text-base leading-[150%]'>
-                  help you to build website company that is modern, user friendly, good CEO, and Clean design
+                  Designing responsive, user-friendly websites that elevate your brand and deliver impactful online
+                  experiences.
                 </p>
               </div>
             </div>
@@ -104,9 +105,9 @@ export default function Company() {
             <div className='relative z-[2] flex flex-col lg:max-w-[53%]'>
               <Image src='/pen.svg' alt='Pen' width={60} height={60} className='mb-[24px] size-[60px]' />
               <div className='text-wrapper flex flex-col gap-4'>
-                <h4 className='text-[clamp(1.625rem,1.375rem+0.5208vw,2rem)] leading-[125%]'>UI/UX Design</h4>
+                <h4 className='text-[clamp(1.625rem,1.375rem+0.5208vw,2rem)] leading-[125%]'>AI & Blockchain</h4>
                 <p className='text-base leading-[150%]'>
-                  help you to build website company that is modern, user friendly, good CEO, and Clean design
+                  Harnessing the power of AI and Blockchain to drive innovation and build secure, intelligent solutions.
                 </p>
               </div>
             </div>
@@ -130,7 +131,8 @@ export default function Company() {
               <div className='text-wrapper flex flex-col gap-4'>
                 <h4 className='text-[clamp(1.625rem,1.375rem+0.5208vw,2rem)] leading-[125%]'>Game Dev</h4>
                 <p className='text-base leading-[150%]'>
-                  help you to build website company that is modern, user friendly, good CEO, and Clean design
+                  Creating immersive and engaging games with cutting-edge technology for an unforgettable player
+                  experience.
                 </p>
               </div>
             </div>
@@ -154,7 +156,8 @@ export default function Company() {
               <div className='text-wrapper flex flex-col gap-4'>
                 <h4 className='text-[clamp(1.625rem,1.375rem+0.5208vw,2rem)] leading-[125%]'>Mobile Dev</h4>
                 <p className='text-base leading-[150%]'>
-                  help you to build website company that is modern, user friendly, good CEO, and Clean design
+                  Building seamless, high-performance mobile apps tailored to meet your business needs and delight your
+                  users.
                 </p>
               </div>
             </div>

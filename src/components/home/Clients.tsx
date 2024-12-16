@@ -27,13 +27,12 @@ export default function Clients() {
             excellence every step of the way
           </p>
         </header>
-        <div className='grid grid-cols-3 grid-rows-2 gap-x-5 gap-y-7'>
+        <div className='flex flex-wrap justify-center gap-x-5 gap-y-7'>
           <SliderItem img={{ src: "/clients/zadlaw.png", alt: "" }} />
           <SliderItem img={{ src: "/clients/vidnik.png", alt: "" }} />
           <SliderItem img={{ src: "/clients/mark.png", alt: "" }} />
-          <SliderItem img={{ src: "/clients/zadlaw.png", alt: "" }} />
-          <SliderItem img={{ src: "/clients/vidnik.png", alt: "" }} />
-          <SliderItem img={{ src: "/clients/mark.png", alt: "" }} />
+          <SliderItem img={{ src: "/clients/unity.png", alt: "" }} />
+          <SliderItem img={{ src: "/clients/gma.png", alt: "" }} />
         </div>
       </div>
     </div>

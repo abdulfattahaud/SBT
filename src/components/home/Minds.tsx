@@ -17,7 +17,10 @@ export default function Minds() {
     fadeIn([".minds-text p"], ".minds-text", "lines", { stagger: 0.1, delay: 0.75 });
 
     split(".image-outer-wrapper p", "lines,words");
-
+    gsap.set([ref.current?.querySelectorAll(".image-outer-wrapper p .line")], {
+      paddingBottom: "4px",
+      marginBottom: "-4px",
+    });
     if (!ref.current) return;
     const tl = gsap.timeline();
     tl.set(ref.current.querySelectorAll("p .line"), {
@@ -92,9 +95,9 @@ export default function Minds() {
           <Image src='/minds-bg-large.png' alt='' width={1900} height={1200} className='h-full w-full object-cover' />
         </div>
         <p className='absolute bottom-0 left-0 z-[10] px-[30px] pb-[80px] text-center text-[32px] leading-[120%] text-white md:mx-[10vw]'>
-          Our passionate innovators and tech enthusiasts are dedicated to creating visually stunning and functional
-          solutions. With diverse skills and a commitment to excellence, we push the boundaries of technology and design
-          to bring your vision to life
+          Our team of innovators and tech experts is driven by a passion for crafting beautiful, functional solutions.
+          With a diverse skill set and unwavering dedication, we strive to redefine the limits of design and technology.
+          Let us turn your ideas into reality.
         </p>
       </div>
       <Clients />

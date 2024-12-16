@@ -14,6 +14,7 @@ interface SubmitModalProps {
   companyName: string;
   howYouHearAboutUs: string;
   types: string[] | null;
+  approve: boolean;
 }
 
 const defaultValues: SubmitModalProps = {
@@ -24,6 +25,7 @@ const defaultValues: SubmitModalProps = {
   companyName: "",
   howYouHearAboutUs: "",
   types: [] as string[],
+  approve: false,
 };
 
 const CustomCheckBox = ({
@@ -103,10 +105,17 @@ export default function SubmitModal() {
     { label: "Software Development", checked: false },
     { label: "Marketing - Other", checked: false },
   ]);
+  const [approve, setApprove] = useState(false);
   register("types", {
     required: {
       value: true,
       message: "Please select at least one type",
+    },
+  });
+  register("approve", {
+    required: {
+      value: true,
+      message: "Please approve",
     },
   });
   const { toast } = useToast();
@@ -168,10 +177,15 @@ export default function SubmitModal() {
 
   return (
     <div className='modal-wrapper fixed left-0 top-0 z-[100] flex h-screen w-full items-center justify-center bg-[#3837373D]'>
-      <div className='modal relative size-[95%] rounded-[32px] bg-white px-[20px] pt-[80px]'>
+      <div
+        data-lenis-prevent
+        className='modal relative h-[80vh] w-[95%] overflow-scroll rounded-[32px] bg-white p-[40px] sm:w-[80%]'
+      >
         <div
           onClick={() => {
             document.body.classList.remove("modal-open");
+            document.body.classList.remove("overflow-hidden");
+            document.body.removeAttribute("data-lenis-prevent");
             lenis?.start();
           }}
           className='absolute right-[25px] top-[22px] flex size-[40px] cursor-pointer items-center justify-center rounded-full bg-black'
@@ -207,7 +221,7 @@ export default function SubmitModal() {
         </header>
         <form onSubmit={handleSubmit(submit)}>
           <div className='inputs mb-[20px] grid grid-cols-2 gap-x-[56px] gap-y-[24px]'>
-            <div className='relative rounded-[14px] border border-[#00000033] px-[24px] py-[38px]'>
+            <div className='relative rounded-[14px] border border-[#00000033] px-[24px] py-[18px]'>
               <input
                 type='text'
                 placeholder='First Name'
@@ -225,7 +239,7 @@ export default function SubmitModal() {
                 </span>
               )}
             </div>
-            <div className='relative rounded-[14px] border border-[#00000033] px-[24px] py-[38px]'>
+            <div className='relative rounded-[14px] border border-[#00000033] px-[24px] py-[18px]'>
               <input
                 type='text'
                 placeholder='Last Name'
@@ -243,7 +257,7 @@ export default function SubmitModal() {
                 </span>
               )}
             </div>
-            <div className='relative rounded-[14px] border border-[#00000033] px-[24px] py-[38px]'>
+            <div className='relative rounded-[14px] border border-[#00000033] px-[24px] py-[18px]'>
               <input
                 type='text'
                 placeholder='Email'
@@ -265,7 +279,7 @@ export default function SubmitModal() {
                 </span>
               )}
             </div>
-            <div className='relative rounded-[14px] border border-[#00000033] px-[24px] py-[38px]'>
+            <div className='relative rounded-[14px] border border-[#00000033] px-[24px] py-[18px]'>
               <input
                 type='text'
                 placeholder='Phone'
@@ -287,7 +301,7 @@ export default function SubmitModal() {
                 </span>
               )}
             </div>
-            <div className='relative rounded-[14px] border border-[#00000033] px-[24px] py-[38px]'>
+            <div className='relative rounded-[14px] border border-[#00000033] px-[24px] py-[18px]'>
               <input
                 type='text'
                 placeholder='Company Name'
@@ -305,7 +319,7 @@ export default function SubmitModal() {
                 </span>
               )}
             </div>
-            <div className='relative rounded-[14px] border border-[#00000033] px-[24px] py-[38px]'>
+            <div className='relative rounded-[14px] border border-[#00000033] px-[24px] py-[18px]'>
               <input
                 type='text'
                 placeholder='How you hear about us'
@@ -326,14 +340,24 @@ export default function SubmitModal() {
             ))}
             {errors.types && <span className='right-[24px] top-1/2 text-red-500'>{errors.types!.message}</span>}
           </div>
-          {/* <CustomCheckBox
-            id={"check10"}
-            label={"I consent to processing of my personal data entered above for Step By Tech to contact me"}
-          /> */}
+          <div className='relative'>
+            <CustomCheckBox
+              id={"check10"}
+              label={"I consent to processing of my personal data entered above for Step By Tech to contact me"}
+              checked={approve}
+              onChange={() => {
+                setApprove(!approve);
+                setValue("approve", !approve);
+              }}
+            />
+            {errors.approve && (
+              <span className='absolute left-[58px] top-[30px] text-red-500'>{errors.approve!.message}</span>
+            )}
+          </div>
           <button
             id='submit'
             type='submit'
-            className='mx-auto flex h-[88px] w-[400px] cursor-pointer items-center justify-end gap-[80px] rounded-[80px] bg-white p-2 text-[32px] font-medium'
+            className='mx-auto mt-[20px] flex h-[60px] w-[300px] cursor-pointer items-center justify-end gap-[30px] rounded-[80px] bg-white p-2 text-[24px] font-medium'
             style={{
               boxShadow: "0px 4px 100px 0px #55555540",
             }}
