@@ -5,8 +5,8 @@ import { fadeIn } from "@/src/lib/animations";
 
 const SliderItem = ({ img }: { img: { src: string; alt: string } }) => {
   return (
-    <div className='flex h-[156px] items-center justify-center rounded-[32px] bg-black px-[clamp(3.125rem,1.0417rem+4.3403vw,6.25rem)] py-[48px]'>
-      <Image src={img.src} alt={img.alt} className='max-w-[220px]' width={275} height={100} />
+    <div className='flex h-[clamp(7.5rem,5.1393rem+4.918vw,9.75rem)] w-[clamp(9.375rem,-4.1939rem+28.2686vw,29.375rem)] items-center justify-center rounded-[32px] bg-black px-[20px]'>
+      <Image src={img.src} alt={img.alt} className='w-full max-w-[220px]' width={275} height={100} />
     </div>
   );
 };

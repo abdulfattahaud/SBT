@@ -73,10 +73,7 @@ export default function Company() {
           <div className='curve-line left-[-55px] top-0 mt-[-4px] h-[550px] w-[62px] rounded-l-[48px] border-4 border-[#854CFF] border-r-transparent md:left-[-52px]'></div>
         </div>
         <div className='header-2 mb-[140px] flex flex-col gap-8'>
-          <h3 className='text-[clamp(2.125rem,0.7083rem+2.9514vw,4.25rem)] leading-[110%]'>
-            Let’s work together
-            <br className='hidden sm:block' /> with our us
-          </h3>
+          <h3 className='text-[clamp(2.125rem,0.7083rem+2.9514vw,4.25rem)] leading-[110%]'>Let’s work together</h3>
           <p className='max-w-[440px] text-base leading-[175%]'>
             We help you build a modern, user-friendly website/Apps with a clean and elegant design.
           </p>

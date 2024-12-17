@@ -12,6 +12,7 @@ export default function TalkModal() {
     handleSubmit,
     formState: { errors },
     resetField,
+    watch,
   } = useForm({
     defaultValues: {
       fullName: "",
@@ -20,6 +21,11 @@ export default function TalkModal() {
       message: "",
     },
   });
+  const name = watch("fullName");
+  const email = watch("email");
+  const phone = watch("phone");
+  const message = watch("message");
+
   const submit = (data: any) => {
     toast({
       title: "Success",
@@ -75,22 +81,36 @@ export default function TalkModal() {
           </h2>
         </header>
         <div className='mb-[30px] flex gap-4'>
-          <Link href='google.com' className='w-max rounded-[65px] border-2 px-5 py-2 text-base'>
+          <Link
+            href='https://www.linkedin.com/company/stepbytech1/'
+            target='_blank'
+            className='w-max rounded-[65px] border-2 px-5 py-2 text-base'
+          >
             LinkedIn
           </Link>
-          <Link href='google.com' className='w-max rounded-[65px] border-2 px-5 py-2 text-base'>
+          <Link target='_blank' href='/' className='w-max rounded-[65px] border-2 px-5 py-2 text-base'>
             Facebook
           </Link>
-          <Link href='google.com' className='w-max rounded-[65px] border-2 px-5 py-2 text-base'>
+          <Link
+            href='https://x.com/StepByTech1'
+            target='_blank'
+            className='w-max rounded-[65px] border-2 px-5 py-2 text-base'
+          >
             Twitter(x)
           </Link>
-          <Link href='google.com' className='w-max rounded-[65px] border-2 px-5 py-2 text-base'>
+          <Link
+            href='https://www.instagram.com/stepbytech/'
+            target='_blank'
+            className='w-max rounded-[65px] border-2 px-5 py-2 text-base'
+          >
             Instagram
           </Link>
         </div>
         <form onSubmit={handleSubmit(submit)}>
           <div className='inputs mb-[20px] grid grid-cols-2 gap-5 text-black'>
-            <div className='relative col-span-2 rounded-[14px] border border-[#00000033] px-[24px] py-[18px]'>
+            <div
+              className={`relative col-span-2 rounded-[14px] border border-[#00000033] px-[24px] py-[18px] transition-colors ${name && "bg-[#E8E8E8]"}`}
+            >
               <input
                 type='text'
                 placeholder='Full Name'
@@ -100,7 +120,7 @@ export default function TalkModal() {
                     message: "Full Name is required",
                   },
                 })}
-                className='w-full text-[20px] leading-[26px] text-[#000000] outline-none'
+                className={`w-full bg-transparent text-[20px] leading-[26px] text-[#000000] outline-none`}
               />
               {errors.fullName && (
                 <span className='absolute right-[24px] top-1/2 translate-y-[-50%] text-red-500'>
@@ -108,7 +128,9 @@ export default function TalkModal() {
                 </span>
               )}
             </div>
-            <div className='relative rounded-[14px] border border-[#00000033] px-[24px] py-[18px]'>
+            <div
+              className={`relative rounded-[14px] border border-[#00000033] px-[24px] py-[18px] transition-colors ${email && "bg-[#E8E8E8]"}`}
+            >
               <input
                 type='text'
                 placeholder='Email'
@@ -122,7 +144,7 @@ export default function TalkModal() {
                     message: "Invalid email",
                   },
                 })}
-                className='w-full text-[20px] leading-[26px] text-[#000000] outline-none'
+                className={`w-full bg-transparent text-[20px] leading-[26px] text-[#000000] outline-none`}
               />
               {errors.email && (
                 <span className='absolute right-[24px] top-1/2 translate-y-[-50%] text-red-500'>
@@ -130,7 +152,9 @@ export default function TalkModal() {
                 </span>
               )}
             </div>
-            <div className='relative rounded-[14px] border border-[#00000033] px-[24px] py-[18px]'>
+            <div
+              className={`relative rounded-[14px] border border-[#00000033] px-[24px] py-[18px] transition-colors ${phone && "bg-[#E8E8E8]"}`}
+            >
               <input
                 type='text'
                 placeholder='Phone'
@@ -144,7 +168,7 @@ export default function TalkModal() {
                     message: "Invalid phone number",
                   },
                 })}
-                className='w-full text-[20px] leading-[26px] text-[#000000] outline-none'
+                className={`w-full bg-transparent text-[20px] leading-[26px] text-[#000000] outline-none`}
               />
               {errors.phone && (
                 <span className='absolute right-[24px] top-1/2 translate-y-[-50%] text-red-500'>
@@ -153,7 +177,9 @@ export default function TalkModal() {
               )}
             </div>
 
-            <div className='relative col-span-2 h-[200px] rounded-[14px] border border-[#00000033] px-[24px] py-[18px]'>
+            <div
+              className={`relative col-span-2 h-[200px] rounded-[14px] border border-[#00000033] px-[24px] py-[18px] transition-colors ${message && "bg-[#E8E8E8]"}`}
+            >
               <textarea
                 {...register("message", {
                   required: {
@@ -161,7 +187,7 @@ export default function TalkModal() {
                     message: "Message is required",
                   },
                 })}
-                className='h-full w-full resize-none outline-none'
+                className={`h-full w-full resize-none bg-transparent outline-none`}
               />
               {errors.message && (
                 <span className='absolute bottom-0 left-[24px] translate-y-[-50%] text-red-500'>
@@ -173,7 +199,7 @@ export default function TalkModal() {
           <button
             id='submit'
             type='submit'
-            className='mx-auto mt-[20px] flex h-[60px] w-[300px] cursor-pointer items-center justify-end gap-[30px] rounded-[80px] bg-white p-2 text-[24px] font-medium'
+            className='mx-auto mt-[20px] flex h-[88px] w-[400px] cursor-pointer items-center justify-end gap-[80px] rounded-[80px] bg-white p-2 text-[30px] font-medium'
             style={{
               boxShadow: "0px 4px 100px 0px #55555540",
             }}

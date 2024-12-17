@@ -217,7 +217,7 @@ export default function Header() {
         <div className='menu-col'></div>
       </div> */}
       <div className='menu-screen-wrapper pointer-events-none fixed left-0 top-0 z-[1001] flex w-full justify-end bg-[#3837373D] opacity-0'>
-        <div className='menu-screen flex h-screen w-[45%] translate-x-[100%] gap-[clamp(1.25rem,-1.25rem+5.2083vw,5rem)] bg-white pl-[50px] pt-[74px]'>
+        <div className='menu-screen flex h-screen w-[45%] min-w-[640px] translate-x-[100%] gap-[clamp(1.25rem,-1.25rem+5.2083vw,5rem)] bg-white pl-[50px] pt-[74px]'>
           <button
             onClick={() => menuOut()}
             className='close-but absolute right-3 top-3 z-[10] flex size-[clamp(3.125rem,0.625rem+5.2083vw,6.875rem)] items-center justify-center rounded-full bg-[#854CFF]'

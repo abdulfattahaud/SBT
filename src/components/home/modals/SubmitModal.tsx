@@ -93,6 +93,7 @@ export default function SubmitModal() {
     handleSubmit,
     setValue,
     resetField,
+    watch,
   } = useForm({ defaultValues });
   const [checkBoxes, setCheckBoxes] = useState([
     { label: "UI / UX Design", checked: false },
@@ -106,6 +107,13 @@ export default function SubmitModal() {
     { label: "Marketing - Other", checked: false },
   ]);
   const [approve, setApprove] = useState(false);
+  const first_name = watch("firstName");
+  const last_name = watch("lastName");
+  const email = watch("email");
+  const phone = watch("phone");
+  const company_name = watch("companyName");
+  const hear_about_us = watch("howYouHearAboutUs");
+
   register("types", {
     required: {
       value: true,
@@ -218,7 +226,9 @@ export default function SubmitModal() {
         </header>
         <form onSubmit={handleSubmit(submit)}>
           <div className='inputs mb-[20px] grid grid-cols-2 gap-x-[56px] gap-y-[24px]'>
-            <div className='relative rounded-[14px] border border-[#00000033] px-[24px] py-[18px]'>
+            <div
+              className={`relative rounded-[14px] border border-[#00000033] px-[24px] py-[18px] transition-colors ${first_name && "bg-[#E8E8E8]"}`}
+            >
               <input
                 type='text'
                 placeholder='First Name'
@@ -228,7 +238,7 @@ export default function SubmitModal() {
                     message: "First name is required",
                   },
                 })}
-                className='w-full text-[20px] leading-[26px] text-[#000000] outline-none'
+                className='w-full bg-transparent text-[20px] leading-[26px] text-[#000000] outline-none'
               />
               {errors.firstName && (
                 <span className='absolute right-[24px] top-1/2 translate-y-[-50%] text-red-500'>
@@ -236,7 +246,9 @@ export default function SubmitModal() {
                 </span>
               )}
             </div>
-            <div className='relative rounded-[14px] border border-[#00000033] px-[24px] py-[18px]'>
+            <div
+              className={`relative rounded-[14px] border border-[#00000033] px-[24px] py-[18px] transition-colors ${last_name && "bg-[#E8E8E8]"}`}
+            >
               <input
                 type='text'
                 placeholder='Last Name'
@@ -246,7 +258,7 @@ export default function SubmitModal() {
                     message: "Last Name is required",
                   },
                 })}
-                className='w-full text-[20px] leading-[26px] text-[#000000] outline-none'
+                className='w-full bg-transparent text-[20px] leading-[26px] text-[#000000] outline-none'
               />
               {errors.lastName?.message && (
                 <span className='absolute right-[24px] top-1/2 translate-y-[-50%] text-red-500'>
@@ -254,7 +266,9 @@ export default function SubmitModal() {
                 </span>
               )}
             </div>
-            <div className='relative rounded-[14px] border border-[#00000033] px-[24px] py-[18px]'>
+            <div
+              className={`relative rounded-[14px] border border-[#00000033] px-[24px] py-[18px] transition-colors ${email && "bg-[#E8E8E8]"}`}
+            >
               <input
                 type='text'
                 placeholder='Email'
@@ -268,7 +282,7 @@ export default function SubmitModal() {
                     message: "Invalid email address",
                   },
                 })}
-                className='w-full text-[20px] leading-[26px] text-[#000000] outline-none'
+                className='w-full bg-transparent text-[20px] leading-[26px] text-[#000000] outline-none'
               />
               {errors.email && (
                 <span className='absolute right-[24px] top-1/2 translate-y-[-50%] text-red-500'>
@@ -276,7 +290,9 @@ export default function SubmitModal() {
                 </span>
               )}
             </div>
-            <div className='relative rounded-[14px] border border-[#00000033] px-[24px] py-[18px]'>
+            <div
+              className={`relative rounded-[14px] border border-[#00000033] px-[24px] py-[18px] transition-colors ${phone && "bg-[#E8E8E8]"}`}
+            >
               <input
                 type='text'
                 placeholder='Phone'
@@ -290,7 +306,7 @@ export default function SubmitModal() {
                     message: "Invalid phone number",
                   },
                 })}
-                className='w-full text-[20px] leading-[26px] text-[#000000] outline-none'
+                className='w-full bg-transparent text-[20px] leading-[26px] text-[#000000] outline-none'
               />
               {errors.phone && (
                 <span className='absolute right-[24px] top-1/2 translate-y-[-50%] text-red-500'>
@@ -298,7 +314,9 @@ export default function SubmitModal() {
                 </span>
               )}
             </div>
-            <div className='relative rounded-[14px] border border-[#00000033] px-[24px] py-[18px]'>
+            <div
+              className={`relative rounded-[14px] border border-[#00000033] px-[24px] py-[18px] transition-colors ${company_name && "bg-[#E8E8E8]"}`}
+            >
               <input
                 type='text'
                 placeholder='Company Name'
@@ -308,7 +326,7 @@ export default function SubmitModal() {
                     message: "First Name is required",
                   },
                 })}
-                className='w-full text-[20px] leading-[26px] text-[#000000] outline-none'
+                className='w-full bg-transparent text-[20px] leading-[26px] text-[#000000] outline-none'
               />
               {errors.companyName && (
                 <span className='absolute right-[24px] top-1/2 translate-y-[-50%] text-red-500'>
@@ -316,13 +334,30 @@ export default function SubmitModal() {
                 </span>
               )}
             </div>
-            <div className='relative rounded-[14px] border border-[#00000033] px-[24px] py-[18px]'>
-              <input
+            <div
+              className={`relative rounded-[14px] border border-[#00000033] px-[24px] py-[18px] transition-colors ${hear_about_us && "bg-[#E8E8E8]"}`}
+            >
+              {/* <input
                 type='text'
                 placeholder='How you hear about us'
                 {...register("howYouHearAboutUs", { required: false })}
                 className='w-full text-[20px] leading-[26px] text-[#000000] outline-none'
-              />
+              /> */}
+              <select
+                {...register("howYouHearAboutUs", { required: false })}
+                defaultValue=''
+                className='w-full bg-transparent text-[20px] leading-[26px] outline-none'
+              >
+                <option value='' unselectable='on'>
+                  How you hear about us
+                </option>
+                <option value='Google'>Google</option>
+                <option value='Facebook'>Facebook</option>
+                <option value='Instagram'>Instagram</option>
+                <option value='LinkedIn'>LinkedIn</option>
+                <option value='Referral'>Referral</option>
+                <option value='Other'>Other</option>
+              </select>
             </div>
           </div>
           <div className='checks mb-[54px] grid grid-cols-3 gap-3'>
@@ -354,7 +389,7 @@ export default function SubmitModal() {
           <button
             id='submit'
             type='submit'
-            className='mx-auto mt-[20px] flex h-[60px] w-[300px] cursor-pointer items-center justify-end gap-[30px] rounded-[80px] bg-white p-2 text-[24px] font-medium'
+            className='mx-auto mt-[20px] flex h-[88px] w-[400px] cursor-pointer items-center justify-end gap-[80px] rounded-[80px] bg-white p-2 text-[30px] font-medium'
             style={{
               boxShadow: "0px 4px 100px 0px #55555540",
             }}
