@@ -309,16 +309,28 @@ export default function Header() {
                 <div className='flex flex-col gap-[10px] text-white'>
                   <span className='text-[#FFFFFFB2 text-[20px] font-extralight'>Join our Community </span>
                   <div className='flex gap-4'>
-                    <Link href='google.com' className='w-max rounded-[65px] border-2 px-5 py-2'>
+                    <Link
+                      href='https://www.linkedin.com/company/stepbytech1/'
+                      target='_blank'
+                      className='w-max rounded-[65px] border-2 px-5 py-2'
+                    >
                       LinkedIn
                     </Link>
-                    <Link href='google.com' className='w-max rounded-[65px] border-2 px-5 py-2'>
+                    <Link href='/' target='_blank' className='w-max rounded-[65px] border-2 px-5 py-2'>
                       Facebook
                     </Link>
-                    <Link href='google.com' className='w-max rounded-[65px] border-2 px-5 py-2'>
+                    <Link
+                      href='https://x.com/StepByTech1'
+                      target='_blank'
+                      className='w-max rounded-[65px] border-2 px-5 py-2'
+                    >
                       Twitter(x)
                     </Link>
-                    <Link href='google.com' className='w-max rounded-[65px] border-2 px-5 py-2'>
+                    <Link
+                      href='https://www.instagram.com/stepbytech/'
+                      target='_blank'
+                      className='w-max rounded-[65px] border-2 px-5 py-2'
+                    >
                       Instagram
                     </Link>
                   </div>

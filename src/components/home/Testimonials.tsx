@@ -7,11 +7,11 @@ import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious
 const testimonials = [
   {
     img: {
-      src: "/testimonials/2.png",
+      src: "/testimonials/01.png",
       alt: "",
     },
-    des: "Step by Tech exceeded our expectations! Their team delivered a sleek, user-friendly website that has transformed our online presence. Their professionalism and creativity made the entire process seamless",
-    name: "Sarah L., Mark Media Marketing Manager",
+    des: "Step by Tech’s team brought our vision for Vidnik to life with exceptional creativity and precision. Their attention to detail and commitment to delivering a seamless user experience were unparalleled. They truly went above and beyond to make our app a success.",
+    name: "Nabeel Iqbal,Vidnik Product Manager.",
   },
   {
     img: {
@@ -66,23 +66,29 @@ export default function Testimonials() {
                   </defs>
                 </svg>
 
-                <div className='img-wrapper relative size-[clamp(11.25rem,8.75rem+5.2083vw,15rem)] translate-x-[-120px] rotate-45 overflow-hidden rounded-[40px] bg-[#F2EFF4] leading-3'>
+                <div className='img-wrapper relative size-[clamp(11.25rem,8.75rem+5.2083vw,15rem)] translate-x-[-120px] rounded-[40px] leading-3'>
                   <Image
-                    src='/testimonials/2.png'
-                    alt='iamge'
+                    src={testimonial.img.src}
+                    alt={testimonial.img.alt}
                     width={240}
                     height={240}
-                    className='h-full w-full translate-x-[30px] translate-y-[30px] -rotate-45 object-cover object-top'
+                    className='size-full object-cover object-top'
                   />
+                  <div className='play absolute right-[-30px] top-1/2 z-[1] flex size-[57px] translate-y-[-50%] items-center justify-center rounded-full border-8 border-[#FFFFFF99] bg-[#6C2CC0]'>
+                    <svg width='17' height='20' viewBox='0 0 17 20' fill='none' xmlns='http://www.w3.org/2000/svg'>
+                      <path
+                        d='M0.0634766 2.9522C0.0634766 1.4126 1.73015 0.450351 3.06348 1.22015L15.8135 8.58137C17.1468 9.35117 17.1468 11.2756 15.8135 12.0454L3.06348 19.4066C1.73015 20.1764 0.0634776 19.2142 0.0634776 17.6746L0.0634766 2.9522Z'
+                        fill='white'
+                      />
+                    </svg>
+                  </div>
                 </div>
                 <div className='col-span-3 flex flex-col gap-16'>
                   <p className='text-[clamp(1rem,0.75rem+0.5208vw,1.375rem)] leading-[145%] text-[#292D34]'>
-                    Step by Tech exceeded our expectations! Their team delivered a sleek, user-friendly website that has
-                    transformed our online presence. Their professionalism and creativity made the entire process
-                    seamless
+                    {testimonial.des}
                   </p>
                   <p className='text-[clamp(1.25rem,1.25rem+0vw,1.25rem)] font-bold leading-[140%] text-[#292D34]'>
-                    Sarah L., Mark Media Marketing Manager
+                    {testimonial.name}
                   </p>
                 </div>
               </div>

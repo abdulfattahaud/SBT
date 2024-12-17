@@ -13,7 +13,7 @@ export default function Minds() {
   const ref = useRef<HTMLDivElement>(null);
 
   useGSAP(() => {
-    fadeIn([".minds-header h2", ".minds-header span"], ".minds-text", "words");
+    fadeIn([".minds-header h2"], ".minds-text", "words");
     fadeIn([".minds-text p"], ".minds-text", "lines", { stagger: 0.1, delay: 0.75 });
 
     split(".image-outer-wrapper p", "lines,words");
@@ -79,11 +79,8 @@ export default function Minds() {
         <div className='minds-text mx-auto flex max-w-[1240px] flex-col items-center gap-[14px]'>
           <header className='minds-header flex flex-col items-center gap-[34px]'>
             <h2 className='text-[clamp(3.75rem,2.0833rem+3.4722vw,6.25rem)] leading-[93%]'>Our Creative Minds</h2>
-            <span className='text-[clamp(1.125rem,0.875rem+0.5208vw,1.5rem)] leading-[116%]'>
-              Catch up and record what’s happening with short sound clips.
-            </span>
           </header>
-          <p className='text-[clamp(1.3125rem,0.8542rem+0.9549vw,2rem)] leading-[120%]'>
+          <p className='text-center text-[clamp(1.3125rem,0.8542rem+0.9549vw,2rem)] leading-[120%]'>
             Our passionate innovators and tech enthusiasts are dedicated to creating visually stunning and functional
             solutions. With diverse skills and a commitment to excellence, we push the boundaries of technology and
             design to bring your vision to life
