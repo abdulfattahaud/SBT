@@ -1,22 +1,49 @@
 "use client";
+import { useToast } from "@/src/hooks/use-toast";
+import axios from "axios";
 import { useLenis } from "lenis/react";
 import Link from "next/link";
+import { useForm } from "react-hook-form";
 
 export default function Footer() {
   const lenis = useLenis();
-  // const handleClick = () => {
-  //   lenis!.scrollTo(100, {
-  //     lerp: 0.1,
-  //     duration: 1,
-  //     easing: (t) => t,
-  //     onComplete: () => {
-  //       console.log("Complete!");
-  //     },
-  //   });
-  // };
+  const { toast } = useToast();
+
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+    resetField,
+  } = useForm({ defaultValues: { email: "" } });
+
+  const subScribe = async (data: any) => {
+    try {
+      const res = await axios.post(
+        "https://testing.api.stepbytech.com/api/landing/newsletter-subscription",
+        {
+          email: data.email,
+        },
+        {
+          headers: {
+            "x-api-key": `${process.env.NEXT_PUBLIC_AUTH_API_KEY}`,
+          },
+        },
+      );
+      if (res.data.message === "success") {
+        resetField("email");
+        toast({
+          title: "Success",
+          description: res.data.data.result,
+          variant: "default",
+        });
+      }
+    } catch (error) {
+      console.log(error);
+    }
+  };
   return (
-    <footer className='mx-1 mb-1 flex h-[300px] flex-col justify-between bg-black p-6 text-white'>
-      <div className='flex items-start justify-between'>
+    <footer className='mx-1 mb-1 flex h-[400px] justify-between bg-black px-8 py-6 text-white'>
+      <div className='flex flex-col items-start justify-between'>
         <div className='flex flex-col gap-[20px]'>
           <div className='flex items-start gap-2'>
             <h2 className='text-[28px] font-medium leading-[100%]'>Stepbytech</h2>
@@ -84,88 +111,166 @@ export default function Footer() {
             </defs>
           </svg>
         </div>
-        <button
-          onClick={() =>
-            lenis?.scrollTo(0, {
-              duration: 1,
-              easing: (i) => 1 - Math.pow(1 - i, 4),
-            })
-          }
-          className='test flex size-[40px] items-center justify-center rounded-full bg-white'
-        >
-          <svg width='15' height='16' viewBox='0 0 15 16' fill='none' xmlns='http://www.w3.org/2000/svg'>
-            <path d='M7.5 16L7.5 2M7.5 2L1.5 8M7.5 2L13.5 8' stroke='#18191B' strokeWidth='1.5' />
-          </svg>
-        </button>
+        <ul className='flex flex-col gap-2 text-base'>
+          <li className='flex items-end gap-[10px]'>
+            <Link href='https://x.com/StepByTech1' target='_blank' className='!translate-y-0 hover:underline'>
+              x
+            </Link>
+            <svg width='10' height='9' viewBox='0 0 10 9' fill='none' xmlns='http://www.w3.org/2000/svg'>
+              <path
+                d='M1.42383 8.0582L8.46303 1.01953M8.46303 1.01953L2.15564 1.01953M8.46303 1.01953V7.32692'
+                stroke='#FFFCF1'
+                strokeLinecap='round'
+                strokeLinejoin='round'
+              />
+            </svg>
+          </li>
+          <li className='flex items-end gap-[10px]'>
+            <Link href='' target='_blank' className='!translate-y-0 hover:underline'>
+              Facebook
+            </Link>
+            <svg width='10' height='9' viewBox='0 0 10 9' fill='none' xmlns='http://www.w3.org/2000/svg'>
+              <path
+                d='M1.42383 8.0582L8.46303 1.01953M8.46303 1.01953L2.15564 1.01953M8.46303 1.01953V7.32692'
+                stroke='#FFFCF1'
+                strokeLinecap='round'
+                strokeLinejoin='round'
+              />
+            </svg>
+          </li>
+          <li className='flex items-end gap-[10px]'>
+            <Link
+              href='https://www.instagram.com/stepbytech/'
+              target='_blank'
+              className='!translate-y-0 hover:underline'
+            >
+              Instagram
+            </Link>
+            <svg width='10' height='9' viewBox='0 0 10 9' fill='none' xmlns='http://www.w3.org/2000/svg'>
+              <path
+                d='M1.42383 8.0582L8.46303 1.01953M8.46303 1.01953L2.15564 1.01953M8.46303 1.01953V7.32692'
+                stroke='#FFFCF1'
+                strokeLinecap='round'
+                strokeLinejoin='round'
+              />
+            </svg>
+          </li>
+          <li className='flex items-end gap-[10px]'>
+            <Link
+              href='https://www.linkedin.com/company/stepbytech1/'
+              target='_blank'
+              className='!translate-y-0 hover:underline'
+            >
+              LinkedIn
+            </Link>
+            <svg width='10' height='9' viewBox='0 0 10 9' fill='none' xmlns='http://www.w3.org/2000/svg'>
+              <path
+                d='M1.42383 8.0582L8.46303 1.01953M8.46303 1.01953L2.15564 1.01953M8.46303 1.01953V7.32692'
+                stroke='#FFFCF1'
+                strokeLinecap='round'
+                strokeLinejoin='round'
+              />
+            </svg>
+          </li>
+        </ul>
       </div>
-      <div className='grid grid-cols-[repeat(3,minmax(0,1fr))max-content] px-[20px] pb-[14px]'>
-        <div className='flex items-end'>
-          <ul className='flex flex-col gap-4 text-base'>
-            <li className='flex items-end gap-[10px]'>
-              <Link href='/' className='!translate-y-0'>
-                x
-              </Link>
-              <svg width='10' height='9' viewBox='0 0 10 9' fill='none' xmlns='http://www.w3.org/2000/svg'>
-                <path
-                  d='M1.42383 8.0582L8.46303 1.01953M8.46303 1.01953L2.15564 1.01953M8.46303 1.01953V7.32692'
-                  stroke='#FFFCF1'
-                  strokeLinecap='round'
-                  strokeLinejoin='round'
-                />
-              </svg>
-            </li>
-            <li className='flex items-end gap-[10px]'>
-              <Link href='/' className='!translate-y-0'>
-                Instagram{" "}
-              </Link>
-              <svg width='10' height='9' viewBox='0 0 10 9' fill='none' xmlns='http://www.w3.org/2000/svg'>
-                <path
-                  d='M1.42383 8.0582L8.46303 1.01953M8.46303 1.01953L2.15564 1.01953M8.46303 1.01953V7.32692'
-                  stroke='#FFFCF1'
-                  strokeLinecap='round'
-                  strokeLinejoin='round'
-                />
-              </svg>
-            </li>
-            <li className='flex items-end gap-[10px]'>
-              <Link href='/' className='!translate-y-0'>
-                LinkedIn
-              </Link>
-              <svg width='10' height='9' viewBox='0 0 10 9' fill='none' xmlns='http://www.w3.org/2000/svg'>
-                <path
-                  d='M1.42383 8.0582L8.46303 1.01953M8.46303 1.01953L2.15564 1.01953M8.46303 1.01953V7.32692'
-                  stroke='#FFFCF1'
-                  strokeLinecap='round'
-                  strokeLinejoin='round'
-                />
-              </svg>
-            </li>
-          </ul>
+      <div className='flex basis-[65%] flex-col justify-between'>
+        <div className='flex justify-between'>
+          <div className='flex gap-[10vw]'>
+            <div className='flex flex-col gap-[32px]'>
+              <div className='flex flex-col gap-2'>
+                <span className='text-[10px] text-[#d4d5d996]'>Contact us</span>
+                <Link
+                  href='tel:+97145298418'
+                  className='text-[14px] leading-[120%] text-[#D4D5D9] hover:underline'
+                  target='_blank'
+                >
+                  +971 4 529 8418
+                </Link>
+              </div>
+              <div className='flex flex-col gap-2'>
+                <span className='text-[10px] text-[#d4d5d996]'>Email</span>
+                <Link
+                  href='mailto:info@stepbytech.com'
+                  target='_blank'
+                  className='text-[14px] leading-[120%] text-[#D4D5D9] hover:underline'
+                >
+                  info@stepbytech.com
+                </Link>
+              </div>
+            </div>
+            <div className='flex flex-col gap-[32px]'>
+              <div className='flex flex-col gap-2'>
+                <span className='text-[10px] text-[#d4d5d996]'>ADDRESS</span>
+                <Link
+                  href={"https://maps.app.goo.gl/kokVx1qt5YvmwVPi8"}
+                  target='_blank'
+                  className='text-[14px] leading-[120%] text-[#D4D5D9] hover:underline'
+                >
+                  302E, A1 Building, Dubai Digital Parks, Dubai
+                </Link>
+              </div>
+              <div className='flex flex-col gap-2'>
+                <span className='text-[10px] text-[#d4d5d996]'>Opening hours</span>
+                <span className='text-[20px] leading-[120%] text-[#D4D5D9]'>9am—6pm</span>
+              </div>
+            </div>
+          </div>
+          <button
+            onClick={() =>
+              lenis?.scrollTo(0, {
+                duration: 1,
+                easing: (i) => 1 - Math.pow(1 - i, 4),
+              })
+            }
+            className='test flex size-[40px] items-center justify-center rounded-full bg-white'
+          >
+            <svg width='15' height='16' viewBox='0 0 15 16' fill='none' xmlns='http://www.w3.org/2000/svg'>
+              <path d='M7.5 16L7.5 2M7.5 2L1.5 8M7.5 2L13.5 8' stroke='#18191B' strokeWidth='1.5' />
+            </svg>
+          </button>
         </div>
-        <div className='flex flex-col justify-end gap-[32px]'>
-          <div className='flex flex-col gap-2'>
-            <span className='text-[10px] text-[#d4d5d996]'>Contact us</span>
-            <span className='text-[14px] leading-[120%] text-[#D4D5D9]'>+971 4 529 8418</span>
+        <div className='flex flex-1 justify-between gap-[50px]'>
+          <div className='flex flex-1 flex-col items-center justify-end gap-[50px] md:flex-row md:justify-between'>
+            <div className='flex flex-col gap-2'>
+              <h4 className='text-[24px] font-medium leading-[32px]'>Join our newsletter</h4>
+              <span className='text-[14px] leading-[20px] text-[#EFEDFDB2]'>
+                Keep up to date with everything Reflect
+              </span>
+            </div>
+            <form onSubmit={handleSubmit(subScribe)} className='relative flex flex-1 items-center justify-end gap-2'>
+              <input
+                {...register("email", {
+                  required: {
+                    value: true,
+                    message: "Email is required",
+                  },
+                  pattern: {
+                    value: /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,4}$/i,
+                    message: "Invalid email address",
+                  },
+                })}
+                type='email'
+                className='max-w-[300px] flex-1 rounded-[8px] border border-[#FFFFFF6E] bg-transparent px-3 py-[10px] text-[14px] text-white outline-none placeholder:text-[#EFEDFD99]'
+                placeholder='Enter your email '
+              />
+              {errors.email && (
+                <span className='absolute right-[120px] text-[10px] text-[#FF0000]'>{errors.email.message}</span>
+              )}
+              <button
+                type='submit'
+                className='rounded-[8px] bg-[#303030] px-4 py-2 text-[14px] font-medium leading-[20px] text-[#F4F0FF]'
+                style={{
+                  boxShadow: "0px 0px 12px 0px #FFFFFF14 inset",
+                }}
+              >
+                Subscribe
+              </button>
+            </form>
           </div>
-          <div className='flex flex-col gap-2'>
-            <span className='text-[10px] text-[#d4d5d996]'>Email</span>
-            <span className='text-[14px] leading-[120%] text-[#D4D5D9]'>info@stepbytech.com</span>
+          <div className='flex items-end justify-end'>
+            <span className='text-[10px] text-[#ffffff99]'>© 2024 — Copyright</span>
           </div>
-        </div>
-        <div className='flex flex-col justify-end gap-[32px]'>
-          <div className='flex flex-col gap-2'>
-            <span className='text-[10px] text-[#d4d5d996]'>ADDRESS</span>
-            <span className='text-[14px] leading-[120%] text-[#D4D5D9]'>
-              302E, A1 Building, Dubai Digital Parks, Dubai
-            </span>
-          </div>
-          <div className='flex flex-col gap-2'>
-            <span className='text-[10px] text-[#d4d5d996]'>Opening hours</span>
-            <span className='text-[14px] leading-[120%] text-[#D4D5D9]'>9am—6pm</span>
-          </div>
-        </div>
-        <div className='flex items-end justify-end'>
-          <span className='text-[10px] leading-[130%] text-[#ffffff9f]'>© 2024 — Copyright</span>
         </div>
       </div>
     </footer>

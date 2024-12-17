@@ -57,6 +57,9 @@ export default {
         xs: "400px",
         xxs: "0",
       },
+      fontFamily: {
+        anton: ["Anton", "sans-serif"],
+      },
     },
   },
   plugins: [],

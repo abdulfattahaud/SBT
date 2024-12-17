@@ -18,7 +18,7 @@ function Header() {
     });
   };
   return (
-    <header className='relative z-[1] grid grid-cols-[max-content_max-content] items-center justify-between md:grid-cols-[max-content_auto_206px] lg:grid-cols-[206px_auto_206px]'>
+    <header className='relative z-[1] grid grid-cols-[max-content_max-content] items-center justify-between pl-[40px] md:grid-cols-[max-content_auto_206px] lg:grid-cols-[206px_auto_206px]'>
       <Image
         src={"/logo.png"}
         alt='Step By Tech Logo'
@@ -114,7 +114,7 @@ export default function Main() {
   return (
     <div
       id='home'
-      className='home-main relative mx-[34px] my-[38px] flex h-[calc(100vh-76px)] w-auto flex-col overflow-hidden rounded-[34px] bg-black px-[70px] py-[30px] text-white'
+      className='home-main relative mx-[34px] my-[38px] flex h-[calc(100vh-76px)] w-auto flex-col overflow-hidden rounded-[34px] bg-black px-[30px] pb-[24px] pt-[30px] text-white'
     >
       <Header />
       <Image
@@ -258,7 +258,7 @@ export default function Main() {
           </svg>
         </div>
       </main>
-      <footer className='flex flex-col items-center justify-between gap-4 rounded-[16px] bg-[#48484873] px-8 py-[1.125rem] backdrop-blur-[30px] md:flex-row'>
+      <footer className='flex flex-col items-center justify-between gap-4 rounded-[16px] bg-[#48484873] px-8 py-[18px] backdrop-blur-[30px] md:flex-row'>
         <p className='text-base leading-[166%] sm:text-[clamp(0.75rem,0.3936rem+0.7426vw,1.3125rem)] md:max-w-[37vw]'>
           At Step By Tech, we drive innovation by blending creativity with cutting-edge technology to deliver
           transformative solutions. Our expertise spans diverse industries, turning visions into impactful realities.

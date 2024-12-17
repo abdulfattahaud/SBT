@@ -1,9 +1,11 @@
 "use client";
 import { fadeIn } from "@/src/lib/animations";
+import { useLenis } from "lenis/react";
 import Image from "next/image";
 import { useEffect } from "react";
 
 export default function Join() {
+  const lenis = useLenis();
   useEffect(() => {
     fadeIn([".join-text h2", ".join-text p"], ".join-text", "words");
   }, []);
@@ -36,7 +38,15 @@ export default function Join() {
           Partner with us to transform your ideas into reality with innovative, custom-built tech solutions. Experience
           a collaborative journey that drives success and growth.
         </p>
-        <button className='flex h-[62px] w-max items-center justify-between gap-4 rounded-[30px] bg-black py-2 pl-[clamp(1.375rem,0.7083rem+1.3889vw,2.375rem)] pr-[8px] text-[18px] text-base font-bold text-white'>
+        <button
+          onClick={() => {
+            document.body.classList.add("talk-modal-open");
+            document.body.classList.add("overflow-hidden");
+            document.body.setAttribute("data-lenis-prevent", "true");
+            lenis?.start();
+          }}
+          className='flex h-[62px] w-max items-center justify-between gap-4 rounded-[30px] bg-black py-2 pl-[clamp(1.375rem,0.7083rem+1.3889vw,2.375rem)] pr-[8px] text-[18px] text-base font-bold text-white'
+        >
           <span className='capitalize'>Become a client</span>
           <div className='flex h-full items-center justify-center rounded-full bg-white px-[25px]'>
             <svg width='17' height='14' viewBox='0 0 17 14' fill='none' xmlns='http://www.w3.org/2000/svg'>

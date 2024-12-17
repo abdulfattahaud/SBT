@@ -12,7 +12,12 @@ const Header = () => {
   return (
     <div className='relative z-[1] mb-[20px] px-[40px] sm:px-[80px] md:px-[160px]'>
       <header className='dev-header flex flex-col items-center justify-between gap-[12px] pt-[30px]'>
-        <span className='rounded-[30px] bg-[#4D2F8C] px-[14px] py-[5px] text-[14px] font-medium text-[#E59CFF]'>
+        <span
+          className='rounded-[30px] border border-[#4D2F8C] bg-transparent px-[14px] py-[5px] text-[14px] font-medium text-[#E59CFF]'
+          style={{
+            boxShadow: "0px -7px 11px 0px #A48FFF1F inset",
+          }}
+        >
           Empowering Your Vision with Expertise
         </span>
         <h1 className='text-center text-[48px] leading-[116%] text-white'>Why Choose Us</h1>

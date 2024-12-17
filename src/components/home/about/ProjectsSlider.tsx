@@ -153,7 +153,14 @@ const SliderCard = ({ title, index, des, pText, image }: SliderItem) => {
       className='flex h-full w-full flex-col gap-[32px] rounded-[56px] bg-[#DAC8FF8F] p-[30px] even:bg-[#FECDFF52] sm:p-[clamp(1.5rem,0.8333rem+1.3889vw,2.5rem)]'
     >
       <header className='flex items-center justify-between'>
-        <h4 className='text-[clamp(2.5rem,1.8333rem+1.3889vw,3.5rem)] font-black leading-[128%]'>{index}</h4>
+        <h4
+          className='font-anton text-[clamp(2.5rem,1.8333rem+1.3889vw,3.5rem)] font-bold leading-[128%]'
+          style={{
+            letterSpacing: "-1.12px",
+          }}
+        >
+          {index}
+        </h4>
         <button
           onClick={() => showText()}
           className='flex h-[clamp(2.625rem,1.375rem+2.6042vw,4.5rem)] w-[clamp(3.625rem,2.375rem+2.6042vw,5.5rem)] items-center justify-center rounded-[50px] bg-white'
@@ -174,8 +181,8 @@ const SliderCard = ({ title, index, des, pText, image }: SliderItem) => {
         </button>
       </header>
       <div className='flex flex-col gap-2'>
-        <h3 className='text-[clamp(1.25rem,1.0833rem+0.3472vw,1.5rem)] font-bold uppercase leading-[133%]'>{title}</h3>
-        <p className='text-[clamp(1rem,0.8333rem+0.3472vw,1.25rem)] font-normal uppercase leading-[140%]'>{des}</p>
+        <h3 className='text-[clamp(1.25rem,1.0833rem+0.3472vw,1.5rem)] font-bold capitalize leading-[133%]'>{title}</h3>
+        <p className='text-[clamp(1rem,0.8333rem+0.3472vw,1.25rem)] font-normal capitalize leading-[140%]'>{des}</p>
       </div>
       <div className='content-box relative h-[300px]' ref={contentBoxRef}>
         <Image
@@ -186,7 +193,7 @@ const SliderCard = ({ title, index, des, pText, image }: SliderItem) => {
           className='absolute left-0 top-0 size-full rounded-[32px] object-cover'
         />
         <div className='hidden-text absolute left-0 top-0'>
-          <p className='font-base leading-[162%] *:opacity-0'>{pText}</p>
+          <p className='font-base font-semibold leading-[162%] *:opacity-0'>{pText}</p>
         </div>
       </div>
     </div>

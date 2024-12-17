@@ -1,7 +1,7 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
-
+@import url("https://fonts.googleapis.com/css2?family=Anton&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap");
 .sbt-but {
   @apply flex items-center gap-3.5 rounded-[30px] px-6 py-3 text-base;
 }
@@ -120,4 +120,10 @@ html.has-smooth-scroll body {
   100% {
     transform: rotate(-360deg);
   }
+}
+
+.anton-regular {
+  font-family: "Anton", sans-serif;
+  font-weight: 400;
+  font-style: normal;
 }
