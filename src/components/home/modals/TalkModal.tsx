@@ -159,9 +159,9 @@ export default function TalkModal() {
           </Link>
         </div>
         <form onSubmit={handleSubmit(submit)} className='flex flex-1 flex-col justify-between'>
-          <div className='inputs mb-[20px] grid grid-cols-2 gap-5 text-black'>
+          <div className='inputs mb-[20px] grid grid-cols-1 gap-5 text-black sm:grid-cols-2'>
             <div
-              className={`relative col-span-2 rounded-[14px] border border-[#00000033] px-[24px] py-[18px] transition-colors ${name && "bg-[#E8E8E8]"}`}
+              className={`relative rounded-[14px] border border-[#00000033] px-[24px] py-[18px] transition-colors sm:col-span-2 ${name && "bg-[#E8E8E8]"}`}
             >
               <input
                 type='text'
@@ -181,7 +181,7 @@ export default function TalkModal() {
               )}
             </div>
             <div
-              className={`relative col-span-2 rounded-[14px] border border-[#00000033] px-[24px] py-[18px] transition-colors ${email && "bg-[#E8E8E8]"}`}
+              className={`relative rounded-[14px] border border-[#00000033] px-[24px] py-[18px] transition-colors ${email && "bg-[#E8E8E8]"}`}
             >
               <input
                 type='text'
@@ -205,7 +205,7 @@ export default function TalkModal() {
               )}
             </div>
             <div
-              className={`relative col-span-2 rounded-[14px] border border-[#00000033] px-[24px] py-[18px] transition-colors ${phone && "bg-[#E8E8E8]"}`}
+              className={`relative rounded-[14px] border border-[#00000033] px-[24px] py-[18px] transition-colors ${phone && "bg-[#E8E8E8]"}`}
             >
               <input
                 type='text'
@@ -230,7 +230,7 @@ export default function TalkModal() {
             </div>
 
             <div
-              className={`relative col-span-2 h-[200px] rounded-[14px] border border-[#00000033] px-[24px] py-[18px] transition-colors ${message && "bg-[#E8E8E8]"}`}
+              className={`relative h-[200px] rounded-[14px] border border-[#00000033] px-[24px] py-[18px] transition-colors sm:col-span-2 ${message && "bg-[#E8E8E8]"}`}
             >
               <textarea
                 {...register("message", {
@@ -258,7 +258,7 @@ export default function TalkModal() {
           <button
             id='submit'
             type='submit'
-            className='mx-auto mt-[20px] flex h-[65px] w-full cursor-pointer items-center justify-end rounded-[80px] bg-white p-2 pl-[32px] text-[24px] font-medium sm:h-[88px] sm:w-[400px] sm:gap-[80px] sm:pl-2 sm:text-[30px]'
+            className='mx-auto mt-[20px] flex h-[65px] w-full cursor-pointer items-center justify-end rounded-[80px] bg-white p-2 pl-[32px] text-[24px] font-medium sm:h-[88px] sm:w-[400px] sm:text-[30px]'
             style={{
               boxShadow: "0px 4px 100px 0px #55555540",
             }}

@@ -398,7 +398,7 @@ export default function SubmitModal() {
           <button
             id='submit'
             type='submit'
-            className='mx-auto mt-[20px] flex h-[65px] w-full cursor-pointer items-center justify-end rounded-[80px] bg-white p-2 pl-[32px] text-[24px] font-medium sm:h-[88px] sm:w-[400px] sm:gap-[80px] sm:pl-2 sm:text-[30px]'
+            className='mx-auto mt-[20px] flex h-[65px] w-full cursor-pointer items-center justify-end rounded-[80px] bg-white p-2 pl-[32px] text-[24px] font-medium sm:h-[88px] sm:w-[400px] sm:text-[30px]'
             style={{
               boxShadow: "0px 4px 100px 0px #55555540",
             }}
