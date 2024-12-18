@@ -43,4 +43,37 @@ const fadeIn = (items: TargetElement[], target: string | HTMLElement, splitType:
     // toggleActions: "play reverse play reverse
   });
 };
-export { fadeIn };
+const fadeEl = (items: TargetElement[], target: string | HTMLElement, additionalProps?: any) => {
+  const tl = gsap.timeline({
+    defaults: {
+      ease: (i) => 1 - Math.pow(1 - i, 4),
+      duration: 1.25,
+    },
+  });
+  tl.fromTo(
+    items,
+    {
+      opacity: 0,
+      filter: "blur(15px)",
+      z: -200,
+      y: 40,
+    },
+    {
+      filter: "blur(0px)",
+      opacity: 1,
+      z: 0,
+      y: 0,
+      stagger: 0.07,
+      ...additionalProps,
+    },
+  );
+
+  ScrollTrigger.create({
+    trigger: target,
+    markers: false,
+    start: "top 50%",
+    animation: tl,
+    // toggleActions: "play reverse play reverse
+  });
+};
+export { fadeIn, fadeEl };

@@ -6,56 +6,112 @@ export default function Loading() {
   useEffect(() => {
     gsap.config({ force3D: true });
     const tl = gsap.timeline();
-    tl.set("html", {
-      cursor: "wait",
-    }).set(".home-main", {
-      margin: 0,
-      borderRadius: 0,
-      // height: "calc(100vh - 76px)",
-      padding: "68px 104px",
+    const mm = gsap.matchMedia();
+    mm.add("screen and (min-width: 768px)", () => {
+      tl.set("html", {
+        cursor: "wait",
+      }).set(".home-main", {
+        margin: 0,
+        borderRadius: 0,
+        // height: "calc(100vh - 76px)",
+        padding: "68px 104px",
+      });
+      tl.to(
+        ".logo",
+        {
+          duration: 0.5,
+          opacity: 1,
+        },
+        "<",
+      )
+        .to(
+          ".logo img",
+          {
+            yPercent: -140,
+            duration: 1.2,
+            ease: "expo.inOut",
+          },
+          ">.25",
+        )
+        .to(
+          ".col",
+          {
+            yPercent: -110,
+            // duration: ,
+            duration: 1.2,
+            ease: "expo.inOut",
+            stagger: 0.05,
+          },
+          "< 0.25",
+        )
+        .to(
+          ".home-main",
+          {
+            // height: "auto",
+            margin: "38px 34px",
+            padding: "30px 70px",
+            borderRadius: "34px",
+            duration: 1.2,
+            ease: "expo.inOut",
+          },
+          "<0.5",
+        );
+      tl.set("html", {
+        cursor: "auto",
+      });
     });
-    tl.to(
-      ".logo",
-      {
-        duration: 0.5,
-        opacity: 1,
-      },
-      "<",
-    )
-      .to(
-        ".logo img",
+    mm.add("screen and (max-width: 767px)", () => {
+      tl.set("html", {
+        cursor: "wait",
+      }).set(".home-main", {
+        margin: 0,
+        borderRadius: 0,
+        // height: "calc(100vh - 76px)",
+        padding: "8px",
+      });
+      tl.to(
+        ".logo",
         {
-          yPercent: -140,
-          duration: 1.2,
-          ease: "expo.inOut",
+          duration: 0.5,
+          opacity: 1,
         },
-        ">.25",
+        "<",
       )
-      .to(
-        ".col",
-        {
-          yPercent: -110,
-          // duration: ,
-          duration: 1.2,
-          ease: "expo.inOut",
-          stagger: 0.05,
-        },
-        "< 0.25",
-      )
-      .to(
-        ".home-main",
-        {
-          // height: "auto",
-          margin: "38px 34px",
-          padding: "30px 70px",
-          borderRadius: "34px",
-          duration: 1.2,
-          ease: "expo.inOut",
-        },
-        "<0.5",
-      );
-    tl.set("html", {
-      cursor: "auto",
+        .to(
+          ".logo img",
+          {
+            yPercent: -140,
+            duration: 1.2,
+            ease: "expo.inOut",
+          },
+          ">.25",
+        )
+        .to(
+          ".col",
+          {
+            yPercent: -110,
+            // duration: ,
+            duration: 1.2,
+            ease: "expo.inOut",
+            stagger: 0.05,
+          },
+          "< 0.25",
+        )
+        .to(
+          ".home-main",
+          {
+            // height: "auto",
+            margin: "8px",
+            padding: "30px 8px",
+            borderRadius: "33px",
+            duration: 1.2,
+            ease: "expo.inOut",
+          },
+          "<0.5",
+        );
+      tl.set("html", {
+        cursor: "auto",
+      });
     });
   }, []);
   return (

@@ -8,80 +8,81 @@ import { useLenis } from "lenis/react";
 import Link from "next/link";
 gsap.registerPlugin(ScrollTrigger);
 
-export default function Header() {
-  gsap.config({ force3D: true });
-  const lenis = useLenis();
-
-  const menuIn = () => {
-    const tl = gsap.timeline();
-    lenis?.stop();
-    tl.add("start", 0);
-    tl.to(
-      ".menu-screen-wrapper",
+export const menuIn = () => {
+  const tl = gsap.timeline();
+  // lenis?.stop();
+  tl.add("start", 0);
+  tl.to(
+    ".menu-screen-wrapper",
+    {
+      pointerEvents: "auto",
+      opacity: 1,
+      duration: 0.5,
+      ease: "expo.inOut",
+    },
+    "start",
+  )
+    .to(
+      ".menu-screen",
       {
-        pointerEvents: "auto",
-        opacity: 1,
-        duration: 0.5,
+        x: 0,
+        duration: 1,
         ease: "expo.inOut",
       },
       "start",
     )
-      .to(
-        ".menu-screen",
-        {
-          x: 0,
-          duration: 1,
-          ease: "expo.inOut",
-        },
-        "start",
-      )
-      .to(
-        ".close-but",
-        {
-          scale: 1,
-          // duration: 1.6,
-          ease: "expo.inOut",
-        },
-        "start+=.5",
-      )
-      .to(
-        ".text-head",
-        {
-          clipPath: "polygon(0% 0%, 0% 100%, 100% 100%, 100% 0%)",
-          duration: 0.5,
-          ease: "expo.in",
-        },
-        "start+=.75",
-      )
-      .to(
-        ".items-list li span",
-        {
-          y: 0,
-          ease: "expo.out",
-          stagger: 0.1,
-          duration: 0.75,
-        },
-        "start+=.75",
-      )
-      .to(
-        ".items-list li svg",
-        {
-          y: 0,
-          ease: "expo.out",
-          stagger: 0.1,
-          duration: 0.5,
-        },
-        "start+=.75",
-      )
-      .to(
-        ".award-section",
-        {
-          clipPath: "polygon(0% 100%, 0% 0%, 100% 0%, 100% 100%)",
-          ease: "expo.inOut",
-        },
-        "start+=1",
-      );
-  };
+    .to(
+      ".close-but",
+      {
+        scale: 1,
+        // duration: 1.6,
+        ease: "expo.inOut",
+      },
+      "start+=.5",
+    )
+    .to(
+      ".text-head",
+      {
+        clipPath: "polygon(0% 0%, 0% 100%, 100% 100%, 100% 0%)",
+        duration: 0.5,
+        ease: "expo.in",
+      },
+      "start+=.75",
+    )
+    .to(
+      ".items-list li span",
+      {
+        y: 0,
+        ease: "expo.out",
+        stagger: 0.1,
+        duration: 0.75,
+      },
+      "start+=.75",
+    )
+    .to(
+      ".items-list li svg",
+      {
+        y: 0,
+        ease: "expo.out",
+        stagger: 0.1,
+        duration: 0.5,
+      },
+      "start+=.75",
+    )
+    .to(
+      ".award-section",
+      {
+        clipPath: "polygon(0% 100%, 0% 0%, 100% 0%, 100% 100%)",
+        ease: "expo.inOut",
+      },
+      "start+=1",
+    );
+};
+
+export default function Header() {
+  gsap.config({ force3D: true });
+  const lenis = useLenis();
+
   const menuOut = () => {
     const tl = gsap.timeline();
     tl.add("start", 0);
@@ -217,7 +218,7 @@ export default function Header() {
         <div className='menu-col'></div>
       </div> */}
       <div className='menu-screen-wrapper pointer-events-none fixed left-0 top-0 z-[1001] flex w-full justify-end bg-[#3837373D] opacity-0'>
-        <div className='menu-screen flex h-screen w-[45%] min-w-[640px] translate-x-[100%] gap-[clamp(1.25rem,-1.25rem+5.2083vw,5rem)] bg-white pl-[50px] pt-[74px]'>
+        <div className='menu-screen flex h-screen w-full translate-x-[100%] gap-[clamp(1.25rem,-1.25rem+5.2083vw,5rem)] bg-white pl-4 pt-[10px] sm:w-[45%] sm:min-w-[640px] sm:pl-[50px] sm:pt-[74px]'>
           <button
             onClick={() => menuOut()}
             className='close-but absolute right-3 top-3 z-[10] flex size-[clamp(3.125rem,0.625rem+5.2083vw,6.875rem)] items-center justify-center rounded-full bg-[#854CFF]'
@@ -230,13 +231,13 @@ export default function Header() {
               />
             </svg>
           </button>
-          <div className='flex flex-1 flex-col justify-between gap-[48px]'>
+          <div className='flex w-full flex-1 flex-col justify-between gap-[48px] overflow-y-scroll sm:w-auto'>
             <div className='flex flex-col gap-[25px]'>
               <div className='text-head flex items-center gap-4'>
                 <span className='text-[12px]'>Navigation</span>
                 <span className='h-[1px] w-[85px] bg-black'></span>
               </div>
-              <ul className='items-list flex cursor-pointer flex-col gap-4 text-[clamp(2.5rem,1.5rem+2.0833vw,4rem)] font-light leading-[100%]'>
+              <ul className='items-list flex cursor-pointer flex-col gap-4 text-[36px] font-light leading-[100%] sm:text-[clamp(2.5rem,1.5rem+2.0833vw,4rem)]'>
                 <li
                   onClick={() => scrollTo(0)}
                   className='flex cursor-pointer items-end gap-[30px] overflow-hidden leading-[100%]'
@@ -287,7 +288,7 @@ export default function Header() {
                 </li>
               </ul>
             </div>
-            <div className='award-section w-full flex-1 flex-col overflow-hidden rounded-tl-[20px] bg-[#854CFF] px-[2.5rem] pb-[20px] pt-[40px] text-white'>
+            <div className='award-section w-full flex-col overflow-hidden rounded-tl-[20px] bg-[#854CFF] p-[20px] text-white sm:p-[5rem_2.5rem_20px]'>
               <header className='flex items-center gap-[26px]'>
                 <Image
                   src='/award.svg'
@@ -300,14 +301,14 @@ export default function Header() {
                   We believe in quality, not quantity
                 </h2>
               </header>
-              <ul className='mb-[10px] flex flex-col gap-[10px] pl-[106px] text-[20px] leading-[140%]'>
+              <ul className='mb-[10px] flex flex-col gap-[10px] pl-0 text-[20px] leading-[140%] sm:pl-[106px]'>
                 <li>+ Specialized Skills</li>
                 <li>+ Client Focused</li>
                 <li>+ Award Winning</li>
               </ul>
               <div className='flex flex-col gap-[10px] text-white'>
                 <span className='text-[#FFFFFFB2 text-[20px] font-extralight'>Join our Community </span>
-                <div className='flex gap-4'>
+                <div className='flex flex-wrap gap-4 sm:flex-nowrap'>
                   <Link
                     href='https://www.linkedin.com/company/stepbytech1/'
                     target='_blank'
