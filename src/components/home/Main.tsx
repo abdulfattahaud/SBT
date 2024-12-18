@@ -18,13 +18,13 @@ function Header() {
     });
   };
   return (
-    <header className='relative z-[1] grid grid-cols-[max-content_max-content] items-center justify-between pl-[40px] md:grid-cols-[max-content_auto_206px] lg:grid-cols-[206px_auto_206px]'>
+    <header className='relative z-[1] grid grid-cols-[max-content_max-content] items-center justify-between md:grid-cols-[max-content_auto_206px] lg:grid-cols-[206px_auto_206px]'>
       <Image
         src={"/logo.png"}
         alt='Step By Tech Logo'
         width={140}
         height={140}
-        className='size-[5rem] md:size-[clamp(6.25rem,4.6658rem+3.3003vw,8.75rem)]'
+        className='size-[5rem] md:size-[clamp(6.25rem,-4.583rem+22.222vh,8.75rem)]'
       />
       <nav className='hidden rounded-full bg-[#FFFFFF12] px-[clamp(1rem,0.2079rem+1.6502vw,2.25rem)] md:block'>
         <ul className='flex items-center gap-4 text-base font-semibold *:cursor-pointer *:px-[clamp(1rem,0.3663rem+1.3201vw,2rem)] *:py-[1.125rem]'>
@@ -114,7 +114,7 @@ export default function Main() {
   return (
     <div
       id='home'
-      className='home-main relative mx-[34px] my-[38px] flex h-[calc(100vh-76px)] w-auto flex-col overflow-hidden rounded-[34px] bg-black px-[30px] pb-[24px] pt-[30px] text-white'
+      className='home-main relative mx-[34px] my-[38px] flex h-[calc(100vh-76px)] w-auto flex-col overflow-hidden rounded-[34px] bg-black p-[30px] pb-[24px] text-white'
     >
       <Header />
       <Image
@@ -125,9 +125,11 @@ export default function Main() {
         placeholder='blur'
         className='pointer-events-none absolute left-0 top-0 z-[0] size-full select-none object-cover'
       />
-      <main className='content relative z-[1] my-auto flex w-auto flex-col items-center justify-center gap-4 text-center sm:mx-[clamp(3.125rem,-9.3502rem+25.9901vw,22.8125rem)] lg:mt-[20px]'>
-        <h1 className='header-text text-[clamp(1.5rem,0.4383rem+3.9506vw,3.5rem)] font-normal leading-[110%] text-white lg:text-[clamp(3.5rem,0.8173rem+3.4615vw,4.0625rem)] xl:text-[clamp(4.0625rem,-2.6339rem+7.1429vw,5.9375rem)]'>
-          StepbyTech Where Innovation Meets Execution
+      <main className='content relative z-[1] my-auto flex w-auto flex-col items-center justify-center gap-4 text-center'>
+        <h1 className='header-text text-[clamp(1.5rem,0.4383rem+3.9506vw,3.5rem)] font-normal leading-[110%] text-white lg:text-[clamp(3.5rem,0.8173rem+3.4615vw,4.0625rem)] xl:text-[clamp(4.25rem,-2.751rem+14.362vh,5.938rem)]'>
+          StepbyTech Where
+          <br /> Innovation Meets
+          <br /> Execution
         </h1>
         <p className='header-p text-base'>Turning cutting-edge technology into impactful results for your business.</p>
         <div className='rotate-wrapper relative'>
