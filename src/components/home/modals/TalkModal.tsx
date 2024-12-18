@@ -66,8 +66,17 @@ export default function TalkModal() {
       });
   };
   return (
-    <div className='modal-wrapper talk-modal'>
-      <div className='modal'>
+    <div
+      className='modal-wrapper talk-modal'
+      onClick={(e) => {
+        if (e.target !== e.currentTarget) return;
+        document.body.classList.remove("talk-modal-open");
+        document.body.classList.remove("overflow-hidden");
+        document.body.removeAttribute("data-lenis-prevent");
+        lenis?.start();
+      }}
+    >
+      <div className='modal flex flex-col'>
         <div
           onClick={() => {
             document.body.classList.remove("talk-modal-open");
@@ -135,7 +144,7 @@ export default function TalkModal() {
             Instagram
           </Link>
         </div>
-        <form onSubmit={handleSubmit(submit)}>
+        <form onSubmit={handleSubmit(submit)} className='flex flex-1 flex-col justify-between'>
           <div className='inputs mb-[20px] grid grid-cols-2 gap-5 text-black'>
             <div
               className={`relative col-span-2 rounded-[14px] border border-[#00000033] px-[24px] py-[18px] transition-colors ${name && "bg-[#E8E8E8]"}`}

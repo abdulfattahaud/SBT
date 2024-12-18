@@ -154,7 +154,7 @@ export default function Main() {
             />
           </svg>
           <svg
-            className='rotate-anim'
+            className='rotate-anim size-[clamp(5rem,-13.958rem+38.889vh,9.375rem)]'
             width='151'
             height='151'
             viewBox='0 0 151 151'

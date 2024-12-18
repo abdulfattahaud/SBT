@@ -80,13 +80,15 @@ export default function Company() {
         </div>
         <div className='grid grid-cols-7 grid-rows-2 gap-6'>
           <div className='col-box relative col-span-7 overflow-hidden rounded-[24px] bg-[#504CFF] px-[32px] py-[40px] text-white sm:col-span-4'>
-            <div className='flex flex-col lg:max-w-[44%]'>
+            <div className='flex flex-col'>
               <Image src='/globe.svg' alt='Globe icon' width={60} height={60} className='mb-[24px] size-[60px]' />
               <div className='text-wrapper flex flex-col gap-4'>
                 <h4 className='text-[clamp(1.625rem,1.375rem+0.5208vw,2rem)] leading-[125%]'>Website Dev</h4>
                 <p className='text-base leading-[150%]'>
-                  Designing responsive, user-friendly websites that elevate your brand and deliver impactful online
-                  experiences.
+                  Designing responsive, user-friendly
+                  <br className='hidden md:block' /> websites that elevate your brand
+                  <br className='hidden md:block' /> and deliver impactful online
+                  <br className='hidden md:block' /> experiences.
                 </p>
               </div>
             </div>
@@ -99,12 +101,14 @@ export default function Company() {
             />
           </div>
           <div className='col-box relative col-span-7 overflow-hidden rounded-[24px] bg-[#151515] px-[32px] py-[40px] text-white sm:col-span-3'>
-            <div className='relative z-[2] flex flex-col lg:max-w-[53%]'>
+            <div className='relative z-[2] flex flex-col'>
               <Image src='/pen.svg' alt='Pen' width={60} height={60} className='mb-[24px] size-[60px]' />
               <div className='text-wrapper flex flex-col gap-4'>
                 <h4 className='text-[clamp(1.625rem,1.375rem+0.5208vw,2rem)] leading-[125%]'>AI & Blockchain</h4>
                 <p className='text-base leading-[150%]'>
-                  Harnessing the power of AI and Blockchain to drive innovation and build secure, intelligent solutions.
+                  Harnessing the power of AI and
+                  <br className='hidden md:block' /> Blockchain to drive innovation and
+                  <br className='hidden md:block' /> build secure, intelligent solutions.
                 </p>
               </div>
             </div>
@@ -123,13 +127,15 @@ export default function Company() {
             ></div>
           </div>
           <div className='col-box relative col-span-7 overflow-hidden rounded-[24px] bg-[#151515] px-[32px] py-[40px] text-white sm:col-span-3'>
-            <div className='relative z-[2] flex flex-col lg:max-w-[61%]'>
+            <div className='relative z-[2] flex flex-col'>
               <Image src='/sale.svg' alt='Sale' width={60} height={60} className='mb-[24px] size-[60px]' />
               <div className='text-wrapper flex flex-col gap-4'>
                 <h4 className='text-[clamp(1.625rem,1.375rem+0.5208vw,2rem)] leading-[125%]'>Game Dev</h4>
                 <p className='text-base leading-[150%]'>
-                  Creating immersive and engaging games with cutting-edge technology for an unforgettable player
-                  experience.
+                  Creating immersive and engaging
+                  <br className='hidden md:block' /> games with cutting-edge
+                  <br className='hidden md:block' /> technology for an unforgettable
+                  <br className='hidden md:block' /> player experience.
                 </p>
               </div>
             </div>
@@ -148,13 +154,14 @@ export default function Company() {
             ></div>
           </div>
           <div className='col-box relative col-span-7 overflow-hidden rounded-[24px] bg-[#854CFF] px-[32px] py-[40px] text-white sm:col-span-4'>
-            <div className='flex flex-col lg:max-w-[44%]'>
+            <div className='flex flex-col'>
               <Image src='/shope.svg' alt='Shope icon' width={60} height={60} className='mb-[24px] size-[60px]' />
               <div className='text-wrapper flex flex-col gap-4'>
                 <h4 className='text-[clamp(1.625rem,1.375rem+0.5208vw,2rem)] leading-[125%]'>Mobile Dev</h4>
                 <p className='text-base leading-[150%]'>
-                  Building seamless, high-performance mobile apps tailored to meet your business needs and delight your
-                  users.
+                  Building seamless, high-performance
+                  <br className='hidden md:block' /> mobile apps tailored to meet your
+                  <br className='hidden md:block' /> business needs and delight your users.
                 </p>
               </div>
             </div>

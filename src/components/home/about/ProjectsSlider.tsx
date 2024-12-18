@@ -250,7 +250,7 @@ export default function ProjectsSlider() {
         >
           <CarouselContent className='items-end'>
             {sliderData.map((item, index) => (
-              <CarouselItem key={index} className='odd:mb-[50px] md:basis-1/2 md:pl-[88px]'>
+              <CarouselItem key={index} className='md:basis-1/2 md:pl-[88px] md:odd:mb-[50px]'>
                 <SliderCard {...item} />
               </CarouselItem>
             ))}

@@ -13,22 +13,6 @@ const testimonials = [
     des: "Step by Tech’s team brought our vision for Vidnik to life with exceptional creativity and precision. Their attention to detail and commitment to delivering a seamless user experience were unparalleled. They truly went above and beyond to make our app a success.",
     name: "Nabeel Iqbal,Vidnik Product Manager.",
   },
-  {
-    img: {
-      src: "/testimonials/2.png",
-      alt: "",
-    },
-    des: "Step by Tech exceeded our expectations! Their team delivered a sleek, user-friendly website that has transformed our online presence. Their professionalism and creativity made the entire process seamless",
-    name: "Sarah L., Mark Media Marketing Manager",
-  },
-  {
-    img: {
-      src: "/testimonials/2.png",
-      alt: "",
-    },
-    des: "Step by Tech exceeded our expectations! Their team delivered a sleek, user-friendly website that has transformed our online presence. Their professionalism and creativity made the entire process seamless",
-    name: "Sarah L., Mark Media Marketing Manager",
-  },
 ];
 
 export default function Testimonials() {

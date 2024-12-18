@@ -175,7 +175,7 @@ export default function Footer() {
           </li>
         </ul>
       </div>
-      <div className='flex basis-[65%] flex-col justify-between'>
+      <div className='flex basis-[65%] flex-col justify-between gap-[20px]'>
         <div className='flex justify-between'>
           <div className='flex gap-[10vw]'>
             <div className='flex flex-col gap-[32px]'>
@@ -224,7 +224,7 @@ export default function Footer() {
                 easing: (i) => 1 - Math.pow(1 - i, 4),
               })
             }
-            className='test flex size-[40px] items-center justify-center rounded-full bg-white'
+            className='test flex size-[40px] shrink-0 items-center justify-center rounded-full bg-white'
           >
             <svg width='15' height='16' viewBox='0 0 15 16' fill='none' xmlns='http://www.w3.org/2000/svg'>
               <path d='M7.5 16L7.5 2M7.5 2L1.5 8M7.5 2L13.5 8' stroke='#18191B' strokeWidth='1.5' />
@@ -232,14 +232,17 @@ export default function Footer() {
           </button>
         </div>
         <div className='flex flex-1 justify-between gap-[50px]'>
-          <div className='flex flex-1 flex-col items-center justify-end gap-[50px] border-b border-[#FFFFFF1A] md:flex-row md:justify-between'>
+          <div className='flex flex-1 flex-col items-center justify-end gap-[30px] border-b border-[#FFFFFF1A] md:flex-row md:justify-between'>
             <div className='flex flex-col gap-2'>
               <h4 className='text-[24px] font-medium leading-[32px]'>Join our newsletter</h4>
               <span className='text-[14px] leading-[20px] text-[#EFEDFDB2]'>
                 Keep up to date with everything Reflect
               </span>
             </div>
-            <form onSubmit={handleSubmit(subScribe)} className='relative flex flex-1 items-center justify-end gap-2'>
+            <form
+              onSubmit={handleSubmit(subScribe)}
+              className='relative flex items-center justify-end gap-2 md:flex-1 md:items-stretch'
+            >
               <input
                 {...register("email", {
                   required: {
@@ -260,7 +263,7 @@ export default function Footer() {
               )}
               <button
                 type='submit'
-                className='rounded-[8px] bg-[#303030] px-4 py-2 text-[14px] font-medium leading-[20px] text-[#F4F0FF]'
+                className='h-[43px] rounded-[8px] bg-[#303030] px-4 py-2 text-[14px] font-medium leading-[20px] text-[#F4F0FF]'
                 style={{
                   boxShadow: "0px 0px 12px 0px #FFFFFF14 inset",
                 }}

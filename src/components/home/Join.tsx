@@ -11,7 +11,7 @@ export default function Join() {
   }, []);
   return (
     <div className='relative z-[1] mx-[20px] flex h-[80vh] flex-col items-start justify-between gap-8 overflow-hidden rounded-b-[20px] bg-black px-[58px] py-[56px] text-white sm:flex-row'>
-      <div className='flex-[1_0_400px] flex-col rounded-[20px] bg-[#7640FBBA] p-[clamp(1.875rem,0.625rem+2.6042vw,3.75rem)] text-white sm:max-w-[340px] md:max-w-[420px]'>
+      <div className='flex-[1_0_400px] flex-col rounded-[20px] bg-[#7640FBBA] p-[clamp(1.875rem,0.625rem+2.6042vw,3.75rem)] text-white sm:max-w-[270px] md:max-w-[420px]'>
         <Image
           src='/award.svg'
           alt=''
@@ -28,19 +28,19 @@ export default function Join() {
           <li>+ Award Winning</li>
         </ul>
       </div>
-      <div className='join-text flex max-w-[870px] flex-[0_1_800px] flex-col gap-6'>
+      <div className='join-text flex flex-[0_1_570px] flex-col gap-6 xl:flex-[0_1_820px]'>
         <h2 className='text-[clamp(2.5rem,-1.8333rem+9.0278vw,9rem)] font-light leading-[92%]'>
           Join Our
           <br />
           Client Family
         </h2>
-        <p className='text-[clamp(0.875rem,0.625rem+0.5208vw,1.25rem)] leading-[140%] text-[#A1A1A1]'>
+        <p className='text-[#A1A1A1 text-[clamp(0.75rem,0.0902rem+1.3746vw,1.25rem)] leading-[140%] xl:max-w-[70%]'>
           Partner with us to transform your ideas into reality with innovative, custom-built tech solutions. Experience
           a collaborative journey that drives success and growth.
         </p>
         <button
           onClick={() => {
-            document.body.classList.add("talk-modal-open");
+            document.body.classList.add("submit-modal-open");
             document.body.classList.add("overflow-hidden");
             document.body.setAttribute("data-lenis-prevent", "true");
             lenis?.start();

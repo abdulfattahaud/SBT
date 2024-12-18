@@ -53,7 +53,7 @@ const CustomCheckBox = ({
           }
           // ref.current?.defaultChecked && setChecked(!checked)
         }}
-        className='check-placeholder relative flex size-[42px] cursor-pointer items-center justify-center border-2 border-[#00000033] bg-[#0000000D]'
+        className='check-placeholder relative flex size-[42px] shrink-0 cursor-pointer items-center justify-center border-2 border-[#00000033] bg-[#0000000D]'
       >
         <div className='absolute left-[-2px] top-[-2px] size-[2px] bg-[#000]' />
         <div className='absolute left-[calc(100%)] top-[-2px] size-[2px] bg-[#000]' />
@@ -186,7 +186,16 @@ export default function SubmitModal() {
   };
 
   return (
-    <div className='modal-wrapper submit-modal'>
+    <div
+      className='modal-wrapper submit-modal'
+      onClick={(e) => {
+        if (e.target !== e.currentTarget) return;
+        document.body.classList.remove("submit-modal-open");
+        document.body.classList.remove("overflow-hidden");
+        document.body.removeAttribute("data-lenis-prevent");
+        lenis?.start();
+      }}
+    >
       <div data-lenis-prevent className='modal'>
         <div
           onClick={() => {
