@@ -174,6 +174,10 @@ export default function SubmitModal() {
             description: res.data.data.result,
             variant: "default",
           });
+          document.body.classList.remove("submit-modal-open");
+          document.body.classList.remove("overflow-hidden");
+          document.body.removeAttribute("data-lenis-prevent");
+          lenis?.start();
         }
       })
       .catch((err) => {

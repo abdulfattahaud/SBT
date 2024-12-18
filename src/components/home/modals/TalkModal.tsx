@@ -1,5 +1,6 @@
 "use client";
 import { useToast } from "@/src/hooks/use-toast";
+import axios from "axios";
 import { useLenis } from "lenis/react";
 import Link from "next/link";
 import { useForm } from "react-hook-form";
@@ -26,19 +27,43 @@ export default function TalkModal() {
   const phone = watch("phone");
   const message = watch("message");
 
-  const submit = (data: any) => {
-    toast({
-      title: "Success",
-      description: "Message sent successfully",
-    });
-    resetField("fullName");
-    resetField("email");
-    resetField("phone");
-    resetField("message");
-    document.body.classList.remove("talk-modal-open");
-    document.body.classList.remove("overflow-hidden");
-    document.body.removeAttribute("data-lenis-prevent");
-    lenis?.start();
+  const submit = async (data: any) => {
+    await axios
+      .post(
+        "https://testing.api.stepbytech.com/api/landing/contact-us",
+        {
+          full_name: data.fullName,
+          email: data.email,
+          message: data.message,
+        },
+        {
+          headers: {
+            "x-api-key": `${process.env.NEXT_PUBLIC_AUTH_API_KEY}`,
+          },
+        },
+      )
+      .then((res) => {
+        if ((res.data.message = "success")) {
+          resetField("fullName");
+          resetField("email");
+          resetField("phone");
+          resetField("message");
+          toast({
+            title: "Success",
+            description: "Message sent successfully",
+          });
+          document.body.classList.remove("talk-modal-open");
+          document.body.classList.remove("overflow-hidden");
+          document.body.removeAttribute("data-lenis-prevent");
+          lenis?.start();
+        }
+      })
+      .catch(() => {
+        toast({
+          title: "Error",
+          description: "Message not sent, something went wrong",
+        });
+      });
   };
   return (
     <div className='modal-wrapper talk-modal'>
