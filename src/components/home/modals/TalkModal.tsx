@@ -88,7 +88,7 @@ export default function TalkModal() {
   };
   return (
     <div className='modal-wrapper talk-modal'>
-      <div className='modal flex flex-col'>
+      <div className='modal flex flex-col px-[20px] pb-4 pt-[60px] sm:p-[40px]'>
         <div
           onClick={() => {
             document.body.classList.remove("talk-modal-open");
@@ -116,7 +116,7 @@ export default function TalkModal() {
         </div>
         <header className='mb-[24px]'>
           <h2
-            className='text-[clamp(0.875rem,0.5578rem+1.5198vw,1.5rem)] leading-[144%] md:text-[clamp(1.5rem,0.5647rem+1.5086vw,2.375rem)]'
+            className='text-[20px] leading-[144%] sm:text-[clamp(0.875rem,0.5578rem+1.5198vw,1.5rem)] md:text-[clamp(1.5rem,0.5647rem+1.5086vw,2.375rem)]'
             style={{
               background: "linear-gradient(180deg, #FFFFFF 0%, #000000 100%)",
               WebkitBackgroundClip: "text",
@@ -124,10 +124,11 @@ export default function TalkModal() {
               color: "transparent",
             }}
           >
-            Ready for the SBT effect? Get in touch.
+            Ready for the SBT effect?
+            <br className='sm:hidden' /> Get in touch.
           </h2>
         </header>
-        <div className='mb-[30px] flex gap-4'>
+        <div className='mb-[30px] hidden gap-4 sm:flex'>
           <Link
             href='https://www.linkedin.com/company/stepbytech1/'
             target='_blank'
@@ -180,7 +181,7 @@ export default function TalkModal() {
               )}
             </div>
             <div
-              className={`relative rounded-[14px] border border-[#00000033] px-[24px] py-[18px] transition-colors ${email && "bg-[#E8E8E8]"}`}
+              className={`relative col-span-2 rounded-[14px] border border-[#00000033] px-[24px] py-[18px] transition-colors ${email && "bg-[#E8E8E8]"}`}
             >
               <input
                 type='text'
@@ -204,7 +205,7 @@ export default function TalkModal() {
               )}
             </div>
             <div
-              className={`relative rounded-[14px] border border-[#00000033] px-[24px] py-[18px] transition-colors ${phone && "bg-[#E8E8E8]"}`}
+              className={`relative col-span-2 rounded-[14px] border border-[#00000033] px-[24px] py-[18px] transition-colors ${phone && "bg-[#E8E8E8]"}`}
             >
               <input
                 type='text'
@@ -257,15 +258,15 @@ export default function TalkModal() {
           <button
             id='submit'
             type='submit'
-            className='mx-auto mt-[20px] flex h-[88px] w-[400px] cursor-pointer items-center justify-end gap-[80px] rounded-[80px] bg-white p-2 text-[30px] font-medium'
+            className='mx-auto mt-[20px] flex h-[65px] w-full cursor-pointer items-center justify-end rounded-[80px] bg-white p-2 pl-[32px] text-[24px] font-medium sm:h-[88px] sm:w-[400px] sm:gap-[80px] sm:pl-2 sm:text-[30px]'
             style={{
               boxShadow: "0px 4px 100px 0px #55555540",
             }}
           >
-            <label htmlFor='submit' className='cursor-pointer'>
+            <label htmlFor='submit' className='mx-auto cursor-pointer'>
               Submit
             </label>
-            <div className='flex h-full w-[88px] items-center justify-center self-end rounded-full bg-[#854CFF] px-[25px]'>
+            <div className='flex h-full w-[65px] items-center justify-center self-end rounded-full bg-[#854CFF] px-[25px] sm:w-[88px]'>
               <svg width='17' height='14' viewBox='0 0 17 14' fill='none' xmlns='http://www.w3.org/2000/svg'>
                 <path
                   d='M16.8456 1.63536C16.8456 1.16223 16.3418 0.778675 15.7204 0.778675L5.59354 0.778675C4.9721 0.778675 4.46833 1.16223 4.46833 1.63536C4.46833 2.1085 4.9721 2.49205 5.59354 2.49205H14.5952V9.34557C14.5952 9.8187 15.0989 10.2023 15.7204 10.2023C16.3418 10.2023 16.8456 9.8187 16.8456 9.34557L16.8456 1.63536ZM2.21654 13.1282L16.516 2.24113L14.9247 1.02959L0.625259 11.9167L2.21654 13.1282Z'

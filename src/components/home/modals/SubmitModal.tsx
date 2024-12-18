@@ -78,7 +78,7 @@ const CustomCheckBox = ({
         value={id}
         className='hidden'
       />
-      <label htmlFor={id} className='cursor-pointer'>
+      <label htmlFor={id} className='cursor-pointer text-sm sm:text-base'>
         {label}
       </label>
     </div>
@@ -191,7 +191,7 @@ export default function SubmitModal() {
 
   return (
     <div className='modal-wrapper submit-modal'>
-      <div data-lenis-prevent className='modal'>
+      <div data-lenis-prevent className='modal px-[20px] pb-4 pt-[80px] sm:p-[40px]'>
         <div
           onClick={() => {
             document.body.classList.remove("submit-modal-open");
@@ -219,7 +219,7 @@ export default function SubmitModal() {
         </div>
         <header className='mb-[20px] md:max-w-[72%]'>
           <h2
-            className='text-[clamp(0.875rem,0.5578rem+1.5198vw,1.5rem)] leading-[144%] md:text-[clamp(1.5rem,0.5647rem+1.5086vw,2.375rem)]'
+            className='mb-[80px] text-[22px] leading-[144%] sm:text-[clamp(0.875rem,0.5578rem+1.5198vw,1.5rem)] md:text-[clamp(1.5rem,0.5647rem+1.5086vw,2.375rem)]'
             style={{
               background: "linear-gradient(180deg, #000000 0%, #BABABA 100%)",
               WebkitBackgroundClip: "text",
@@ -232,7 +232,7 @@ export default function SubmitModal() {
           </h2>
         </header>
         <form onSubmit={handleSubmit(submit)}>
-          <div className='inputs mb-[20px] grid grid-cols-2 gap-x-[56px] gap-y-[24px]'>
+          <div className='inputs mb-[20px] grid gap-x-[56px] gap-y-[24px] text-base leading-[20px] sm:grid-cols-2 sm:text-[20px] sm:leading-[26px]'>
             <div
               className={`relative rounded-[14px] border border-[#00000033] px-[24px] py-[18px] transition-colors ${first_name && "bg-[#E8E8E8]"}`}
             >
@@ -245,10 +245,10 @@ export default function SubmitModal() {
                     message: "First Name is required",
                   },
                 })}
-                className='w-full bg-transparent text-[20px] leading-[26px] text-[#000000] outline-none'
+                className='w-full bg-transparent text-[#000000] outline-none'
               />
               {errors.firstName && (
-                <span className='absolute right-[24px] top-1/2 translate-y-[-50%] text-red-500'>
+                <span className='absolute left-[0] top-[-20%] translate-y-[-50%] text-sm text-red-500 sm:left-auto sm:right-[24px] sm:top-1/2'>
                   {errors.firstName.message}
                 </span>
               )}
@@ -265,10 +265,10 @@ export default function SubmitModal() {
                     message: "Last Name is required",
                   },
                 })}
-                className='w-full bg-transparent text-[20px] leading-[26px] text-[#000000] outline-none'
+                className='w-full bg-transparent text-[#000000] outline-none'
               />
               {errors.lastName?.message && (
-                <span className='absolute right-[24px] top-1/2 translate-y-[-50%] text-red-500'>
+                <span className='absolute left-[0] top-[-20%] translate-y-[-50%] text-sm text-red-500 sm:left-auto sm:right-[24px] sm:top-1/2'>
                   {errors.lastName?.message}
                 </span>
               )}
@@ -289,10 +289,10 @@ export default function SubmitModal() {
                     message: "Invalid email address",
                   },
                 })}
-                className='w-full bg-transparent text-[20px] leading-[26px] text-[#000000] outline-none'
+                className='w-full bg-transparent text-[#000000] outline-none'
               />
               {errors.email && (
-                <span className='absolute right-[24px] top-1/2 translate-y-[-50%] text-red-500'>
+                <span className='absolute left-[0] top-[-20%] translate-y-[-50%] text-sm text-red-500 sm:left-auto sm:right-[24px] sm:top-1/2'>
                   {errors.email.message}
                 </span>
               )}
@@ -313,10 +313,10 @@ export default function SubmitModal() {
                     message: "Invalid phone number",
                   },
                 })}
-                className='w-full bg-transparent text-[20px] leading-[26px] text-[#000000] outline-none'
+                className='w-full bg-transparent text-[#000000] outline-none'
               />
               {errors.phone && (
-                <span className='absolute right-[24px] top-1/2 translate-y-[-50%] text-red-500'>
+                <span className='absolute left-[0] top-[-20%] translate-y-[-50%] text-sm text-red-500 sm:left-auto sm:right-[24px] sm:top-1/2'>
                   {errors.phone.message}
                 </span>
               )}
@@ -333,10 +333,10 @@ export default function SubmitModal() {
                     message: "Company Name is required",
                   },
                 })}
-                className='w-full bg-transparent text-[20px] leading-[26px] text-[#000000] outline-none'
+                className='w-full bg-transparent text-[#000000] outline-none'
               />
               {errors.companyName && (
-                <span className='absolute right-[24px] top-1/2 translate-y-[-50%] text-red-500'>
+                <span className='absolute left-[0] top-[-20%] translate-y-[-50%] text-sm text-red-500 sm:left-auto sm:right-[24px] sm:top-1/2'>
                   {errors.companyName.message}
                 </span>
               )}
@@ -348,12 +348,12 @@ export default function SubmitModal() {
                 type='text'
                 placeholder='How you hear about us'
                 {...register("howYouHearAboutUs", { required: false })}
-                className='w-full text-[20px] leading-[26px] text-[#000000] outline-none'
+                className='w-full  text-[#000000] outline-none'
               /> */}
               <select
                 {...register("howYouHearAboutUs", { required: false })}
                 defaultValue=''
-                className='w-full bg-transparent text-[20px] leading-[26px] outline-none'
+                className='w-full bg-transparent outline-none'
               >
                 <option value='' unselectable='on'>
                   How you hear about us
@@ -367,7 +367,7 @@ export default function SubmitModal() {
               </select>
             </div>
           </div>
-          <div className='checks mb-[54px] grid grid-cols-3 gap-3'>
+          <div className='checks mb-[54px] grid gap-3 sm:grid-cols-3'>
             {checkBoxes.map((checkBox, index) => (
               <CustomCheckBox
                 key={index}
@@ -390,18 +390,20 @@ export default function SubmitModal() {
               }}
             />
             {errors.approve && (
-              <span className='absolute left-[58px] top-[30px] text-red-500'>{errors.approve!.message}</span>
+              <span className='absolute left-0 top-[-30px] text-red-500 sm:left-[58px] sm:top-[30px]'>
+                {errors.approve!.message}
+              </span>
             )}
           </div>
           <button
             id='submit'
             type='submit'
-            className='mx-auto mt-[20px] flex h-[88px] w-[400px] cursor-pointer items-center justify-end gap-[80px] rounded-[80px] bg-white p-2 text-[30px] font-medium'
+            className='mx-auto mt-[20px] flex h-[65px] w-full cursor-pointer items-center justify-end rounded-[80px] bg-white p-2 pl-[32px] text-[24px] font-medium sm:h-[88px] sm:w-[400px] sm:gap-[80px] sm:pl-2 sm:text-[30px]'
             style={{
               boxShadow: "0px 4px 100px 0px #55555540",
             }}
           >
-            <label htmlFor='submit' className='cursor-pointer'>
+            <label htmlFor='submit' className='mx-auto cursor-pointer'>
               Submit
             </label>
             <div className='flex h-full w-[88px] items-center justify-center self-end rounded-full bg-[#854CFF] px-[25px]'>
