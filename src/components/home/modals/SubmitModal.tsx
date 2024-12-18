@@ -138,6 +138,19 @@ export default function SubmitModal() {
     );
   };
 
+  const reset = () => {
+    resetField("firstName");
+    resetField("lastName");
+    resetField("email");
+    resetField("howYouHearAboutUs", {
+      defaultValue: "",
+    });
+    resetField("phone");
+    resetField("companyName");
+    setCheckBoxes(checkBoxes.map((item) => ({ ...item, checked: false })));
+    setValue("types", []);
+  };
+
   const submit = async (data: typeof defaultValues) => {
     await axios
       .post(
@@ -159,16 +172,7 @@ export default function SubmitModal() {
       )
       .then((res) => {
         if (res.data.message === "success") {
-          resetField("firstName");
-          resetField("lastName");
-          resetField("email");
-          resetField("howYouHearAboutUs", {
-            defaultValue: "",
-          });
-          resetField("phone");
-          resetField("companyName");
-          setCheckBoxes(checkBoxes.map((item) => ({ ...item, checked: false })));
-          setValue("types", []);
+          reset();
           toast({
             title: "Success",
             description: res.data.data.result,
@@ -194,6 +198,7 @@ export default function SubmitModal() {
             document.body.classList.remove("overflow-hidden");
             document.body.removeAttribute("data-lenis-prevent");
             lenis?.start();
+            reset();
           }}
           className='absolute right-[25px] top-[22px] flex size-[40px] cursor-pointer items-center justify-center rounded-full bg-black'
         >
@@ -237,7 +242,7 @@ export default function SubmitModal() {
                 {...register("firstName", {
                   required: {
                     value: true,
-                    message: "First name is required",
+                    message: "First Name is required",
                   },
                 })}
                 className='w-full bg-transparent text-[20px] leading-[26px] text-[#000000] outline-none'

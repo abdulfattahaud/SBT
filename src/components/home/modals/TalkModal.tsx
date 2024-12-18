@@ -32,6 +32,13 @@ export default function TalkModal() {
   const phone = watch("phone");
   const message = watch("message");
 
+  const reset = () => {
+    resetField("fullName");
+    resetField("email");
+    resetField("phone");
+    resetField("message");
+  };
+
   const submit = async (data: any) => {
     // if (!recaptchaRef.current) return;
     // if (reCaptchaVal === "") {
@@ -57,10 +64,7 @@ export default function TalkModal() {
       )
       .then((res) => {
         if ((res.data.message = "success")) {
-          resetField("fullName");
-          resetField("email");
-          resetField("phone");
-          resetField("message");
+          reset();
           toast({
             title: "Success",
             description: "Message sent successfully",
@@ -91,6 +95,7 @@ export default function TalkModal() {
             document.body.classList.remove("overflow-hidden");
             document.body.removeAttribute("data-lenis-prevent");
             lenis?.start();
+            reset();
           }}
           className='absolute right-[25px] top-[22px] flex size-[40px] cursor-pointer items-center justify-center rounded-full bg-black'
         >
