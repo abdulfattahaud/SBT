@@ -183,8 +183,6 @@ export default function SubmitModal() {
       .catch((err) => {
         console.log(err);
       });
-
-    // const types = checkBoxes.filter((item) => item.checked).map((item) => item.label);
   };
 
   return (

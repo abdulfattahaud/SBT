@@ -113,7 +113,11 @@ export default function TalkModal() {
           >
             LinkedIn
           </Link>
-          <Link target='_blank' href='/' className='w-max rounded-[65px] border-2 px-5 py-2 text-base'>
+          <Link
+            target='_blank'
+            href='https://www.facebook.com/profile.php?id=100083937965148'
+            className='w-max rounded-[65px] border-2 px-5 py-2 text-base'
+          >
             Facebook
           </Link>
           <Link

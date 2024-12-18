@@ -47,9 +47,6 @@ export default function Footer() {
         <div className='flex flex-col gap-[20px]'>
           <div className='flex items-start gap-2'>
             <h2 className='text-[28px] font-medium leading-[100%]'>Stepbytech</h2>
-            <svg width='8' height='8' viewBox='0 0 8 8' fill='none' xmlns='http://www.w3.org/2000/svg'>
-              <path opacity='0.6' d='M0.5 7L6.5 1M6.5 1L1.35714 1M6.5 1V6.14286' stroke='#D4D5D9' strokeWidth='1.25' />
-            </svg>
           </div>
           <svg width='103' height='43' viewBox='0 0 103 43' fill='none' xmlns='http://www.w3.org/2000/svg'>
             <rect
@@ -126,7 +123,11 @@ export default function Footer() {
             </svg>
           </li>
           <li className='flex items-end gap-[10px]'>
-            <Link href='' target='_blank' className='!translate-y-0 hover:underline'>
+            <Link
+              href='https://www.facebook.com/profile.php?id=100083937965148'
+              target='_blank'
+              className='!translate-y-0 hover:underline'
+            >
               Facebook
             </Link>
             <svg width='10' height='9' viewBox='0 0 10 9' fill='none' xmlns='http://www.w3.org/2000/svg'>
@@ -231,7 +232,7 @@ export default function Footer() {
           </button>
         </div>
         <div className='flex flex-1 justify-between gap-[50px]'>
-          <div className='flex flex-1 flex-col items-center justify-end gap-[50px] md:flex-row md:justify-between'>
+          <div className='flex flex-1 flex-col items-center justify-end gap-[50px] border-b border-[#FFFFFF1A] md:flex-row md:justify-between'>
             <div className='flex flex-col gap-2'>
               <h4 className='text-[24px] font-medium leading-[32px]'>Join our newsletter</h4>
               <span className='text-[14px] leading-[20px] text-[#EFEDFDB2]'>

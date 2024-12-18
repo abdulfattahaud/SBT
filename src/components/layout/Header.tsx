@@ -316,7 +316,11 @@ export default function Header() {
                     >
                       LinkedIn
                     </Link>
-                    <Link href='/' target='_blank' className='w-max rounded-[65px] border-2 px-5 py-2'>
+                    <Link
+                      href='https://www.facebook.com/profile.php?id=100083937965148'
+                      target='_blank'
+                      className='w-max rounded-[65px] border-2 px-5 py-2'
+                    >
                       Facebook
                     </Link>
                     <Link
