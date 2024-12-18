@@ -5,13 +5,13 @@ import { useLenis } from "lenis/react";
 import Link from "next/link";
 import { useForm } from "react-hook-form";
 import ReCAPTCHA from "react-google-recaptcha";
-import { createRef, useRef, useState } from "react";
+import { useRef, useState } from "react";
 
 export default function TalkModal() {
   const lenis = useLenis();
   const { toast } = useToast();
   const [reCaptchaVal, setReCaptchaVal] = useState("");
-  const recaptchaRef = useRef<ReCAPTCHA>();
+  const recaptchaRef = useRef<ReCAPTCHA>(null);
 
   const {
     register,
