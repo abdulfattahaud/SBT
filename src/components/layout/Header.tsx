@@ -287,59 +287,58 @@ export default function Header() {
                 </li>
               </ul>
             </div>
-            <div className='flex flex-col gap-3'>
-              <div className='award-section w-full flex-1 flex-col overflow-hidden rounded-tl-[20px] bg-[#854CFF] px-[2.5rem] pb-[20px] pt-[40px] text-white'>
-                <header className='flex items-center gap-[26px]'>
-                  <Image
-                    src='/award.svg'
-                    alt=''
-                    width={80}
-                    height={80}
-                    className='mb-[20px] size-[clamp(3.125rem,1.875rem+2.6042vw,5rem)]'
-                  />
-                  <h2 className='mb-[18px] text-[clamp(1.25rem,0.4167rem+1.7361vw,2.5rem)] font-bold capitalize leading-[110%]'>
-                    We believe in quality, not quantity
-                  </h2>
-                </header>
-                <ul className='mb-[40px] flex flex-col gap-[10px] pl-[106px] text-[20px] leading-[140%]'>
-                  <li>+ Specialized Skills</li>
-                  <li>+ Client Focused</li>
-                  <li>+ Award Winning</li>
-                </ul>
-                <div className='flex flex-col gap-[10px] text-white'>
-                  <span className='text-[#FFFFFFB2 text-[20px] font-extralight'>Join our Community </span>
-                  <div className='flex gap-4'>
-                    <Link
-                      href='https://www.linkedin.com/company/stepbytech1/'
-                      target='_blank'
-                      className='w-max rounded-[65px] border-2 px-5 py-2'
-                    >
-                      LinkedIn
-                    </Link>
-                    <Link
-                      href='https://www.facebook.com/profile.php?id=100083937965148'
-                      target='_blank'
-                      className='w-max rounded-[65px] border-2 px-5 py-2'
-                    >
-                      Facebook
-                    </Link>
-                    <Link
-                      href='https://x.com/StepByTech1'
-                      target='_blank'
-                      className='w-max rounded-[65px] border-2 px-5 py-2'
-                    >
-                      Twitter(x)
-                    </Link>
-                    <Link
-                      href='https://www.instagram.com/stepbytech/'
-                      target='_blank'
-                      className='w-max rounded-[65px] border-2 px-5 py-2'
-                    >
-                      Instagram
-                    </Link>
-                  </div>
+            <div className='award-section w-full flex-1 flex-col overflow-hidden rounded-tl-[20px] bg-[#854CFF] px-[2.5rem] pb-[20px] pt-[40px] text-white'>
+              <header className='flex items-center gap-[26px]'>
+                <Image
+                  src='/award.svg'
+                  alt=''
+                  width={80}
+                  height={80}
+                  className='mb-[20px] size-[clamp(3.125rem,1.875rem+2.6042vw,5rem)]'
+                />
+                <h2 className='mb-[18px] text-[clamp(1.25rem,0.4167rem+1.7361vw,2.5rem)] font-bold capitalize leading-[110%]'>
+                  We believe in quality, not quantity
+                </h2>
+              </header>
+              <ul className='mb-[10px] flex flex-col gap-[10px] pl-[106px] text-[20px] leading-[140%]'>
+                <li>+ Specialized Skills</li>
+                <li>+ Client Focused</li>
+                <li>+ Award Winning</li>
+              </ul>
+              <div className='flex flex-col gap-[10px] text-white'>
+                <span className='text-[#FFFFFFB2 text-[20px] font-extralight'>Join our Community </span>
+                <div className='flex gap-4'>
+                  <Link
+                    href='https://www.linkedin.com/company/stepbytech1/'
+                    target='_blank'
+                    className='w-max rounded-[65px] border-2 px-5 py-2'
+                  >
+                    LinkedIn
+                  </Link>
+                  <Link
+                    href='https://www.facebook.com/profile.php?id=100083937965148'
+                    target='_blank'
+                    className='w-max rounded-[65px] border-2 px-5 py-2'
+                  >
+                    Facebook
+                  </Link>
+                  <Link
+                    href='https://x.com/StepByTech1'
+                    target='_blank'
+                    className='w-max rounded-[65px] border-2 px-5 py-2'
+                  >
+                    Twitter(x)
+                  </Link>
+                  <Link
+                    href='https://www.instagram.com/stepbytech/'
+                    target='_blank'
+                    className='w-max rounded-[65px] border-2 px-5 py-2'
+                  >
+                    Instagram
+                  </Link>
                 </div>
-                {/* <button className='flex items-center gap-2 rounded-[10px] bg-white px-[28px] py-[18px] text-[14px] capitalize text-black'>
+              </div>
+              {/* <button className='flex items-center gap-2 rounded-[10px] bg-white px-[28px] py-[18px] text-[14px] capitalize text-black'>
                 <span>get started now</span>
                 <svg width='19' height='15' viewBox='0 0 19 15' fill='none' xmlns='http://www.w3.org/2000/svg'>
                   <g clipPath='url(#clip0_1_643)'>
@@ -357,7 +356,6 @@ export default function Header() {
                   </defs>
                 </svg>
               </button> */}
-              </div>
             </div>
           </div>
         </div>

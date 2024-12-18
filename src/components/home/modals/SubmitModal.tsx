@@ -186,16 +186,7 @@ export default function SubmitModal() {
   };
 
   return (
-    <div
-      className='modal-wrapper submit-modal'
-      onClick={(e) => {
-        if (e.target !== e.currentTarget) return;
-        document.body.classList.remove("submit-modal-open");
-        document.body.classList.remove("overflow-hidden");
-        document.body.removeAttribute("data-lenis-prevent");
-        lenis?.start();
-      }}
-    >
+    <div className='modal-wrapper submit-modal'>
       <div data-lenis-prevent className='modal'>
         <div
           onClick={() => {
