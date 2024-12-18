@@ -325,7 +325,7 @@ export default function SubmitModal() {
                 {...register("companyName", {
                   required: {
                     value: true,
-                    message: "First Name is required",
+                    message: "Company Name is required",
                   },
                 })}
                 className='w-full bg-transparent text-[20px] leading-[26px] text-[#000000] outline-none'
