@@ -262,7 +262,7 @@ export default function TalkModal() {
               boxShadow: "0px 4px 100px 0px #55555540",
             }}
           >
-            <label htmlFor='submit' className=''>
+            <label htmlFor='submit' className='cursor-pointer'>
               Submit
             </label>
             <div className='flex h-full w-[88px] items-center justify-center self-end rounded-full bg-[#854CFF] px-[25px]'>
