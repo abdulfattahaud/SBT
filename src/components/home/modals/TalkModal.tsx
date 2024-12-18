@@ -4,10 +4,15 @@ import axios from "axios";
 import { useLenis } from "lenis/react";
 import Link from "next/link";
 import { useForm } from "react-hook-form";
+import ReCAPTCHA from "react-google-recaptcha";
+import { createRef, useRef, useState } from "react";
 
 export default function TalkModal() {
   const lenis = useLenis();
   const { toast } = useToast();
+  const [reCaptchaVal, setReCaptchaVal] = useState("");
+  const recaptchaRef = useRef<ReCAPTCHA>();
+
   const {
     register,
     handleSubmit,
@@ -28,6 +33,14 @@ export default function TalkModal() {
   const message = watch("message");
 
   const submit = async (data: any) => {
+    if (!recaptchaRef.current) return;
+    if (reCaptchaVal === "") {
+      toast({
+        title: "Please verify you are not a robot",
+        description: "Please verify you are not a robot",
+      });
+      return;
+    }
     await axios
       .post(
         "https://testing.api.stepbytech.com/api/landing/contact-us",
@@ -52,13 +65,19 @@ export default function TalkModal() {
             title: "Success",
             description: "Message sent successfully",
           });
+          setReCaptchaVal("");
+          console.log(recaptchaRef.current);
+
+          if (recaptchaRef.current) recaptchaRef.current.reset();
           document.body.classList.remove("talk-modal-open");
           document.body.classList.remove("overflow-hidden");
           document.body.removeAttribute("data-lenis-prevent");
           lenis?.start();
         }
       })
-      .catch(() => {
+      .catch((err) => {
+        console.log(err);
+
         toast({
           title: "Error",
           description: "Message not sent, something went wrong",
@@ -234,6 +253,13 @@ export default function TalkModal() {
               )}
             </div>
           </div>
+          <ReCAPTCHA
+            ref={recaptchaRef}
+            onChange={(e) => setReCaptchaVal(e!)}
+            className='w-full'
+            type='image'
+            sitekey='6LedA2UqAAAAAPjUi_Bc_s-i6mo2Oc7Ye5vjj1B3'
+          />
           <button
             id='submit'
             type='submit'
