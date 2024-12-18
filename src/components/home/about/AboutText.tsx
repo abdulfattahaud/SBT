@@ -240,7 +240,7 @@ export default function AboutText() {
     desTl();
   }, []);
   return (
-    <div className='mb-[40px] mt-[clamp(21.875rem,17.9146rem+8.2508vw,28.125rem)]'>
+    <div className='mb-[40px] mt-[200px] sm:mt-[clamp(21.875rem,17.9146rem+8.2508vw,28.125rem)]'>
       <div className='about-text-wrapper relative flex h-screen w-full flex-col items-center justify-center gap-[50px]'>
         <Image
           src='/about-circles.png'
@@ -249,25 +249,27 @@ export default function AboutText() {
           height={900}
           className='pointer-events-none absolute left-0 top-0 size-full select-none object-cover'
         />
-        <div className='title-text flex flex-col items-center justify-center gap-5 text-center'>
-          <h2 className='text-[clamp(4.375rem,3.1869rem+2.4752vw,6.25rem)] font-normal leading-[93%]'>Who we Are ?</h2>
+        <div className='title-text flex flex-col items-center justify-center gap-5 px-[30px] text-center sm:px-0'>
+          <h2 className='text-[42px] font-normal leading-[93%] sm:text-[clamp(4.375rem,3.1869rem+2.4752vw,6.25rem)]'>
+            Who we Are ?
+          </h2>
           <p className='text-[clamp(1.125rem,0.8874rem+0.495vw,1.5rem)] leading-[116%]'>
             Innovators driving impactful solutions through technology and creativity.
           </p>
         </div>
         <div className='relative mx-auto sm:max-w-[73%]'>
-          <p className='des-text mx-auto text-center text-[clamp(1.5rem,-0.2049rem+3.5519vw,3.125rem)] font-extralight leading-[100%] text-[#00000099] xl:text-[50px]'>
+          <p className='des-text mx-auto px-[15px] text-center text-[22px] font-extralight leading-[100%] text-[#00000099] sm:px-0 sm:text-[clamp(1.5rem,-0.2049rem+3.5519vw,3.125rem)] xl:text-[50px]'>
             At Step by Tech, our mission is to empower businesses by delivering innovative, reliable, and scalable
             technology solutions. We strive to transform ideas into impactful realities, leveraging cutting-edge
             advancements to drive growth, efficiency, and success across industries. Through collaboration and
             creativity, we aim to shape a smarter, more connected future
           </p>
-          <p className='des-text absolute left-0 top-0 text-center text-[clamp(1.5rem,-0.2049rem+3.5519vw,3.125rem)] font-extralight leading-[100%] text-[#00000099] xl:text-[50px]'>
+          <p className='des-text absolute left-0 top-0 px-[15px] text-center text-[22px] font-extralight leading-[100%] text-[#00000099] sm:px-0 sm:text-[clamp(1.5rem,-0.2049rem+3.5519vw,3.125rem)] xl:text-[50px]'>
             At Step by Tech, our vision is to be a global leader in technology innovation, creating transformative
             solutions that inspire progress and redefine possibilities. We aim to build a future where technology
             seamlessly empowers businesses and individuals to achieve their full potential.
           </p>
-          <p className='des-text absolute left-0 top-0 text-center text-[clamp(1.5rem,-0.2049rem+3.5519vw,3.125rem)] font-extralight leading-[100%] text-[#00000099] xl:text-[50px]'>
+          <p className='des-text absolute left-0 top-0 px-[15px] text-center text-[22px] font-extralight leading-[100%] text-[#00000099] sm:px-0 sm:text-[clamp(1.5rem,-0.2049rem+3.5519vw,3.125rem)] xl:text-[50px]'>
             At Step by Tech, our goal is to deliver exceptional technology solutions that drive innovation, enhance user
             experiences, and create measurable value for our clients. We aim to consistently exceed expectations by
             staying ahead of industry trends and fostering long-term partnerships built on trust and excellence.
