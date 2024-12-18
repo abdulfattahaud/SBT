@@ -17,7 +17,7 @@ export default function Clients() {
     fadeIn([".clients-header p"], ".clients-header", "lines", { delay: 0.5, stagger: 0.1 });
   }, []);
   return (
-    <div className='mx-[20px] my-[190px] flex max-w-[1440px] sm:mx-[100px] xl:mx-auto'>
+    <div className='mx-[20px] my-[190px] flex max-w-[1500px] sm:mx-[100px] xl:mx-auto'>
       <div className='mx-auto flex w-full flex-col items-center gap-[75px] text-center'>
         <header className='clients-header flex flex-col items-center gap-[50px]'>
           <h2 className='text-[clamp(3.75rem,2.0833rem+3.4722vw,6.25rem)] leading-[93%]'>Our Client</h2>
