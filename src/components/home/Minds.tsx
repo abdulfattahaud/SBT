@@ -88,7 +88,7 @@ export default function Minds() {
           duration: 1.25,
           scrollTrigger: {
             trigger: ".image-outer-wrapper p",
-            markers: true,
+            markers: false,
             start: "top 80%",
           },
         },

@@ -249,7 +249,7 @@ export default function ProjectsSlider() {
         trigger: ".curve-line-2",
         start: "top 60%",
         end: "bottom 60%",
-        markers: true,
+        markers: false,
         scrub: true,
         once: true,
         animation: tl2,
