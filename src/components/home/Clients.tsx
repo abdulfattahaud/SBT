@@ -2,10 +2,11 @@
 import Image from "next/image";
 import { useEffect } from "react";
 import { fadeIn } from "@/src/lib/animations";
+import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/src/components/ui/carousel";
 
 const SliderItem = ({ img }: { img: { src: string; alt: string } }) => {
   return (
-    <div className='flex h-[clamp(7.5rem,5.1393rem+4.918vw,9.75rem)] w-[clamp(9.375rem,-4.1939rem+28.2686vw,29.375rem)] items-center justify-center rounded-[32px] bg-black px-[20px]'>
+    <div className='flex h-[112px] w-full items-center justify-center rounded-[32px] bg-black px-[20px] sm:h-[clamp(7.5rem,5.1393rem+4.918vw,9.75rem)] sm:w-[clamp(9.375rem,-4.1939rem+28.2686vw,29.375rem)]'>
       <Image src={img.src} alt={img.alt} className='w-full max-w-[220px]' width={275} height={100} />
     </div>
   );
@@ -17,23 +18,46 @@ export default function Clients() {
     fadeIn([".clients-header p"], ".clients-header", "lines", { delay: 0.5, stagger: 0.1 });
   }, []);
   return (
-    <div className='mx-[20px] my-[190px] flex max-w-[1500px] sm:mx-[100px] xl:mx-auto'>
+    <div className='mx-[20px] mt-[80px] flex max-w-[1500px] sm:mx-[100px] sm:my-[190px] xl:mx-auto'>
       <div className='mx-auto flex w-full flex-col items-center gap-[75px] text-center'>
         <header className='clients-header flex flex-col items-center gap-[50px]'>
           <h2 className='text-[clamp(3.75rem,2.0833rem+3.4722vw,6.25rem)] leading-[93%]'>Our Client</h2>
-          <p className='text-[clamp(1.3125rem,0.8542rem+0.9549vw,2rem)] leading-[120%]'>
+          <p className='text-[22px] leading-[120%] sm:text-[clamp(1.3125rem,0.8542rem+0.9549vw,2rem)]'>
             At Step by Tech, we proudly collaborate with clients across diverse industries, turning their ideas into
             reality through innovative technology solutions. From startups to established businesses, we deliver
             excellence every step of the way
           </p>
         </header>
-        <div className='flex flex-wrap justify-center gap-x-5 gap-y-7'>
+        <div className='hidden flex-wrap justify-center gap-x-5 gap-y-7 sm:flex'>
           <SliderItem img={{ src: "/clients/zadlaw.png", alt: "" }} />
           <SliderItem img={{ src: "/clients/vidnik.png", alt: "" }} />
           <SliderItem img={{ src: "/clients/mark.png", alt: "" }} />
           <SliderItem img={{ src: "/clients/unity.png", alt: "" }} />
           <SliderItem img={{ src: "/clients/gma.png", alt: "" }} />
         </div>
+        <Carousel className='relative mx-auto block w-full sm:hidden'>
+          <CarouselContent className=''>
+            <CarouselItem>
+              <SliderItem img={{ src: "/clients/zadlaw.png", alt: "" }} />
+            </CarouselItem>
+            <CarouselItem>
+              <SliderItem img={{ src: "/clients/vidnik.png", alt: "" }} />
+            </CarouselItem>
+            <CarouselItem>
+              <SliderItem img={{ src: "/clients/mark.png", alt: "" }} />
+            </CarouselItem>
+            <CarouselItem>
+              <SliderItem img={{ src: "/clients/unity.png", alt: "" }} />
+            </CarouselItem>
+            <CarouselItem>
+              <SliderItem img={{ src: "/clients/gma.png", alt: "" }} />
+            </CarouselItem>
+          </CarouselContent>
+          <div className='mt-[40px] flex items-center justify-center gap-4'>
+            <CarouselPrevious className='static size-[60px] translate-x-0 translate-y-0 border-4 border-[#DAC8FF] bg-[#000000] text-white sm:border-8 [&_svg]:size-4' />
+            <CarouselNext className='static size-[60px] translate-x-0 translate-y-0 border-4 border-[#DAC8FF] bg-[#000000] text-white sm:border-8 [&_svg]:size-4' />
+          </div>
+        </Carousel>
       </div>
     </div>
   );

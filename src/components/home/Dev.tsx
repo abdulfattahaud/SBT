@@ -10,8 +10,8 @@ const Header = () => {
     fadeIn([".ras"], ".ras-wrapper", "lines");
   }, []);
   return (
-    <div className='relative z-[1] mb-[20px] px-[40px] sm:px-[80px] md:px-[160px]'>
-      <header className='dev-header flex flex-col items-center justify-between gap-[12px] pt-[30px]'>
+    <div className='relative z-[1] mb-[20px] px-[20px] pt-[120px] sm:px-[80px] sm:pt-[30px] md:px-[160px]'>
+      <header className='dev-header flex flex-col items-center justify-between gap-[34px] sm:gap-[12px]'>
         <span
           className='rounded-[30px] border border-[#4D2F8C] bg-transparent px-[14px] py-[5px] text-[14px] font-medium text-[#E59CFF]'
           style={{
@@ -20,15 +20,17 @@ const Header = () => {
         >
           Empowering Your Vision with Expertise
         </span>
-        <h1 className='text-center text-[48px] leading-[116%] text-white'>Why Choose Us</h1>
+        <h1 className='text-center text-[30px] font-medium leading-[116%] text-white sm:text-[48px] sm:font-normal'>
+          Why Choose Us
+        </h1>
       </header>
       <div className='ras-wrapper mx-auto mt-[40px] flex w-max max-w-full flex-col items-center justify-center text-white'>
-        <p className='ras max-w-[950px] text-center text-[24px] leading-[118%] sm:text-[clamp(1.375rem,0.7193rem+1.3661vw,2rem)] xl:text-[34px]'>
+        <p className='ras max-w-[950px] text-center text-[22px] leading-[118%] sm:text-[clamp(1.375rem,0.7193rem+1.3661vw,2rem)] xl:text-[34px]'>
           At Step by Tech, we combine innovation, precision, and a client-first approach to deliver exceptional
           technology solutions. Our team is dedicated to understanding your needs and turning your ideas into impactful
           realities. Choose us for expertise you can trust and results that exceed expectations.
         </p>
-        <Image src='/pricing-background.png' alt='bg' width={740} height={840} />
+        <Image src='/pricing-background.png' className='hidden sm:block' alt='bg' width={740} height={840} />
       </div>
       <Image
         src='/bg-vector.svg'
@@ -46,9 +48,9 @@ const Text = () => {
     fadeIn([".dev-footer-text h3", ".dev-footer-text p"], ".dev-footer-text", "lines");
   }, []);
   return (
-    <div className='dev-footer-text mx-[20px] flex max-w-[900px] flex-col items-center gap-[clamp(1.5rem,0.4167rem+2.2569vw,3.125rem)] pb-[100px] pt-[34px] text-white sm:mx-[100px] lg:mx-auto'>
-      <h3 className='text-[clamp(0.875rem,0.4583rem+0.8681vw,1.5rem)]'>Projects We’re Proud Of</h3>
-      <p className='text-center text-[24px] leading-[118%] sm:text-[clamp(1.375rem,0.7193rem+1.3661vw,2rem)] xl:text-[34px]'>
+    <div className='dev-footer-text mx-[20px] flex max-w-[900px] flex-col items-center gap-[70px] pb-[100px] pt-[34px] text-white sm:mx-[100px] sm:gap-[clamp(1.5rem,0.4167rem+2.2569vw,3.125rem)] lg:mx-auto'>
+      <h3 className='text-[24px] sm:text-[clamp(0.875rem,0.4583rem+0.8681vw,1.5rem)]'>Projects We’re Proud Of</h3>
+      <p className='text-center text-[22px] leading-[118%] sm:text-[clamp(1.375rem,0.7193rem+1.3661vw,2rem)] xl:text-[34px]'>
         Explore the innovative solutions we’ve crafted across diverse industries. Each project reflects our commitment
         to excellence and our passion for turning ideas into impactful realities.
       </p>
@@ -58,9 +60,13 @@ const Text = () => {
 
 export default function Dev() {
   return (
-    <div id='work' className='mx-[20px] w-[calc(100%-40px)] overflow-hidden rounded-t-[20px] bg-black pb-[50px]'>
+    <div
+      id='work'
+      className='mx-1 w-[calc(100%-8px)] overflow-hidden rounded-t-[20px] bg-black pb-[50px] sm:mx-[20px] sm:w-[calc(100%-40px)]'
+    >
       <Header />
       {/* <Cards /> */}
+      <Image src='/pricing-background.png' className='blok sm:hidden' alt='bg' width={740} height={840} />
       <Text />
     </div>
   );
