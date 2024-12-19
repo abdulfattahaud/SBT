@@ -190,7 +190,7 @@ export default function Header() {
   }, []);
   return (
     <div>
-      <div className='fixed right-[48px] top-[48px] z-[100]'>
+      <div className='menu-open-wrapper pointer-events-none fixed right-[48px] top-[48px] z-[100]'>
         <button
           onClick={() => {
             menuIn();
@@ -221,12 +221,19 @@ export default function Header() {
         <div className='menu-col'></div>
       </div> */}
       <div className='menu-screen-wrapper pointer-events-none fixed left-0 top-0 z-[1001] flex w-full justify-end bg-[#3837373D] opacity-0'>
-        <div className='menu-screen flex h-[100dvh] w-full translate-x-[100%] gap-[clamp(1.25rem,-1.25rem+5.2083vw,5rem)] bg-white pl-4 pt-[10px] sm:w-[45%] sm:min-w-[640px] sm:pl-[50px] sm:pt-[74px]'>
+        <div className='menu-screen smh:pt-[clamp(0.875rem,-3.813rem+15vh,4.625rem)] flex h-[100dvh] w-full translate-x-[100%] gap-[clamp(1.25rem,-1.25rem+5.2083vw,5rem)] bg-white pl-4 pt-[10px] sm:w-[45%] sm:min-w-[640px] sm:pl-[50px] sm:pt-[74px]'>
           <button
             onClick={() => menuOut()}
             className='close-but absolute right-3 top-3 z-[10] flex size-[clamp(3.125rem,0.625rem+5.2083vw,6.875rem)] items-center justify-center rounded-full bg-[#854CFF]'
           >
-            <svg width='30' height='26' viewBox='0 0 30 26' fill='none' xmlns='http://www.w3.org/2000/svg'>
+            <svg
+              className='size-[clamp(1.25rem,0.5rem+1.5625vw,2.375rem)]'
+              width='30'
+              height='26'
+              viewBox='0 0 30 26'
+              fill='none'
+              xmlns='http://www.w3.org/2000/svg'
+            >
               <path
                 d='M28.0872 1.82194L1.29963 21.7297M1.29963 21.7297C4.67621 19.2204 12.8893 16.166 18.7289 24.0237M1.29963 21.7297C4.67621 19.2204 9.96947 12.2372 4.12985 4.37948'
                 stroke='white'
@@ -234,13 +241,13 @@ export default function Header() {
               />
             </svg>
           </button>
-          <div className='flex w-full flex-1 flex-col justify-between gap-[48px] overflow-y-scroll sm:w-auto'>
-            <div className='flex flex-col gap-[25px]'>
+          <div className='smh:gap-[clamp(1.25rem,-0.938rem+7vh,3rem)] flex w-full flex-1 flex-col justify-between gap-[48px] overflow-y-scroll sm:w-auto'>
+            <div className='smh:gap-[clamp(0rem,-1.953rem+6.25vh,1.563rem)] flex flex-col gap-[25px]'>
               <div className='text-head flex items-center gap-4'>
                 <span className='text-[12px]'>Navigation</span>
                 <span className='h-[1px] w-[85px] bg-black'></span>
               </div>
-              <ul className='items-list flex cursor-pointer flex-col gap-4 text-[36px] font-light leading-[100%] sm:text-[clamp(2.5rem,1.5rem+2.0833vw,4rem)]'>
+              <ul className='items-list smh:text-[clamp(2.125rem,-0.219rem+7.5vh,4rem)] flex cursor-pointer flex-col gap-4 text-[36px] font-light leading-[100%] sm:text-[clamp(2.5rem,1.5rem+2.0833vw,4rem)]'>
                 <li
                   onClick={() => scrollTo(0)}
                   className='flex cursor-pointer items-end gap-[30px] overflow-hidden leading-[100%]'
@@ -291,20 +298,20 @@ export default function Header() {
                 </li>
               </ul>
             </div>
-            <div className='award-section w-full flex-col overflow-hidden rounded-tl-[20px] bg-[#854CFF] p-[20px] text-white sm:p-[5rem_2.5rem_20px]'>
-              <header className='flex items-center gap-[26px]'>
+            <div className='award-section smh:pt-[clamp(1.875rem,-2.031rem+12.5vh,5rem)] w-full flex-col overflow-hidden rounded-tl-[20px] bg-[#854CFF] p-[20px] text-white sm:p-[5rem_2.5rem_20px]'>
+              <header className='smh:mb-[clamp(0rem,-1.563rem+5vh,1.25rem)] mb-[20px] flex items-center gap-[26px]'>
                 <Image
                   src='/award.svg'
                   alt=''
                   width={80}
                   height={80}
-                  className='mb-[20px] size-[clamp(3.125rem,1.875rem+2.6042vw,5rem)]'
+                  className='smh:size-[clamp(2.5rem,-0.625rem+10vh,5rem)] size-[clamp(3.125rem,1.875rem+2.6042vw,5rem)]'
                 />
-                <h2 className='mb-[18px] text-[clamp(1.25rem,0.4167rem+1.7361vw,2.5rem)] font-bold capitalize leading-[110%]'>
+                <h2 className='smh:text-[clamp(1.5rem,0.25rem+4vh,2.5rem)] text-[clamp(1.25rem,0.4167rem+1.7361vw,2.5rem)] font-bold capitalize leading-[110%]'>
                   We believe in quality, not quantity
                 </h2>
               </header>
-              <ul className='mb-[10px] flex flex-col gap-[10px] pl-0 text-[20px] leading-[140%] sm:pl-[106px]'>
+              <ul className='smh:text-[clamp(1rem,0.688rem+1vh,1.25rem)] mb-[10px] flex flex-col gap-[10px] pl-0 text-[20px] leading-[140%] sm:pl-[106px]'>
                 <li>+ Specialized Skills</li>
                 <li>+ Client Focused</li>
                 <li>+ Award Winning</li>

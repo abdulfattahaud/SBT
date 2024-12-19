@@ -196,7 +196,7 @@ const SliderCard = ({ title, index, des, pText, image }: SliderItem) => {
           className='absolute left-0 top-0 size-full rounded-[32px] object-cover'
         />
         <div className='hidden-text absolute left-0 top-0'>
-          <p className='sm:font-base text-[10px] font-semibold leading-[162%] *:opacity-0'>{pText}</p>
+          <p className='text-[10px] font-semibold leading-[162%] *:opacity-0 sm:text-base'>{pText}</p>
         </div>
       </div>
     </div>

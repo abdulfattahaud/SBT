@@ -56,6 +56,7 @@ export default {
         sm: "768px",
         xs: "400px",
         xxs: "0",
+        smh: { raw: "(min-width: 992px) and (max-height: 850px) and (min-height: 500px)" },
       },
       fontFamily: {
         anton: ["Anton", "sans-serif"],

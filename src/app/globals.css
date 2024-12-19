@@ -86,6 +86,9 @@
 .scrolled .menu-open {
   transform: scale(1);
 }
+.scrolled .menu-open-wrapper {
+  pointer-events: all;
+}
 
 .modal-wrapper {
   opacity: 0;

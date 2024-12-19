@@ -26,7 +26,7 @@ function Header() {
         alt='Step By Tech Logo'
         width={140}
         height={140}
-        className='size-[5rem] md:size-[clamp(6.25rem,-4.583rem+22.222vh,8.75rem)]'
+        className='smh:size-[clamp(3.75rem,-1.161rem+15.714vh,7.188rem)] size-[5rem] md:size-[clamp(6.25rem,-4.583rem+22.222vh,8.75rem)]'
       />
       <nav className='hidden rounded-full bg-[#FFFFFF12] px-[clamp(1rem,0.2079rem+1.6502vw,2.25rem)] md:block'>
         <ul className='flex items-center gap-4 text-base font-semibold *:cursor-pointer *:px-[clamp(1rem,0.3663rem+1.3201vw,2rem)] *:py-[1.125rem]'>
@@ -153,13 +153,13 @@ export default function Main() {
           placeholder='blur'
           className='pointer-events-none absolute left-0 top-0 z-[0] size-full select-none object-cover'
         />
-        <main className='content relative z-[1] mt-auto flex w-auto flex-col items-center justify-center gap-4 text-center sm:my-auto'>
-          <h1 className='header-text text-[clamp(1.875rem,0.8555rem+4.7281vw,3.125rem)] font-normal leading-[110%] text-white sm:text-[clamp(1.5rem,0.4383rem+3.9506vw,3.5rem)] lg:text-[clamp(3.5rem,0.8173rem+3.4615vw,4.0625rem)] xl:text-[clamp(4.25rem,-2.751rem+14.362vh,5.938rem)]'>
+        <main className='content relative z-[1] mb-[clamp(0rem,-33.516rem+68.75vh,13.75rem)] mt-auto flex w-auto flex-col items-center justify-center gap-4 text-center sm:my-auto'>
+          <h1 className='header-text smh:text-[clamp(2.25rem,-1.679rem+12.571vh,5rem)] text-[clamp(1.875rem,0.8555rem+4.7281vw,3.125rem)] font-normal leading-[110%] text-white sm:text-[clamp(1.5rem,0.4383rem+3.9506vw,3.5rem)] lg:text-[clamp(3.5rem,0.8173rem+3.4615vw,4.0625rem)] xl:text-[clamp(4.25rem,-2.751rem+14.362vh,5.938rem)]'>
             StepbyTech Where
             <br /> Innovation Meets
-            <br /> Execution
+            <br className='smh:hidden' /> Execution
           </h1>
-          <p className='header-p px-[40px] text-[20px] sm:px-0 sm:text-base'>
+          <p className='header-p smh:text-[clamp(0.875rem,0.161rem+2.286vh,1.375rem)] px-[40px] text-[20px] sm:px-0 sm:text-base'>
             Turning cutting-edge technology into impactful results for your business.
           </p>
           <div className='rotate-wrapper relative'>
@@ -294,7 +294,7 @@ export default function Main() {
           </div>
         </main>
         <footer className='hidden flex-col items-center justify-between gap-4 rounded-[16px] bg-[#48484873] px-[20px] py-[18px] backdrop-blur-[30px] sm:flex sm:px-8 md:flex-row'>
-          <p className='text-[14px] leading-[166%] sm:text-[clamp(0.75rem,0.3936rem+0.7426vw,1.3125rem)] md:max-w-[37vw]'>
+          <p className='smh:text-[clamp(0.875rem,0.339rem+1.714vh,1.25rem)] text-[14px] leading-[166%] sm:text-[clamp(0.75rem,0.3936rem+0.7426vw,1.3125rem)] md:max-w-[37vw]'>
             At Step By Tech, we drive innovation by blending creativity with cutting-edge technology to deliver
             transformative solutions. Our expertise spans diverse industries, turning visions into impactful realities.
             Together, we shape a smarter, more connected future.
