@@ -182,14 +182,14 @@ export default function Company() {
         to turning ideas into impactful products that drive meaningful success.
       </p>
       <div
-        className='curve-line-2 absolute bottom-[-640px] left-[10px] flex w-[calc(100%-20px)] flex-col sm:left-[20px] sm:w-[calc(100%-40px)] md:left-[40px] md:w-[calc(100%-80px)] lg:left-[80px] lg:w-[calc(100%-120px)]'
+        className='curve-line-2 absolute bottom-[-420px] left-[10px] flex w-[calc(100%-20px)] flex-col sm:bottom-[-640px] sm:left-[20px] sm:w-[calc(100%-40px)] md:left-[40px] md:w-[calc(100%-80px)] lg:left-[80px] lg:w-[calc(100%-120px)]'
         style={{
           clipPath: "polygon(94% 0%, 100% 0%, 100% 0%, 94% 0%)",
         }}
       >
-        <div className='curve-line bottom-0 right-[-46px] ml-auto h-[144px] w-[62px] rounded-br-[48px] border-4 border-[#854CFF] border-l-transparent border-t-transparent md:right-[-52px]'></div>
-        <div className='line relative ml-[60px] mt-[-4px] h-[4px] w-[calc(100%-120px)] bg-[#854CFF] md:ml-[40px] md:w-[calc(100%-80px)] lg:ml-[56px] lg:w-[calc(100%-114px)]'></div>
-        <div className='curve-line left-[-55px] top-0 mt-[-4px] h-[550px] w-[62px] rounded-l-[48px] border-4 border-[#854CFF] border-r-transparent md:left-[-52px]'></div>
+        <div className='curve-line bottom-0 right-[-46px] ml-auto h-[144px] w-[14px] rounded-br-[48px] border-4 border-[#854CFF] border-l-transparent border-t-transparent sm:w-[62px] md:right-[-52px]'></div>
+        <div className='line relative ml-[10px] mt-[-4px] h-[4px] w-[calc(100%-20px)] bg-[#854CFF] sm:ml-[60px] sm:w-[calc(100%-120px)] md:ml-[40px] md:w-[calc(100%-80px)] lg:ml-[56px] lg:w-[calc(100%-114px)]'></div>
+        <div className='curve-line left-[-55px] top-0 mt-[-4px] h-[350px] w-[14px] rounded-l-[48px] border-4 border-[#854CFF] border-r-transparent sm:h-[550px] sm:w-[62px] md:left-[-52px]'></div>
       </div>
     </div>
   );

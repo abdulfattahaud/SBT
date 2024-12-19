@@ -42,7 +42,7 @@ export default function About() {
 
   return (
     <div
-      className='text-row relative mt-[50px] inline-block w-full px-[10px] sm:mt-0 sm:px-[40px]'
+      className='text-row relative mb-[80px] mt-[50px] inline-block w-full px-[10px] sm:mb-[150px] sm:mt-0 sm:px-[40px]'
       // ref={wrapper}
       id='about-us'
     >

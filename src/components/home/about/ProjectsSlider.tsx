@@ -150,7 +150,7 @@ const SliderCard = ({ title, index, des, pText, image }: SliderItem) => {
   return (
     <div
       ref={item}
-      className='flex h-full w-full flex-col gap-[32px] rounded-[56px] bg-[#DAC8FF8F] p-[30px] even:bg-[#FECDFF52] sm:p-[clamp(1.5rem,0.8333rem+1.3889vw,2.5rem)]'
+      className='flex h-full max-w-full flex-col gap-[32px] rounded-[56px] bg-[#DAC8FF8F] p-[30px] even:bg-[#FECDFF52] sm:p-[clamp(1.5rem,0.8333rem+1.3889vw,2.5rem)]'
     >
       <header className='flex items-center justify-between'>
         <h4
@@ -184,7 +184,7 @@ const SliderCard = ({ title, index, des, pText, image }: SliderItem) => {
         <h3 className='text-[clamp(1.25rem,1.0833rem+0.3472vw,1.5rem)] font-bold capitalize leading-[133%]'>{title}</h3>
         <p className='text-[clamp(1rem,0.8333rem+0.3472vw,1.25rem)] font-normal capitalize leading-[140%]'>{des}</p>
       </div>
-      <div className='content-box relative h-[300px]' ref={contentBoxRef}>
+      <div className='content-box relative h-[200px] sm:h-[300px]' ref={contentBoxRef}>
         <Image
           src={image.src}
           width={520}
@@ -193,7 +193,7 @@ const SliderCard = ({ title, index, des, pText, image }: SliderItem) => {
           className='absolute left-0 top-0 size-full rounded-[32px] object-cover'
         />
         <div className='hidden-text absolute left-0 top-0'>
-          <p className='font-base font-semibold leading-[162%] *:opacity-0'>{pText}</p>
+          <p className='sm:font-base text-[10px] font-semibold leading-[162%] *:opacity-0'>{pText}</p>
         </div>
       </div>
     </div>
@@ -229,7 +229,7 @@ export default function ProjectsSlider() {
   }, []);
   return (
     <div className='relative mx-auto max-w-[1440px]'>
-      <div className='relative mb-[150px] flex min-h-screen items-center justify-center overflow-hidden p-[60px_40px_20px] pt-[60px] md:p-[120px_80px_30px] lg:p-[180px_120px_80px]'>
+      <div className='relative flex min-h-screen items-center justify-center overflow-hidden p-[60px_10px_20px_20px] pt-[60px] md:p-[120px_80px_30px] lg:p-[180px_120px_80px]'>
         <Image
           src='/grade.png'
           alt='grade'
@@ -246,11 +246,11 @@ export default function ProjectsSlider() {
             align: "start",
           }}
           plugins={[WheelGesturesPlugin({ forceWheelAxis: "x" })]}
-          className='flex flex-col justify-between gap-[20px]'
+          className='flex w-full flex-col justify-between gap-[20px] sm:w-auto'
         >
           <CarouselContent className='items-end'>
             {sliderData.map((item, index) => (
-              <CarouselItem key={index} className='md:basis-1/2 md:pl-[88px] md:odd:mb-[50px]'>
+              <CarouselItem key={index} className='w-full md:basis-1/2 md:pl-[88px] md:odd:mb-[50px]'>
                 <SliderCard {...item} />
               </CarouselItem>
             ))}
