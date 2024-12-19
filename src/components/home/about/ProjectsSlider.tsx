@@ -206,28 +206,54 @@ const SliderCard = ({ title, index, des, pText, image }: SliderItem) => {
 export default function ProjectsSlider() {
   useEffect(() => {
     const tl2 = gsap.timeline();
-
-    tl2
-      .to(".curve-line-2", {
-        clipPath: "polygon(94% 0%, 100% 0%, 100% 24%, 94% 24%)",
-        ease: "none",
-      })
-      .to(".curve-line-2", {
-        clipPath: "polygon(0% 0%, 100% 0%, 100% 24%, 0% 24%)",
-        ease: "none",
-      })
-      .to(".curve-line-2", {
-        clipPath: "polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)",
-        ease: "none",
+    const mm = gsap.matchMedia();
+    mm.add("(min-width: 768px)", () => {
+      tl2
+        .to(".curve-line-2", {
+          clipPath: "polygon(94% 0%, 100% 0%, 100% 24%, 94% 24%)",
+          ease: "none",
+        })
+        .to(".curve-line-2", {
+          clipPath: "polygon(0% 0%, 100% 0%, 100% 24%, 0% 24%)",
+          ease: "none",
+        })
+        .to(".curve-line-2", {
+          clipPath: "polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)",
+          ease: "none",
+        });
+      ScrollTrigger.create({
+        trigger: ".curve-line-2",
+        start: "top 60%",
+        end: "bottom 60%",
+        markers: true,
+        scrub: true,
+        once: true,
+        animation: tl2,
       });
-    ScrollTrigger.create({
-      trigger: ".curve-line-2",
-      start: "top 60%",
-      end: "bottom 60%",
-      markers: false,
-      scrub: true,
-      once: true,
-      animation: tl2,
+    });
+    mm.add("(max-width: 767px)", () => {
+      tl2
+        .to(".curve-line-2", {
+          clipPath: "polygon(94% 0%, 100% 0%, 100% 30%, 94% 30%)",
+          ease: "none",
+        })
+        .to(".curve-line-2", {
+          clipPath: "polygon(0% 0%, 100% 0%, 100% 30%, 0% 30%)",
+          ease: "none",
+        })
+        .to(".curve-line-2", {
+          clipPath: "polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)",
+          ease: "none",
+        });
+      ScrollTrigger.create({
+        trigger: ".curve-line-2",
+        start: "top 60%",
+        end: "bottom 60%",
+        markers: true,
+        scrub: true,
+        once: true,
+        animation: tl2,
+      });
     });
   }, []);
   return (

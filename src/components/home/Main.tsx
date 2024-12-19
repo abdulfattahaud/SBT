@@ -142,7 +142,7 @@ export default function Main() {
     <>
       <div
         id='home'
-        className='home-main relative m-2 flex h-[calc(100dvh-16px)] w-auto flex-col overflow-hidden rounded-[34px] bg-black p-2 pb-[24px] text-white sm:mx-[34px] sm:my-[38px] sm:h-[calc(100vh-76px)] sm:p-[30px]'
+        className='home-main relative m-2 flex h-[calc(100svh-16px)] w-auto flex-col overflow-hidden rounded-[34px] bg-black p-2 pb-[24px] text-white sm:mx-[34px] sm:my-[38px] sm:h-[calc(100vh-76px)] sm:p-[30px]'
       >
         <Header />
         <Image

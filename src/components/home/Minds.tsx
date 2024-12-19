@@ -68,7 +68,7 @@ export default function Minds() {
       );
     });
     mm.add("(max-width: 767px)", () => {
-      fadeIn([".image-outer-wrapper p"], ".image-outer-wrapper", "lines");
+      fadeIn([".image-outer-wrapper p"], ".image-outer-wrapper p", "lines");
     });
   }, []);
   return (
