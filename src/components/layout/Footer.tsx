@@ -42,8 +42,8 @@ export default function Footer() {
     }
   };
   return (
-    <footer className='mx-1 mb-1 flex h-[400px] justify-between bg-black px-8 py-6 text-white'>
-      <div className='flex flex-col items-start justify-between'>
+    <footer className='mx-1 mb-1 flex h-max flex-col justify-between bg-black px-[20px] pb-4 pt-[50px] text-white sm:h-[400px] sm:flex-row sm:px-8 sm:py-6'>
+      <div className='mb-[100px] flex flex-col items-start justify-between'>
         <div className='flex flex-col gap-[20px]'>
           <div className='flex items-start gap-2'>
             <h2 className='text-[28px] font-medium leading-[100%]'>Stepbytech</h2>
@@ -108,7 +108,7 @@ export default function Footer() {
             </defs>
           </svg>
         </div>
-        <ul className='flex flex-col gap-2 text-base'>
+        <ul className='hidden flex-col gap-2 text-base sm:flex'>
           <li className='flex items-end gap-[10px]'>
             <Link href='https://x.com/StepByTech1' target='_blank' className='!translate-y-0 hover:underline'>
               x
@@ -175,9 +175,9 @@ export default function Footer() {
           </li>
         </ul>
       </div>
-      <div className='flex basis-[65%] flex-col justify-between gap-[20px]'>
+      <div className='flex basis-[65%] flex-col justify-between gap-[50px] sm:gap-[20px]'>
         <div className='flex justify-between'>
-          <div className='flex gap-[10vw]'>
+          <div className='flex flex-col gap-[10vw] sm:flex-row'>
             <div className='flex flex-col gap-[32px]'>
               <div className='flex flex-col gap-2'>
                 <span className='text-[10px] text-[#d4d5d996]'>Contact us</span>
@@ -224,15 +224,15 @@ export default function Footer() {
                 easing: (i) => 1 - Math.pow(1 - i, 4),
               })
             }
-            className='test flex size-[40px] shrink-0 items-center justify-center rounded-full bg-white'
+            className='test hidden size-[40px] shrink-0 items-center justify-center rounded-full bg-white sm:flex'
           >
             <svg width='15' height='16' viewBox='0 0 15 16' fill='none' xmlns='http://www.w3.org/2000/svg'>
               <path d='M7.5 16L7.5 2M7.5 2L1.5 8M7.5 2L13.5 8' stroke='#18191B' strokeWidth='1.5' />
             </svg>
           </button>
         </div>
-        <div className='flex flex-1 justify-between gap-[50px]'>
-          <div className='flex flex-1 flex-col items-center justify-end gap-[30px] border-b border-[#FFFFFF1A] md:flex-row md:justify-between'>
+        <div className='flex flex-1 flex-col justify-between gap-0 sm:flex-row sm:gap-[50px]'>
+          <div className='flex flex-1 flex-col items-start justify-end gap-[30px] border-b border-[#FFFFFF1A] sm:items-center md:flex-row md:justify-between'>
             <div className='flex flex-col gap-2'>
               <h4 className='text-[24px] font-medium leading-[32px]'>Join our newsletter</h4>
               <span className='text-[14px] leading-[20px] text-[#EFEDFDB2]'>
@@ -241,7 +241,7 @@ export default function Footer() {
             </div>
             <form
               onSubmit={handleSubmit(subScribe)}
-              className='relative flex items-center justify-end gap-2 md:flex-1 md:items-stretch'
+              className='relative flex w-full items-center justify-end gap-2 sm:w-auto md:flex-1 md:items-stretch'
             >
               <input
                 {...register("email", {
@@ -272,8 +272,87 @@ export default function Footer() {
               </button>
             </form>
           </div>
-          <div className='flex items-end justify-end'>
+          <ul className='mb-[150px] mt-[90px] flex flex-col gap-2 text-base sm:hidden'>
+            <li className='flex items-end gap-[10px]'>
+              <Link href='https://x.com/StepByTech1' target='_blank' className='!translate-y-0 hover:underline'>
+                x
+              </Link>
+              <svg width='10' height='9' viewBox='0 0 10 9' fill='none' xmlns='http://www.w3.org/2000/svg'>
+                <path
+                  d='M1.42383 8.0582L8.46303 1.01953M8.46303 1.01953L2.15564 1.01953M8.46303 1.01953V7.32692'
+                  stroke='#FFFCF1'
+                  strokeLinecap='round'
+                  strokeLinejoin='round'
+                />
+              </svg>
+            </li>
+            <li className='flex items-end gap-[10px]'>
+              <Link
+                href='https://www.facebook.com/profile.php?id=100083937965148'
+                target='_blank'
+                className='!translate-y-0 hover:underline'
+              >
+                Facebook
+              </Link>
+              <svg width='10' height='9' viewBox='0 0 10 9' fill='none' xmlns='http://www.w3.org/2000/svg'>
+                <path
+                  d='M1.42383 8.0582L8.46303 1.01953M8.46303 1.01953L2.15564 1.01953M8.46303 1.01953V7.32692'
+                  stroke='#FFFCF1'
+                  strokeLinecap='round'
+                  strokeLinejoin='round'
+                />
+              </svg>
+            </li>
+            <li className='flex items-end gap-[10px]'>
+              <Link
+                href='https://www.instagram.com/stepbytech/'
+                target='_blank'
+                className='!translate-y-0 hover:underline'
+              >
+                Instagram
+              </Link>
+              <svg width='10' height='9' viewBox='0 0 10 9' fill='none' xmlns='http://www.w3.org/2000/svg'>
+                <path
+                  d='M1.42383 8.0582L8.46303 1.01953M8.46303 1.01953L2.15564 1.01953M8.46303 1.01953V7.32692'
+                  stroke='#FFFCF1'
+                  strokeLinecap='round'
+                  strokeLinejoin='round'
+                />
+              </svg>
+            </li>
+            <li className='flex items-end gap-[10px]'>
+              <Link
+                href='https://www.linkedin.com/company/stepbytech1/'
+                target='_blank'
+                className='!translate-y-0 hover:underline'
+              >
+                LinkedIn
+              </Link>
+              <svg width='10' height='9' viewBox='0 0 10 9' fill='none' xmlns='http://www.w3.org/2000/svg'>
+                <path
+                  d='M1.42383 8.0582L8.46303 1.01953M8.46303 1.01953L2.15564 1.01953M8.46303 1.01953V7.32692'
+                  stroke='#FFFCF1'
+                  strokeLinecap='round'
+                  strokeLinejoin='round'
+                />
+              </svg>
+            </li>
+          </ul>
+          <div className='flex items-center justify-between sm:items-end sm:justify-end'>
             <span className='text-[10px] text-[#ffffff99]'>© 2024 — Copyright</span>
+            <button
+              onClick={() =>
+                lenis?.scrollTo(0, {
+                  duration: 1,
+                  easing: (i) => 1 - Math.pow(1 - i, 4),
+                })
+              }
+              className='test flex size-[40px] shrink-0 items-center justify-center rounded-full bg-white sm:hidden'
+            >
+              <svg width='15' height='16' viewBox='0 0 15 16' fill='none' xmlns='http://www.w3.org/2000/svg'>
+                <path d='M7.5 16L7.5 2M7.5 2L1.5 8M7.5 2L13.5 8' stroke='#18191B' strokeWidth='1.5' />
+              </svg>
+            </button>
           </div>
         </div>
       </div>
