@@ -20,17 +20,17 @@ export default function Testimonials() {
     fadeIn([".testimonial-header h1"], ".testimonial-header", "words");
   }, []);
   return (
-    <div className='mx-[20px] mb-[300px] flex max-w-[1400px] flex-col items-center md:mx-[100px] lg:mx-auto'>
+    <div className='mx-[20px] mb-[100px] flex max-w-[1400px] flex-col items-center sm:mb-[300px] md:mx-[100px] lg:mx-auto'>
       <header className='testimonial-header mb-[80px]'>
-        <h1 className='text-[clamp(4.375rem,3.1869rem+2.4752vw,6.25rem)] leading-[93%]'>Testimonials</h1>
+        <h1 className='text-[40px] leading-[93%] sm:text-[clamp(4.375rem,3.1869rem+2.4752vw,6.25rem)]'>Testimonials</h1>
       </header>
       <Carousel className='relative mx-auto w-full'>
         <CarouselContent className=''>
           {testimonials.map((testimonial, index) => (
-            <CarouselItem key={index} className='pl-[clamp(6rem,8.6667rem+-5.5556vw,2rem)]'>
-              <div className='relative z-[1] mx-auto grid h-[420px] max-w-[80%] grid-cols-4 items-center gap-[64px] rounded-[60px] bg-[#6C2CC00D] pr-[46px]'>
+            <CarouselItem key={index} className='sm:pl-[clamp(6rem,8.6667rem+-5.5556vw,2rem)]'>
+              <div className='relative z-[1] mx-auto mt-[100px] grid w-full grid-cols-1 items-center rounded-[60px] bg-[#6C2CC021] pb-[180px] sm:h-[420px] sm:max-w-[80%] sm:grid-cols-4 sm:gap-[64px] sm:bg-[#6C2CC00D] sm:pb-0 sm:pr-[46px]'>
                 <svg
-                  className='absolute left-[200px] top-[50px] z-[-1]'
+                  className='absolute left-[32px] top-[132px] z-[-1] sm:left-[200px] sm:top-[50px]'
                   width='185'
                   height='148'
                   viewBox='0 0 185 148'
@@ -50,7 +50,7 @@ export default function Testimonials() {
                   </defs>
                 </svg>
 
-                <div className='img-wrapper relative size-[clamp(11.25rem,8.75rem+5.2083vw,15rem)] translate-x-[-120px] rounded-[40px] leading-3'>
+                <div className='img-wrapper relative mx-auto size-[260px] translate-y-[-100px] rounded-[40px] leading-3 sm:size-[clamp(11.25rem,8.75rem+5.2083vw,15rem)] sm:translate-x-[-120px] sm:translate-y-0'>
                   <Image
                     src={testimonial.img.src}
                     alt={testimonial.img.alt}
@@ -67,7 +67,7 @@ export default function Testimonials() {
                     </svg>
                   </div>
                 </div>
-                <div className='col-span-3 flex flex-col gap-16'>
+                <div className='mt-[-60px] flex flex-col gap-4 pl-[32px] pr-[20px] sm:col-span-3 sm:mt-0 sm:gap-16 sm:px-0'>
                   <p className='text-[clamp(1rem,0.75rem+0.5208vw,1.375rem)] leading-[145%] text-[#292D34]'>
                     {testimonial.des}
                   </p>
@@ -79,7 +79,7 @@ export default function Testimonials() {
             </CarouselItem>
           ))}
         </CarouselContent>
-        <div className='absolute bottom-[20px] right-[190px] mt-[72px] flex items-center justify-center gap-4'>
+        <div className='absolute bottom-[30px] right-0 mt-[72px] flex w-full items-center justify-center gap-4 sm:bottom-[20px] sm:right-[190px] sm:w-auto'>
           <CarouselPrevious className='static size-[60px] translate-x-0 translate-y-0 border-4 border-[#DAC8FF] bg-[#000000] text-white sm:border-8 [&_svg]:size-4' />
           <CarouselNext className='static size-[60px] translate-x-0 translate-y-0 border-4 border-[#DAC8FF] bg-[#000000] text-white sm:border-8 [&_svg]:size-4' />
         </div>
