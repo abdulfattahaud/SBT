@@ -68,7 +68,31 @@ export default function Minds() {
       );
     });
     mm.add("(max-width: 767px)", () => {
-      fadeIn([".image-outer-wrapper p"], ".image-outer-wrapper p", "lines");
+      // fadeIn([".image-outer-wrapper p"], ".image-outer-wrapper p", "lines");
+      split(".image-outer-wrapper p", "lines");
+      gsap.fromTo(
+        ".image-outer-wrapper p .line",
+        {
+          opacity: 0,
+          filter: "blur(15px)",
+          z: -200,
+          y: 40,
+        },
+        {
+          filter: "blur(0px)",
+          opacity: 1,
+          z: 0,
+          y: 0,
+          stagger: 0.07,
+          ease: (i) => 1 - Math.pow(1 - i, 4),
+          duration: 1.25,
+          scrollTrigger: {
+            trigger: ".image-outer-wrapper p",
+            markers: true,
+            start: "top 80%",
+          },
+        },
+      );
     });
   }, []);
   return (

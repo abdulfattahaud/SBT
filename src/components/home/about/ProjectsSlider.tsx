@@ -185,7 +185,7 @@ const SliderCard = ({ title, index, des, pText, image }: SliderItem) => {
         <p className='text-[clamp(1rem,0.8333rem+0.3472vw,1.25rem)] font-normal capitalize leading-[140%]'>{des}</p>
       </div>
       <div
-        className='content-box relative h-[clamp(12.5rem,5.3435rem+30.5344vw,20rem)] sm:h-[300px]'
+        className='content-box relative mt-auto h-[clamp(12.5rem,5.3435rem+30.5344vw,20rem)] sm:mt-0 sm:h-[300px]'
         ref={contentBoxRef}
       >
         <Image
@@ -225,7 +225,7 @@ export default function ProjectsSlider() {
         trigger: ".curve-line-2",
         start: "top 60%",
         end: "bottom 60%",
-        markers: true,
+        markers: false,
         scrub: true,
         once: true,
         animation: tl2,
@@ -277,7 +277,7 @@ export default function ProjectsSlider() {
           plugins={[WheelGesturesPlugin({ forceWheelAxis: "x" })]}
           className='flex w-full flex-col justify-between gap-[20px] sm:w-auto'
         >
-          <CarouselContent className='items-end'>
+          <CarouselContent className='sm:items-end'>
             {sliderData.map((item, index) => (
               <CarouselItem key={index} className='w-full md:basis-1/2 md:pl-[88px] md:odd:mb-[50px]'>
                 <SliderCard {...item} />
