@@ -1,12 +1,14 @@
 import { ScrollTrigger } from "gsap/all";
 import { gsap } from "gsap";
-import { TargetElement } from "split-type";
+import SplitType, { TargetElement } from "split-type";
 import { split } from "./splitType";
 
 const fadeIn = (items: TargetElement[], target: string | HTMLElement, splitType: any, additionalProps?: any) => {
   const elements = gsap.utils.toArray(items);
+  const splits: SplitType[] = [];
+  let reverted = false;
   elements.forEach((element, i) => {
-    split(items[i], splitType);
+    splits.push(split(items[i], splitType));
   });
   const tl = gsap.timeline({
     defaults: {
@@ -32,8 +34,31 @@ const fadeIn = (items: TargetElement[], target: string | HTMLElement, splitType:
       y: 0,
       stagger: 0.07,
       ...additionalProps,
+      // onComplete: () => {
+      // setTimeout(() => {
+      //   if (splits.length > 0) {
+      //     splits.forEach((split) => {
+      //       split.revert();
+      //     });
+      //   }
+      // }, 1500);
+      // },
     },
   );
+
+  // window.addEventListener("resize", () => {
+  //   if (reverted) return;
+  //   if (splits.length > 0) {
+  //     console.log(splits);
+
+  //     splits.forEach((split) => {
+  //       split.revert();
+  //     });
+  //     // remove the split item from the array
+  //     splits.pop();
+  //   }
+  //   reverted = true;
+  // });
 
   ScrollTrigger.create({
     trigger: target,

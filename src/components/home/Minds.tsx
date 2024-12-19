@@ -98,7 +98,7 @@ export default function Minds() {
         <div className='image-wrapper relative h-[calc(100vh-40px)] w-full overflow-hidden rounded-[clamp(1.25rem,-0.4167rem+3.4722vw,3.75rem)] sm:w-1/2'>
           <Image src='/minds-bg-large.png' alt='' width={1900} height={1200} className='h-full w-full object-cover' />
         </div>
-        <p className='absolute bottom-0 left-0 z-[10] px-[30px] pb-[30px] text-center text-[15px] leading-[120%] text-white sm:pb-[80px] sm:text-[32px] md:mx-[10vw]'>
+        <p className='absolute bottom-0 left-0 z-[10] px-[30px] pb-[30px] text-center text-[clamp(0.9375rem,0.52rem+1.7812vw,1.375rem)] leading-[120%] text-white sm:pb-[80px] sm:text-[32px] md:mx-[10vw]'>
           Our team of innovators and tech experts is driven by a passion for crafting beautiful, functional solutions.
           With a diverse skill set and unwavering dedication, we strive to redefine the limits of design and technology.
           Let us turn your ideas into reality.

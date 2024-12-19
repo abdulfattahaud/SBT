@@ -22,7 +22,9 @@ export default function Testimonials() {
   return (
     <div className='mx-[20px] mb-[100px] flex max-w-[1400px] flex-col items-center sm:mb-[300px] md:mx-[100px] lg:mx-auto'>
       <header className='testimonial-header mb-[80px]'>
-        <h1 className='text-[40px] leading-[93%] sm:text-[clamp(4.375rem,3.1869rem+2.4752vw,6.25rem)]'>Testimonials</h1>
+        <h1 className='text-[clamp(2.5rem,1.188rem+5.598vw,3.875rem)] leading-[93%] sm:text-[clamp(4.375rem,3.1869rem+2.4752vw,6.25rem)]'>
+          Testimonials
+        </h1>
       </header>
       <Carousel className='relative mx-auto w-full'>
         <CarouselContent className=''>

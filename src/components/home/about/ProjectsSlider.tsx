@@ -184,7 +184,10 @@ const SliderCard = ({ title, index, des, pText, image }: SliderItem) => {
         <h3 className='text-[clamp(1.25rem,1.0833rem+0.3472vw,1.5rem)] font-bold capitalize leading-[133%]'>{title}</h3>
         <p className='text-[clamp(1rem,0.8333rem+0.3472vw,1.25rem)] font-normal capitalize leading-[140%]'>{des}</p>
       </div>
-      <div className='content-box relative h-[200px] sm:h-[300px]' ref={contentBoxRef}>
+      <div
+        className='content-box relative h-[clamp(12.5rem,5.3435rem+30.5344vw,20rem)] sm:h-[300px]'
+        ref={contentBoxRef}
+      >
         <Image
           src={image.src}
           width={520}

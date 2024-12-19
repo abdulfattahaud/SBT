@@ -241,7 +241,7 @@ export default function Footer() {
             </div>
             <form
               onSubmit={handleSubmit(subScribe)}
-              className='relative flex w-full items-center justify-end gap-2 sm:w-auto md:flex-1 md:items-stretch'
+              className='relative flex w-full items-center gap-2 sm:w-auto sm:justify-end md:flex-1 md:items-stretch'
             >
               <input
                 {...register("email", {

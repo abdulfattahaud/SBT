@@ -154,7 +154,7 @@ export default function Main() {
           className='pointer-events-none absolute left-0 top-0 z-[0] size-full select-none object-cover'
         />
         <main className='content relative z-[1] mt-auto flex w-auto flex-col items-center justify-center gap-4 text-center sm:my-auto'>
-          <h1 className='header-text text-[30px] font-normal leading-[110%] text-white sm:text-[clamp(1.5rem,0.4383rem+3.9506vw,3.5rem)] lg:text-[clamp(3.5rem,0.8173rem+3.4615vw,4.0625rem)] xl:text-[clamp(4.25rem,-2.751rem+14.362vh,5.938rem)]'>
+          <h1 className='header-text text-[clamp(1.875rem,0.8555rem+4.7281vw,3.125rem)] font-normal leading-[110%] text-white sm:text-[clamp(1.5rem,0.4383rem+3.9506vw,3.5rem)] lg:text-[clamp(3.5rem,0.8173rem+3.4615vw,4.0625rem)] xl:text-[clamp(4.25rem,-2.751rem+14.362vh,5.938rem)]'>
             StepbyTech Where
             <br /> Innovation Meets
             <br /> Execution

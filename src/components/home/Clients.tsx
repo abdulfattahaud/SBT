@@ -6,7 +6,7 @@ import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious
 
 const SliderItem = ({ img }: { img: { src: string; alt: string } }) => {
   return (
-    <div className='flex h-[112px] w-full items-center justify-center rounded-[32px] bg-black px-[20px] sm:h-[clamp(7.5rem,5.1393rem+4.918vw,9.75rem)] sm:w-[clamp(9.375rem,-4.1939rem+28.2686vw,29.375rem)]'>
+    <div className='mx-auto flex h-[112px] w-full max-w-[400px] items-center justify-center rounded-[32px] bg-black px-[20px] sm:mx-0 sm:h-[clamp(7.5rem,5.1393rem+4.918vw,9.75rem)] sm:w-[clamp(9.375rem,-4.1939rem+28.2686vw,29.375rem)] sm:max-w-none'>
       <Image src={img.src} alt={img.alt} className='w-full max-w-[220px]' width={275} height={100} />
     </div>
   );
