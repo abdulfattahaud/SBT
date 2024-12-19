@@ -93,7 +93,7 @@
   pointer-events: none;
   @apply fixed left-0 top-0 z-[100] flex h-screen w-full items-center justify-center bg-[#3837373D];
   .modal {
-    @apply relative h-[90vh] w-[95%] overflow-scroll rounded-[32px] bg-white sm:h-[80vh] sm:w-[80%];
+    @apply relative mb-[5svh] h-[90dvh] w-[95%] overflow-scroll rounded-[32px] bg-white sm:mb-0 sm:h-[80vh] sm:w-[80%];
   }
 }
 .submit-modal-open .submit-modal {
