@@ -6,7 +6,7 @@ import { split } from "./splitType";
 const fadeIn = (items: TargetElement[], target: string | HTMLElement, splitType: any, additionalProps?: any) => {
   const elements = gsap.utils.toArray(items);
   const splits: SplitType[] = [];
-  let reverted = false;
+  // let reverted = false;
   elements.forEach((element, i) => {
     splits.push(split(items[i], splitType));
   });
