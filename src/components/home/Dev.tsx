@@ -92,7 +92,7 @@ const Cards = () => {
   return (
     <div
       ref={ref}
-      className='cards-wrapper relative z-[1] mx-[30px] w-full overflow-hidden'
+      className='cards-wrapper relative z-[1] mx-[30px] hidden w-full overflow-hidden sm:block'
       style={{
         transform: "translate3d(0px, -100px, 0px)",
       }}
