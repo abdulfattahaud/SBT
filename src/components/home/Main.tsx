@@ -20,13 +20,13 @@ function Header() {
     });
   };
   return (
-    <header className='relative z-[1] grid grid-cols-[max-content_max-content] items-center justify-between pr-[20px] sm:pr-0 md:grid-cols-[max-content_auto_206px] lg:grid-cols-[206px_auto_206px]'>
+    <header className='relative z-[1] grid grid-cols-[max-content_max-content] items-center justify-between pr-[20px] sm:pr-0 md:grid-cols-[max-content_auto_206px] lg:grid-cols-[12.875rem_auto_12.875rem]'>
       <Image
         src={"/logo.png"}
         alt='Step By Tech Logo'
         width={140}
         height={140}
-        className='smh:size-[clamp(3.75rem,-1.161rem+15.714vh,7.188rem)] size-[5rem] md:size-[clamp(6.25rem,-4.583rem+22.222vh,8.75rem)]'
+        className='smh:w-[clamp(3.75rem,-1.161rem+15.714vh,7.188rem)] h-auto w-[5rem] md:w-[clamp(6.25rem,-4.583rem+22.222vh,8.75rem)] xl:w-[7rem]'
       />
       <nav className='hidden rounded-full bg-[#FFFFFF12] px-[clamp(1rem,0.2079rem+1.6502vw,2.25rem)] md:block'>
         <ul className='flex items-center gap-4 text-base font-semibold *:cursor-pointer *:px-[clamp(1rem,0.3663rem+1.3201vw,2rem)] *:py-[1.125rem]'>
@@ -154,17 +154,17 @@ export default function Main() {
           className='pointer-events-none absolute left-0 top-0 z-[0] size-full select-none object-cover'
         />
         <main className='content relative z-[1] mb-[clamp(0rem,-33.516rem+68.75vh,13.75rem)] mt-auto flex w-auto flex-col items-center justify-center gap-4 text-center sm:my-auto'>
-          <h1 className='header-text smh:text-[clamp(2.25rem,-1.679rem+12.571vh,5rem)] text-[clamp(1.875rem,0.8555rem+4.7281vw,3.125rem)] font-normal leading-[110%] text-white sm:text-[clamp(1.5rem,0.4383rem+3.9506vw,3.5rem)] lg:text-[clamp(3.5rem,0.8173rem+3.4615vw,4.0625rem)] xl:text-[clamp(4.25rem,-2.751rem+14.362vh,5.938rem)]'>
+          <h1 className='header-text smh:text-[clamp(2.25rem,-1.679rem+12.571vh,5rem)] text-[clamp(1.875rem,0.8555rem+4.7281vw,3.125rem)] font-normal leading-[110%] text-white sm:text-[clamp(1.5rem,0.4383rem+3.9506vw,3.5rem)] lg:text-[clamp(3.5rem,0.8173rem+3.4615vw,4.0625rem)] xl:text-[clamp(4.25rem,-2.751rem+14.362vh,5.938rem)] xxl:text-[clamp(5.9375rem,2.0499rem+3.11vw,10rem)]'>
             StepbyTech Where
             <br /> Innovation Meets
             <br className='smh:hidden' /> Execution
           </h1>
-          <p className='header-p smh:text-[clamp(0.875rem,0.161rem+2.286vh,1.375rem)] px-[40px] text-[20px] sm:px-0 sm:text-base'>
+          <p className='header-p smh:text-[clamp(0.875rem,0.161rem+2.286vh,1.375rem)] px-[40px] text-[20px] sm:px-0 sm:text-base sm:leading-[150%] xxl:text-[clamp(1rem,-1.6316rem+2.1053vw,3.75rem)]'>
             Turning cutting-edge technology into impactful results for your business.
           </p>
           <div className='rotate-wrapper relative'>
             <svg
-              className='absolute left-1/2 top-1/2 translate-x-[-50%] translate-y-[-50%]'
+              className='absolute left-1/2 top-1/2 translate-x-[-50%] translate-y-[-50%] xl:size-[2.5rem] xxl:size-[clamp(2.0625rem,-0.1504rem+1.7703vw,4.375rem)]'
               width='33'
               height='33'
               viewBox='0 0 33 33'
@@ -186,7 +186,7 @@ export default function Main() {
               />
             </svg>
             <svg
-              className='rotate-anim size-[150px] sm:size-[clamp(5rem,-13.958rem+38.889vh,9.375rem)]'
+              className='rotate-anim size-[150px] sm:size-[clamp(5rem,-13.958rem+38.889vh,9.375rem)] xl:size-[8rem] xxl:size-[clamp(9.375rem,-2.5867rem+9.5694vw,21.875rem)]'
               width='151'
               height='151'
               viewBox='0 0 151 151'
@@ -294,7 +294,7 @@ export default function Main() {
           </div>
         </main>
         <footer className='hidden flex-col items-center justify-between gap-4 rounded-[16px] bg-[#48484873] px-[20px] py-[18px] backdrop-blur-[30px] sm:flex sm:px-8 md:flex-row'>
-          <p className='smh:text-[clamp(0.875rem,0.339rem+1.714vh,1.25rem)] text-[14px] leading-[166%] sm:text-[clamp(0.75rem,0.3936rem+0.7426vw,1.3125rem)] md:max-w-[37vw]'>
+          <p className='smh:text-[clamp(0.875rem,0.339rem+1.714vh,1.25rem)] text-[14px] leading-[166%] sm:text-[clamp(0.75rem,0.3936rem+0.7426vw,1.3125rem)] md:max-w-[37vw] xxl:text-[clamp(1.3125rem,-0.3023rem+1.2919vw,3rem)]'>
             At Step By Tech, we drive innovation by blending creativity with cutting-edge technology to deliver
             transformative solutions. Our expertise spans diverse industries, turning visions into impactful realities.
             Together, we shape a smarter, more connected future.
@@ -306,11 +306,18 @@ export default function Main() {
               document.body.setAttribute("data-lenis-prevent", "true");
               lenis?.start();
             }}
-            className='flex h-[62px] w-[250px] items-center justify-between gap-4 rounded-[30px] bg-black py-2 pl-[38px] pr-[8px] text-[18px] font-bold text-white'
+            className='flex h-[3.875rem] w-[15.625rem] items-center justify-between gap-4 rounded-[1.875rem] bg-black py-2 pl-[2.375rem] pr-[.5rem] text-[1.125rem] font-bold text-white'
           >
             <span className='uppercase'>Let&apos;s Talk</span>
-            <div className='flex h-full items-center justify-center rounded-full bg-white px-[25px]'>
-              <svg width='17' height='14' viewBox='0 0 17 14' fill='none' xmlns='http://www.w3.org/2000/svg'>
+            <div className='flex h-full items-center justify-center rounded-full bg-white px-[1.625rem]'>
+              <svg
+                className='h-auto w-4'
+                width='17'
+                height='14'
+                viewBox='0 0 17 14'
+                fill='none'
+                xmlns='http://www.w3.org/2000/svg'
+              >
                 <path
                   d='M16.8456 1.63536C16.8456 1.16223 16.3418 0.778675 15.7204 0.778675L5.59354 0.778675C4.9721 0.778675 4.46833 1.16223 4.46833 1.63536C4.46833 2.1085 4.9721 2.49205 5.59354 2.49205H14.5952V9.34557C14.5952 9.8187 15.0989 10.2023 15.7204 10.2023C16.3418 10.2023 16.8456 9.8187 16.8456 9.34557L16.8456 1.63536ZM2.21654 13.1282L16.516 2.24113L14.9247 1.02959L0.625259 11.9167L2.21654 13.1282Z'
                   fill='black'

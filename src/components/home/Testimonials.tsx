@@ -20,8 +20,8 @@ export default function Testimonials() {
     fadeIn([".testimonial-header h1"], ".testimonial-header", "words");
   }, []);
   return (
-    <div className='mx-[20px] mb-[100px] flex max-w-[1400px] flex-col items-center sm:mb-[300px] md:mx-[100px] lg:mx-auto'>
-      <header className='testimonial-header mb-[80px]'>
+    <div className='mx-[1.25rem] mb-[6.25rem] flex max-w-[1400px] flex-col items-center sm:mb-[300px] md:mx-[6.25rem] lg:mx-auto xl:max-w-[80%]'>
+      <header className='testimonial-header mb-[5rem]'>
         <h1 className='text-[clamp(2.5rem,1.188rem+5.598vw,3.875rem)] leading-[93%] sm:text-[clamp(4.375rem,3.1869rem+2.4752vw,6.25rem)]'>
           Testimonials
         </h1>
@@ -30,7 +30,7 @@ export default function Testimonials() {
         <CarouselContent className=''>
           {testimonials.map((testimonial, index) => (
             <CarouselItem key={index} className='sm:pl-[clamp(6rem,8.6667rem+-5.5556vw,2rem)]'>
-              <div className='relative z-[1] mx-auto mt-[100px] grid w-full grid-cols-1 items-center rounded-[60px] bg-[#6C2CC021] pb-[180px] sm:h-[420px] sm:max-w-[80%] sm:grid-cols-4 sm:gap-[64px] sm:bg-[#6C2CC00D] sm:pb-0 sm:pr-[46px]'>
+              <div className='relative z-[1] mx-auto mt-[6.25rem] grid w-full grid-cols-1 items-center rounded-[3.75rem] bg-[#6C2CC021] pb-[11.25rem] sm:h-[26.25rem] sm:max-w-[80%] sm:grid-cols-4 sm:gap-[4rem] sm:bg-[#6C2CC00D] sm:pb-0 sm:pr-[2.875rem]'>
                 <svg
                   className='absolute left-[32px] top-[132px] z-[-1] sm:left-[200px] sm:top-[50px]'
                   width='185'
@@ -52,7 +52,7 @@ export default function Testimonials() {
                   </defs>
                 </svg>
 
-                <div className='img-wrapper relative mx-auto size-[260px] translate-y-[-100px] rounded-[40px] leading-3 sm:size-[clamp(11.25rem,8.75rem+5.2083vw,15rem)] sm:translate-x-[-120px] sm:translate-y-0'>
+                <div className='img-wrapper relative mx-auto size-[260px] translate-y-[-6.25rem] rounded-[40px] leading-3 sm:size-[clamp(11.25rem,8.75rem+5.2083vw,15rem)] sm:translate-x-[-120px] sm:translate-y-0'>
                   <Image
                     src={testimonial.img.src}
                     alt={testimonial.img.alt}

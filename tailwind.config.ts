@@ -49,7 +49,7 @@ export default {
         sm: "calc(var(--radius) - 4px)",
       },
       screens: {
-        xxl: "1600px",
+        xxl: "2000spx",
         xl: "1500px",
         lg: "1240px",
         md: "992px",

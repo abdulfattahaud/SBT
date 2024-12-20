@@ -6,8 +6,8 @@ import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious
 
 const SliderItem = ({ img }: { img: { src: string; alt: string } }) => {
   return (
-    <div className='mx-auto flex h-[112px] w-full max-w-[400px] items-center justify-center rounded-[32px] bg-black px-[20px] sm:mx-0 sm:h-[clamp(7.5rem,5.1393rem+4.918vw,9.75rem)] sm:w-[clamp(9.375rem,-4.1939rem+28.2686vw,29.375rem)] sm:max-w-none'>
-      <Image src={img.src} alt={img.alt} className='w-full max-w-[220px]' width={275} height={100} />
+    <div className='mx-auto flex h-[112px] w-full max-w-[400px] items-center justify-center rounded-[2rem] bg-black px-[20px] sm:mx-0 sm:h-[clamp(7.5rem,5.1393rem+4.918vw,9.75rem)] sm:w-[clamp(9.375rem,-4.1939rem+28.2686vw,29.375rem)] sm:max-w-none'>
+      <Image src={img.src} alt={img.alt} className='w-full max-w-[220px] xl:max-w-[14rem]' width={275} height={100} />
     </div>
   );
 };
@@ -18,9 +18,9 @@ export default function Clients() {
     fadeIn([".clients-header p"], ".clients-header", "lines", { delay: 0.5, stagger: 0.1 });
   }, []);
   return (
-    <div className='mx-[20px] mt-[80px] flex max-w-[1500px] sm:mx-[100px] sm:my-[190px] xl:mx-auto'>
-      <div className='mx-auto flex w-full flex-col items-center gap-[75px] text-center'>
-        <header className='clients-header flex flex-col items-center gap-[50px]'>
+    <div className='mx-[20px] mt-[5rem] flex max-w-[1500px] sm:mx-[100px] sm:my-[11.875rem] xl:mx-auto xl:max-w-[80%]'>
+      <div className='mx-auto flex w-full flex-col items-center gap-[4.75rem] text-center'>
+        <header className='clients-header flex flex-col items-center gap-[3.125rem]'>
           <h2 className='text-[clamp(3.75rem,2.0833rem+3.4722vw,6.25rem)] leading-[93%]'>Our Client</h2>
           <p className='text-[22px] leading-[120%] sm:text-[clamp(1.3125rem,0.8542rem+0.9549vw,2rem)]'>
             At Step by Tech, we proudly collaborate with clients across diverse industries, turning their ideas into

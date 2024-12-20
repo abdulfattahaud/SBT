@@ -11,9 +11,27 @@ gsap.registerPlugin(ScrollTrigger);
 interface RootProps {
   children: React.ReactNode;
 }
+
 const Root: FC<RootProps> = ({ children }) => {
   const [fontsLoaded, setFontsLoaded] = useState(false);
   useEffect(() => {
+    const calculateRem = () => {
+      if (document.documentElement.clientWidth <= 2000) {
+        document.documentElement.style.fontSize = `16px`;
+        return;
+      }
+      const clientWidth = document.documentElement.clientWidth;
+
+      const baseWidth = 1440; // Reference width for scaling
+      const baseFontSize = 16; // Base font size for scaling
+
+      const rem = (clientWidth / baseWidth) * baseFontSize;
+
+      document.documentElement.style.fontSize = `${rem}px`;
+      return;
+    };
+    calculateRem();
+    window.addEventListener("resize", () => calculateRem());
     const loadFonts = async () => {
       const font1 = document.fonts.load('16px "plusJakarta"');
       await Promise.all([font1]);
@@ -21,6 +39,9 @@ const Root: FC<RootProps> = ({ children }) => {
     };
 
     loadFonts();
+    return () => {
+      window.removeEventListener("resize", () => calculateRem());
+    };
   }, []);
 
   if (!fontsLoaded) {

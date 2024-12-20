@@ -150,7 +150,7 @@ const SliderCard = ({ title, index, des, pText, image }: SliderItem) => {
   return (
     <div
       ref={item}
-      className='flex h-full max-w-full flex-col gap-[32px] rounded-[56px] bg-[#DAC8FF8F] p-[30px] even:bg-[#FECDFF52] sm:p-[clamp(1.5rem,0.8333rem+1.3889vw,2.5rem)]'
+      className='flex h-full max-w-full flex-col gap-[32px] rounded-[3rem] bg-[#DAC8FF8F] p-[30px] even:bg-[#FECDFF52] sm:p-[clamp(1.5rem,0.8333rem+1.3889vw,2.5rem)]'
     >
       <header className='flex items-center justify-between'>
         <h4
@@ -185,7 +185,7 @@ const SliderCard = ({ title, index, des, pText, image }: SliderItem) => {
         <p className='text-[clamp(1rem,0.8333rem+0.3472vw,1.25rem)] font-normal capitalize leading-[140%]'>{des}</p>
       </div>
       <div
-        className='content-box relative mt-auto h-[clamp(12.5rem,5.3435rem+30.5344vw,20rem)] sm:mt-0 sm:h-[300px]'
+        className='content-box relative mt-auto h-[clamp(12.5rem,5.3435rem+30.5344vw,20rem)] sm:mt-0 sm:h-[18.75rem]'
         ref={contentBoxRef}
       >
         <Image
@@ -257,7 +257,7 @@ export default function ProjectsSlider() {
     });
   }, []);
   return (
-    <div className='relative mx-auto max-w-[1440px]'>
+    <div className='relative mx-auto max-w-[1440px] xl:max-w-[80%]'>
       <div className='relative flex min-h-screen items-center justify-center overflow-hidden p-[60px_10px_20px_20px] pt-[60px] md:p-[120px_80px_30px] lg:p-[180px_120px_80px]'>
         <Image
           src='/grade.png'
@@ -279,62 +279,16 @@ export default function ProjectsSlider() {
         >
           <CarouselContent className='sm:items-end'>
             {sliderData.map((item, index) => (
-              <CarouselItem key={index} className='w-full md:basis-1/2 md:pl-[88px] md:odd:mb-[50px]'>
+              <CarouselItem key={index} className='w-full md:basis-1/2 md:pl-[88px] md:odd:mb-[50px] xl:odd:mb-[3rem]'>
                 <SliderCard {...item} />
               </CarouselItem>
             ))}
           </CarouselContent>
           <div className='flex items-center justify-center gap-4'>
-            <CarouselPrevious className='static size-[60px] translate-x-0 translate-y-0 border-4 border-[#DAC8FF] bg-[#000000] text-white sm:size-[100px] sm:border-8 [&_svg]:size-6 sm:[&_svg]:size-8' />
-            <CarouselNext className='static size-[60px] translate-x-0 translate-y-0 border-4 border-[#DAC8FF] bg-[#000000] text-white sm:size-[100px] sm:border-8 [&_svg]:size-6 sm:[&_svg]:size-8' />
+            <CarouselPrevious className='static size-[3.75rem] translate-x-0 translate-y-0 border-4 border-[#DAC8FF] bg-[#000000] text-white sm:size-[100px] sm:border-8 xl:size-[4rem] [&_svg]:size-6 sm:[&_svg]:size-8' />
+            <CarouselNext className='static size-[3.75rem] translate-x-0 translate-y-0 border-4 border-[#DAC8FF] bg-[#000000] text-white sm:size-[100px] sm:border-8 xl:size-[4rem] [&_svg]:size-6 sm:[&_svg]:size-8' />
           </div>
         </Carousel>
-
-        {/* <div className='embla__container slider-wrapper relative z-[1] mb-[300px] w-full items-start'>
-            {sliderData.map((item, index) => (
-              <div key={index} className='embla__slide mx-[20px] first:ml-0 last:mr-0'>
-                <SliderCard {...item} />
-              </div>
-            ))}
-          </div>
-          <div className='actions flex justify-end gap-4'>
-            <button
-              onClick={() => emblaApi?.scrollPrev()}
-              className={`flex size-[42px] cursor-pointer items-center justify-center rounded-full border`}
-            >
-              <svg
-                className='h-[14px] w-auto md:h-[18px]'
-                width='11'
-                height='17'
-                viewBox='0 0 11 17'
-                fill='none'
-                xmlns='http://www.w3.org/2000/svg'
-              >
-                <path
-                  d='M10.3005 0.438849C10.4417 0.579822 10.5538 0.747272 10.6303 0.931612C10.7067 1.11595 10.7461 1.31356 10.7461 1.51313C10.7461 1.71271 10.7067 1.91032 10.6303 2.09466C10.5538 2.279 10.4417 2.44645 10.3005 2.58742L4.38808 8.4998L10.3005 14.4122C10.5854 14.6971 10.7454 15.0835 10.7454 15.4865C10.7454 15.8894 10.5854 16.2758 10.3005 16.5608C10.0155 16.8457 9.62911 17.0057 9.22618 17.0057C8.82324 17.0057 8.43681 16.8457 8.15189 16.5608L1.15761 9.56647C1.01634 9.4255 0.90427 9.25805 0.827804 9.07371C0.751336 8.88937 0.711978 8.69176 0.711978 8.49218C0.711978 8.29261 0.751336 8.095 0.827804 7.91066C0.90427 7.72632 1.01634 7.55887 1.15761 7.4179L8.15189 0.42361C8.73094 -0.155437 9.70618 -0.155437 10.3005 0.438849Z'
-                  fill='currentColor'
-                />
-              </svg>
-            </button>
-            <button
-              onClick={() => emblaApi?.scrollNext()}
-              className={`flex size-[42px] cursor-pointer items-center justify-center border`}
-            >
-              <svg
-                className='h-[14px] w-auto md:h-[18px]'
-                width='11'
-                height='17'
-                viewBox='0 0 11 17'
-                fill='none'
-                xmlns='http://www.w3.org/2000/svg'
-              >
-                <path
-                  d='M1.10188 0.438849C0.960617 0.579822 0.848544 0.747272 0.772077 0.931612C0.69561 1.11595 0.65625 1.31356 0.65625 1.51313C0.65625 1.71271 0.69561 1.91032 0.772077 2.09466C0.848544 2.279 0.960617 2.44645 1.10188 2.58742L7.01426 8.4998L1.10188 14.4122C0.816961 14.6971 0.656895 15.0835 0.656895 15.4865C0.656895 15.8894 0.816961 16.2758 1.10188 16.5608C1.3868 16.8457 1.77323 17.0057 2.17617 17.0057C2.5791 17.0057 2.96553 16.8457 3.25045 16.5608L10.2447 9.56647C10.386 9.4255 10.4981 9.25805 10.5745 9.07371C10.651 8.88937 10.6904 8.69176 10.6904 8.49218C10.6904 8.29261 10.651 8.095 10.5745 7.91066C10.4981 7.72632 10.386 7.55887 10.2447 7.4179L3.25045 0.42361C2.6714 -0.155437 1.69617 -0.155437 1.10188 0.438849Z'
-                  fill='currentColor'
-                />
-              </svg>
-            </button>
-          </div> */}
       </div>
     </div>
   );

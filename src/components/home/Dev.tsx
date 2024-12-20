@@ -14,27 +14,33 @@ const Header = () => {
     fadeIn([".ras"], ".ras-wrapper", "lines");
   }, []);
   return (
-    <div className='relative z-[1] mb-[20px] px-[20px] pt-[120px] sm:px-[80px] sm:pt-[30px] md:px-[160px]'>
-      <header className='dev-header flex flex-col items-center justify-between gap-[34px] sm:gap-[12px]'>
+    <div className='relative z-[1] mb-[1.25rem] px-[1.25rem] pt-[7.5rem] sm:px-[5rem] sm:pt-[1.875rem] md:px-[10rem]'>
+      <header className='dev-header flex flex-col items-center justify-between gap-[2.125rem] sm:gap-[.75rem]'>
         <span
-          className='rounded-[30px] border border-[#4D2F8C] bg-transparent px-[14px] py-[5px] text-[14px] font-medium text-[#E59CFF]'
+          className='rounded-[1.875rem] border border-[#4D2F8C] bg-transparent px-[.875rem] py-[.25rem] text-[.875rem] font-medium text-[#E59CFF]'
           style={{
             boxShadow: "0px -7px 11px 0px #A48FFF1F inset",
           }}
         >
           Empowering Your Vision with Expertise
         </span>
-        <h1 className='text-center text-[30px] font-medium leading-[116%] text-white sm:text-[48px] sm:font-normal'>
+        <h1 className='text-center text-[1.875rem] font-medium leading-[116%] text-white sm:text-[3rem] sm:font-normal'>
           Why Choose Us
         </h1>
       </header>
-      <div className='ras-wrapper mx-auto mt-[40px] flex w-max max-w-full flex-col items-center justify-center text-white'>
-        <p className='ras max-w-[950px] text-center text-[22px] leading-[118%] sm:text-[clamp(1.375rem,0.7193rem+1.3661vw,2rem)] xl:text-[34px]'>
+      <div className='ras-wrapper mx-auto mt-[2.5rem] flex w-max max-w-full flex-col items-center justify-center text-white'>
+        <p className='ras max-w-[950px] text-center text-[1.375rem] leading-[118%] sm:text-[clamp(1.375rem,0.7193rem+1.3661vw,2rem)] xl:max-w-[60rem] xl:text-[2.125rem]'>
           At Step by Tech, we combine innovation, precision, and a client-first approach to deliver exceptional
           technology solutions. Our team is dedicated to understanding your needs and turning your ideas into impactful
           realities. Choose us for expertise you can trust and results that exceed expectations.
         </p>
-        <Image src='/pricing-background.png' className='hidden sm:block' alt='bg' width={740} height={840} />
+        <Image
+          src='/pricing-background.png'
+          className='hidden sm:block xl:w-[45rem]'
+          alt='bg'
+          width={740}
+          height={840}
+        />
       </div>
       <Image
         src='/bg-vector.svg'
@@ -52,9 +58,11 @@ const Text = () => {
     fadeIn([".dev-footer-text h3", ".dev-footer-text p"], ".dev-footer-text", "lines");
   }, []);
   return (
-    <div className='dev-footer-text mx-[20px] flex max-w-[900px] flex-col items-center gap-[70px] pb-[100px] pt-[34px] text-white sm:mx-[100px] sm:gap-[clamp(1.5rem,0.4167rem+2.2569vw,3.125rem)] lg:mx-auto'>
-      <h3 className='text-[24px] sm:text-[clamp(0.875rem,0.4583rem+0.8681vw,1.5rem)]'>Innovating Across Industries</h3>
-      <p className='text-center text-[22px] leading-[118%] sm:text-[clamp(1.375rem,0.7193rem+1.3661vw,2rem)] xl:text-[34px]'>
+    <div className='dev-footer-text mx-[1.25rem] flex max-w-[900px] flex-col items-center gap-[4.375rem] pb-[6.25rem] pt-[2.125rem] text-white sm:mx-[6.25rem] sm:gap-[clamp(1.5rem,0.4167rem+2.2569vw,3.125rem)] lg:mx-auto xl:max-w-[56rem]'>
+      <h3 className='text-[1.5rem] sm:text-[clamp(0.875rem,0.4583rem+0.8681vw,1.5rem)] xl:text-[2.625rem]'>
+        Innovating Across Industries
+      </h3>
+      <p className='text-center text-[1.375rem] leading-[118%] sm:text-[clamp(1.375rem,0.7193rem+1.3661vw,2rem)] xl:text-[2rem]'>
         Explore the innovative solutions we’ve crafted across diverse industries. Each project reflects our commitment
         to excellence and our passion for turning ideas into impactful realities.
       </p>
@@ -68,7 +76,11 @@ const Cards = () => {
 
   useEffect(() => {
     if (!lastImageRef.current || !ref.current) return;
+    // rem being added to the page after the content loads and the page is rendered
     gsap.config({ force3D: true });
+    // const mm = gsap.matchMedia()
+    // mm.add('(min-width: 2000px)', () => {})
+    // const scrollAmount = lastImageRef.current!.width / 16 / 2;
     ScrollTrigger.create({
       trigger: ref.current,
       start: "top center",
@@ -81,7 +93,7 @@ const Cards = () => {
           x: 0,
         },
         {
-          x: -lastImageRef.current!.width + 100,
+          x: -lastImageRef.current!.width,
           ease: (i) => 1 - Math.pow(1 - i, 4),
           // duration: 2,
         },
@@ -92,7 +104,7 @@ const Cards = () => {
   return (
     <div
       ref={ref}
-      className='cards-wrapper relative z-[1] mx-[30px] hidden w-full overflow-hidden sm:block'
+      className='cards-wrapper relative z-[1] mx-[30px] hidden w-full overflow-hidden sm:block xl:mx-[1.875rem]'
       style={{
         transform: "translate3d(0px, -100px, 0px)",
       }}
@@ -129,7 +141,7 @@ export default function Dev() {
   return (
     <div
       id='work'
-      className='mx-1 w-[calc(100%-8px)] overflow-hidden rounded-t-[20px] bg-black pb-[50px] sm:mx-[20px] sm:w-[calc(100%-40px)]'
+      className='mx-1 w-[calc(100%-0.5rem)] overflow-hidden rounded-t-[1.25rem] bg-black pb-[3.125rem] sm:mx-[1.25rem] sm:w-[calc(100%-2.5rem)]'
     >
       <Header />
       {/* <Cards /> */}

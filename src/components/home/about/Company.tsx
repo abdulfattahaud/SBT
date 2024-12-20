@@ -32,7 +32,7 @@ export default function Company() {
     <div
       //  className="mx-[50px] md:p-[80px] p-[40px] lg:p-[120px] md:mx-[100px] lg:mx-[260px]"
       id='services'
-      className='company relative mx-auto mb-[50px] max-w-[1440px]'
+      className='company relative mx-auto mb-[50px] max-w-[1440px] xl:max-w-[80%]'
     >
       <div className='relative mb-[150px] overflow-hidden p-0 pb-[20px] sm:p-[40px] md:p-[80px] md:pb-[30px] lg:p-[120px] lg:pb-[50px]'>
         <div
@@ -54,11 +54,11 @@ export default function Company() {
           }}
         ></div>
         <div className='header-1 mb-[100px] flex flex-col gap-4 px-[30px] sm:mb-[150px] sm:gap-8 sm:px-0'>
-          <h3 className='text-[clamp(1.5rem,0.9036rem+2.5445vw,2.125rem)] font-semibold leading-[110%] sm:text-[clamp(2.125rem,0.7083rem+2.9514vw,4.25rem)] sm:font-normal'>
+          <h3 className='text-[clamp(1.5rem,0.9036rem+2.5445vw,2.125rem)] font-semibold leading-[110%] sm:text-[clamp(2.125rem,0.7083rem+2.9514vw,4.25rem)] sm:font-normal xl:text-[3rem]'>
             Company that empower your
             <br className='hidden sm:block' /> business to thrive in the future.
           </h3>
-          <p className='text-[20px] leading-[22px] sm:max-w-[440px] sm:text-base sm:leading-[175%]'>
+          <p className='text-[20px] leading-[22px] sm:max-w-[27.5rem] sm:text-base sm:leading-[175%]'>
             We specialize in IT solutions like Web Design, UI/UX Design, Branding, and App Development
           </p>
         </div>
@@ -70,20 +70,20 @@ export default function Company() {
         >
           <div className='curve-line bottom-0 right-[-46px] ml-auto h-[264px] w-[62px] rounded-r-[48px] border-4 border-[#854CFF] border-l-transparent md:right-[-52px]'></div>
           <div className='line relative ml-[60px] mt-[-4px] h-[4px] w-[calc(100%-120px)] bg-[#854CFF] md:ml-[40px] md:w-[calc(100%-80px)] lg:ml-[56px] lg:w-[calc(100%-114px)]'></div>
-          <div className='curve-line left-[-55px] top-0 mt-[-4px] h-[550px] w-[62px] rounded-l-[48px] border-4 border-[#854CFF] border-r-transparent md:left-[-52px]'></div>
+          <div className='curve-line left-[-55px] top-0 mt-[-4px] h-[34.375rem] w-[62px] rounded-l-[48px] border-4 border-[#854CFF] border-r-transparent md:left-[-52px]'></div>
         </div>
         <div className='header-2 mb-[85px] mt-[150px] flex flex-col gap-4 px-[30px] sm:mb-[140px] sm:mt-0 sm:gap-8 sm:px-0'>
-          <h3 className='text-[clamp(1.5rem,0.9036rem+2.5445vw,2.125rem)] font-semibold leading-[110%] sm:text-[clamp(2.125rem,0.7083rem+2.9514vw,4.25rem)] sm:font-normal'>
+          <h3 className='text-[clamp(1.5rem,0.9036rem+2.5445vw,2.125rem)] font-semibold leading-[110%] sm:text-[clamp(2.125rem,0.7083rem+2.9514vw,4.25rem)] sm:font-normal xl:text-[3rem]'>
             Let’s work together
           </h3>
-          <p className='text-[20px] leading-[22px] sm:max-w-[440px] sm:text-base sm:leading-[175%]'>
+          <p className='text-[20px] leading-[22px] sm:max-w-[27.5rem] sm:text-base sm:leading-[175%]'>
             We help you build a modern, user-friendly website/Apps with a clean and elegant design.
           </p>
         </div>
         <div className='grid grid-cols-7 grid-rows-2 gap-6 px-[18px] sm:px-0'>
-          <div className='col-box relative col-span-7 overflow-hidden rounded-[24px] bg-[#504CFF] px-[32px] py-[40px] text-white sm:col-span-4'>
+          <div className='col-box relative col-span-7 overflow-hidden rounded-[1.5rem] bg-[#504CFF] px-[2rem] py-[2.5rem] text-white sm:col-span-4'>
             <div className='flex flex-col'>
-              <Image src='/globe.svg' alt='Globe icon' width={60} height={60} className='mb-[24px] size-[60px]' />
+              <Image src='/globe.svg' alt='Globe icon' width={60} height={60} className='mb-[24px] size-[3.75rem]' />
               <div className='text-wrapper flex flex-col gap-4'>
                 <h4 className='text-[clamp(1.625rem,1.375rem+0.5208vw,2rem)] leading-[125%]'>Website Dev</h4>
                 <p className='text-base leading-[150%]'>
@@ -99,12 +99,12 @@ export default function Company() {
               alt='Website Dev'
               width={460}
               height={340}
-              className='pointer-events-none absolute bottom-[-24px] right-[-130px] hidden h-[340px] w-[460px] select-none sm:block'
+              className='pointer-events-none absolute bottom-[-1.5rem] right-[-8.125rem] hidden h-[21.25rem] w-[28.75rem] select-none sm:block xl:bottom-[-7.5rem]'
             />
           </div>
-          <div className='col-box relative col-span-7 overflow-hidden rounded-[24px] bg-[#151515] px-[32px] py-[40px] text-white sm:col-span-3'>
+          <div className='col-box relative col-span-7 overflow-hidden rounded-[1.5rem] bg-[#151515] px-[2rem] py-[2.5rem] text-white sm:col-span-3'>
             <div className='relative z-[2] flex flex-col'>
-              <Image src='/pen.svg' alt='Pen' width={60} height={60} className='mb-[24px] size-[60px]' />
+              <Image src='/pen.svg' alt='Pen' width={60} height={60} className='mb-[24px] size-[3.75rem]' />
               <div className='text-wrapper flex flex-col gap-4'>
                 <h4 className='text-[clamp(1.625rem,1.375rem+0.5208vw,2rem)] leading-[125%]'>AI & Blockchain</h4>
                 <p className='text-base leading-[150%]'>
@@ -119,7 +119,7 @@ export default function Company() {
               alt='ui-ux-design'
               width={220}
               height={380}
-              className='pointer-events-none absolute bottom-[-70px] right-[-40px] z-[2] hidden h-[380px] w-[220px] select-none sm:block'
+              className='pointer-events-none absolute bottom-[-70px] right-[-40px] z-[2] hidden h-[23.75rem] w-[13.75rem] select-none sm:block xl:top-0'
             />
             <div
               className='gradient-box absolute bottom-[-84px] right-[-364px] z-[1] h-[280px] w-[640px] bg-[#854CFF99] blur-[80px] filter'
@@ -128,9 +128,9 @@ export default function Company() {
               }}
             ></div>
           </div>
-          <div className='col-box relative col-span-7 overflow-hidden rounded-[24px] bg-[#151515] px-[32px] py-[40px] text-white sm:col-span-3'>
+          <div className='col-box relative col-span-7 overflow-hidden rounded-[1.5rem] bg-[#151515] px-[2rem] py-[2.5rem] text-white sm:col-span-3'>
             <div className='relative z-[2] flex flex-col'>
-              <Image src='/sale.svg' alt='Sale' width={60} height={60} className='mb-[24px] size-[60px]' />
+              <Image src='/sale.svg' alt='Sale' width={60} height={60} className='mb-[24px] size-[3.75rem]' />
               <div className='text-wrapper flex flex-col gap-4'>
                 <h4 className='text-[clamp(1.625rem,1.375rem+0.5208vw,2rem)] leading-[125%]'>Game Dev</h4>
                 <p className='text-base leading-[150%]'>
@@ -146,7 +146,7 @@ export default function Company() {
               alt='sale-ticket'
               width={490}
               height={490}
-              className='pointer-events-none absolute bottom-[-150px] right-[-150px] z-[2] hidden h-[490px] w-[490px] select-none sm:block'
+              className='pointer-events-none absolute bottom-[-150px] right-[-150px] z-[2] hidden h-[30.625rem] w-[30.625rem] select-none sm:block xl:bottom-[-14rem] xl:right-[-10rem]'
             />
             <div
               className='gradient-box absolute bottom-[-230px] left-[-210px] z-[1] h-[280px] w-[640px] bg-[#854CFF99] blur-[80px] filter'
@@ -155,9 +155,9 @@ export default function Company() {
               }}
             ></div>
           </div>
-          <div className='col-box relative col-span-7 overflow-hidden rounded-[24px] bg-[#854CFF] px-[32px] py-[40px] text-white sm:col-span-4'>
+          <div className='col-box relative col-span-7 overflow-hidden rounded-[1.5rem] bg-[#854CFF] px-[2rem] py-[2.5rem] text-white sm:col-span-4'>
             <div className='flex flex-col'>
-              <Image src='/shope.svg' alt='Shope icon' width={60} height={60} className='mb-[24px] size-[60px]' />
+              <Image src='/shope.svg' alt='Shope icon' width={60} height={60} className='mb-[24px] size-[3.75rem]' />
               <div className='text-wrapper flex flex-col gap-4'>
                 <h4 className='text-[clamp(1.625rem,1.375rem+0.5208vw,2rem)] leading-[125%]'>Mobile Dev</h4>
                 <p className='text-base leading-[150%]'>
@@ -172,7 +172,7 @@ export default function Company() {
               alt='Game Dev'
               width={200}
               height={300}
-              className='pointer-events-none absolute right-0 top-[20px] hidden h-[300px] w-[200px] select-none sm:block'
+              className='pointer-events-none absolute right-0 top-[1.25rem] hidden h-[300px] w-[200px] select-none sm:block xl:h-[18.75rem] xl:w-[12.5rem]'
             />
           </div>
         </div>
