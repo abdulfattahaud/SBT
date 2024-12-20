@@ -88,7 +88,7 @@ export default function TalkModal() {
   };
   return (
     <div className='modal-wrapper talk-modal'>
-      <div className='modal flex flex-col px-[20px] pb-4 pt-[60px] sm:p-[40px]'>
+      <div className='modal flex flex-col px-[1.25rem] pb-4 pt-[3.75rem] sm:p-[2.5rem]'>
         <div
           onClick={() => {
             document.body.classList.remove("talk-modal-open");
@@ -97,9 +97,16 @@ export default function TalkModal() {
             lenis?.start();
             reset();
           }}
-          className='absolute right-[25px] top-[22px] flex size-[40px] cursor-pointer items-center justify-center rounded-full bg-black'
+          className='absolute right-[25px] top-[22px] flex size-[2.5rem] cursor-pointer items-center justify-center rounded-full bg-black'
         >
-          <svg width='10' height='10' viewBox='0 0 10 10' fill='none' xmlns='http://www.w3.org/2000/svg'>
+          <svg
+            className='size-[0.625rem]'
+            width='10'
+            height='10'
+            viewBox='0 0 10 10'
+            fill='none'
+            xmlns='http://www.w3.org/2000/svg'
+          >
             <path
               fillRule='evenodd'
               clipRule='evenodd'
@@ -114,9 +121,9 @@ export default function TalkModal() {
             />
           </svg>
         </div>
-        <header className='mb-[24px]'>
+        <header className='mb-[1.5rem]'>
           <h2
-            className='text-[20px] leading-[144%] sm:text-[clamp(0.875rem,0.5578rem+1.5198vw,1.5rem)] md:text-[clamp(1.5rem,0.5647rem+1.5086vw,2.375rem)]'
+            className='text-[1.25rem] leading-[144%] sm:text-[clamp(0.875rem,0.5578rem+1.5198vw,1.5rem)] md:text-[clamp(1.5rem,0.5647rem+1.5086vw,2.375rem)]'
             style={{
               background: "linear-gradient(180deg, #FFFFFF 0%, #000000 100%)",
               WebkitBackgroundClip: "text",
@@ -159,9 +166,9 @@ export default function TalkModal() {
           </Link>
         </div>
         <form onSubmit={handleSubmit(submit)} className='flex flex-1 flex-col justify-between'>
-          <div className='inputs mb-[20px] grid grid-cols-1 gap-5 text-black sm:grid-cols-2'>
+          <div className='inputs mb-[1.25rem] grid grid-cols-1 gap-5 text-black sm:grid-cols-2'>
             <div
-              className={`relative rounded-[14px] border border-[#00000033] px-[24px] py-[18px] transition-colors sm:col-span-2 ${name && "bg-[#E8E8E8]"}`}
+              className={`relative rounded-[.875rem] border border-[#00000033] px-[1.5rem] py-[1.125rem] transition-colors sm:col-span-2 ${name && "bg-[#E8E8E8]"}`}
             >
               <input
                 type='text'
@@ -172,16 +179,16 @@ export default function TalkModal() {
                     message: "Full Name is required",
                   },
                 })}
-                className={`w-full bg-transparent text-[20px] leading-[26px] text-[#000000] outline-none`}
+                className={`w-full bg-transparent text-[1.25rem] leading-[1.625rem] text-[#000000] outline-none`}
               />
               {errors.fullName && (
-                <span className='absolute right-[24px] top-1/2 translate-y-[-50%] text-red-500'>
+                <span className='absolute right-[1.5rem] top-1/2 translate-y-[-50%] text-red-500'>
                   {errors.fullName.message}
                 </span>
               )}
             </div>
             <div
-              className={`relative rounded-[14px] border border-[#00000033] px-[24px] py-[18px] transition-colors ${email && "bg-[#E8E8E8]"}`}
+              className={`relative rounded-[.875rem] border border-[#00000033] px-[1.5rem] py-[1.125rem] transition-colors ${email && "bg-[#E8E8E8]"}`}
             >
               <input
                 type='text'
@@ -196,16 +203,16 @@ export default function TalkModal() {
                     message: "Invalid email",
                   },
                 })}
-                className={`w-full bg-transparent text-[20px] leading-[26px] text-[#000000] outline-none`}
+                className={`w-full bg-transparent text-[1.25rem] leading-[1.625rem] text-[#000000] outline-none`}
               />
               {errors.email && (
-                <span className='absolute right-[24px] top-1/2 translate-y-[-50%] text-red-500'>
+                <span className='absolute right-[1.5rem] top-1/2 translate-y-[-50%] text-red-500'>
                   {errors.email.message}
                 </span>
               )}
             </div>
             <div
-              className={`relative rounded-[14px] border border-[#00000033] px-[24px] py-[18px] transition-colors ${phone && "bg-[#E8E8E8]"}`}
+              className={`relative rounded-[.875rem] border border-[#00000033] px-[1.5rem] py-[1.125rem] transition-colors ${phone && "bg-[#E8E8E8]"}`}
             >
               <input
                 type='text'
@@ -220,17 +227,17 @@ export default function TalkModal() {
                     message: "Invalid phone number",
                   },
                 })}
-                className={`w-full bg-transparent text-[20px] leading-[26px] text-[#000000] outline-none`}
+                className={`w-full bg-transparent text-[1.25rem] leading-[1.625rem] text-[#000000] outline-none`}
               />
               {errors.phone && (
-                <span className='absolute right-[24px] top-1/2 translate-y-[-50%] text-red-500'>
+                <span className='absolute right-[1.5rem] top-1/2 translate-y-[-50%] text-red-500'>
                   {errors.phone.message}
                 </span>
               )}
             </div>
 
             <div
-              className={`relative h-[200px] rounded-[14px] border border-[#00000033] px-[24px] py-[18px] transition-colors sm:col-span-2 ${message && "bg-[#E8E8E8]"}`}
+              className={`relative h-[12.5rem] rounded-[.875rem] border border-[#00000033] px-[1.5rem] py-[1.125rem] transition-colors sm:col-span-2 ${message && "bg-[#E8E8E8]"}`}
             >
               <textarea
                 {...register("message", {
@@ -242,7 +249,7 @@ export default function TalkModal() {
                 className={`h-full w-full resize-none bg-transparent outline-none`}
               />
               {errors.message && (
-                <span className='absolute bottom-0 left-[24px] translate-y-[-50%] text-red-500'>
+                <span className='absolute bottom-0 left-[1.5rem] translate-y-[-50%] text-red-500'>
                   {errors.message.message}
                 </span>
               )}
@@ -258,7 +265,7 @@ export default function TalkModal() {
           <button
             id='submit'
             type='submit'
-            className='mx-auto mt-[20px] flex h-[65px] w-full cursor-pointer items-center justify-end rounded-[80px] bg-white p-2 pl-[32px] text-[24px] font-medium sm:h-[88px] sm:w-[400px] sm:text-[30px]'
+            className='mx-auto mt-[1.25rem] flex h-[4.125rem] w-full cursor-pointer items-center justify-end rounded-[5rem] bg-white p-2 pl-[2rem] text-[1.5rem] font-medium sm:h-[5.5rem] sm:w-[25rem] sm:text-[1.875rem]'
             style={{
               boxShadow: "0px 4px 100px 0px #55555540",
             }}
@@ -266,8 +273,15 @@ export default function TalkModal() {
             <label htmlFor='submit' className='mx-auto cursor-pointer'>
               Submit
             </label>
-            <div className='flex h-full w-[65px] items-center justify-center self-end rounded-full bg-[#854CFF] px-[25px] sm:w-[88px]'>
-              <svg width='17' height='14' viewBox='0 0 17 14' fill='none' xmlns='http://www.w3.org/2000/svg'>
+            <div className='flex h-full w-[4.125rem] items-center justify-center self-end rounded-full bg-[#854CFF] px-[1.625rem] sm:w-[5.5rem]'>
+              <svg
+                className='h-[.875rem] w-4'
+                width='17'
+                height='14'
+                viewBox='0 0 17 14'
+                fill='none'
+                xmlns='http://www.w3.org/2000/svg'
+              >
                 <path
                   d='M16.8456 1.63536C16.8456 1.16223 16.3418 0.778675 15.7204 0.778675L5.59354 0.778675C4.9721 0.778675 4.46833 1.16223 4.46833 1.63536C4.46833 2.1085 4.9721 2.49205 5.59354 2.49205H14.5952V9.34557C14.5952 9.8187 15.0989 10.2023 15.7204 10.2023C16.3418 10.2023 16.8456 9.8187 16.8456 9.34557L16.8456 1.63536ZM2.21654 13.1282L16.516 2.24113L14.9247 1.02959L0.625259 11.9167L2.21654 13.1282Z'
                   fill='white'
