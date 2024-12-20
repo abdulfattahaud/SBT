@@ -29,19 +29,19 @@ export default function Clients() {
           </p>
         </header>
         <div className='hidden flex-wrap justify-center gap-x-5 gap-y-7 sm:flex'>
-          <SliderItem img={{ src: "/clients/zadlaw.png", alt: "" }} />
           <SliderItem img={{ src: "/clients/vidnik.png", alt: "" }} />
           <SliderItem img={{ src: "/clients/mark.png", alt: "" }} />
           <SliderItem img={{ src: "/clients/unity.png", alt: "" }} />
           <SliderItem img={{ src: "/clients/gma.png", alt: "" }} />
+          <SliderItem img={{ src: "/clients/zadlaw.png", alt: "" }} />
         </div>
         <Carousel className='relative mx-auto block w-full sm:hidden'>
           <CarouselContent className=''>
             <CarouselItem>
-              <SliderItem img={{ src: "/clients/zadlaw.png", alt: "" }} />
+              <SliderItem img={{ src: "/clients/vidnik.png", alt: "" }} />
             </CarouselItem>
             <CarouselItem>
-              <SliderItem img={{ src: "/clients/vidnik.png", alt: "" }} />
+              <SliderItem img={{ src: "/clients/gma.png", alt: "" }} />
             </CarouselItem>
             <CarouselItem>
               <SliderItem img={{ src: "/clients/mark.png", alt: "" }} />
@@ -50,7 +50,7 @@ export default function Clients() {
               <SliderItem img={{ src: "/clients/unity.png", alt: "" }} />
             </CarouselItem>
             <CarouselItem>
-              <SliderItem img={{ src: "/clients/gma.png", alt: "" }} />
+              <SliderItem img={{ src: "/clients/zadlaw.png", alt: "" }} />
             </CarouselItem>
           </CarouselContent>
           <div className='mt-[40px] flex items-center justify-center gap-4'>

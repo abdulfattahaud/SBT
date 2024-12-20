@@ -1,7 +1,12 @@
 "use client";
 import { fadeIn } from "@/src/lib/animations";
+import { useGSAP } from "@gsap/react";
 import Image from "next/image";
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/all";
+
+gsap.registerPlugin(ScrollTrigger);
 
 const Header = () => {
   useEffect(() => {
@@ -49,11 +54,74 @@ const Text = () => {
   }, []);
   return (
     <div className='dev-footer-text mx-[20px] flex max-w-[900px] flex-col items-center gap-[70px] pb-[100px] pt-[34px] text-white sm:mx-[100px] sm:gap-[clamp(1.5rem,0.4167rem+2.2569vw,3.125rem)] lg:mx-auto'>
-      <h3 className='text-[24px] sm:text-[clamp(0.875rem,0.4583rem+0.8681vw,1.5rem)]'>Projects We’re Proud Of</h3>
+      <h3 className='text-[24px] sm:text-[clamp(0.875rem,0.4583rem+0.8681vw,1.5rem)]'>Innovating Across Industries</h3>
       <p className='text-center text-[22px] leading-[118%] sm:text-[clamp(1.375rem,0.7193rem+1.3661vw,2rem)] xl:text-[34px]'>
         Explore the innovative solutions we’ve crafted across diverse industries. Each project reflects our commitment
         to excellence and our passion for turning ideas into impactful realities.
       </p>
+    </div>
+  );
+};
+
+const Cards = () => {
+  const ref = useRef<HTMLDivElement>(null);
+  const lastImageRef = useRef<HTMLImageElement>(null);
+
+  useEffect(() => {
+    if (!lastImageRef.current || !ref.current) return;
+    gsap.config({ force3D: true });
+    ScrollTrigger.create({
+      trigger: ref.current,
+      start: "top center",
+      end: "bottom center",
+      scrub: 1,
+      markers: false,
+      animation: gsap.fromTo(
+        ".cards",
+        {
+          x: 0,
+        },
+        {
+          x: -lastImageRef.current!.width + 100,
+          ease: (i) => 1 - Math.pow(1 - i, 4),
+          // duration: 2,
+        },
+      ),
+    });
+  }, [lastImageRef, ref]);
+
+  return (
+    <div
+      ref={ref}
+      className='cards-wrapper relative z-[1] mx-[30px] w-full overflow-hidden'
+      style={{
+        transform: "translate3d(0px, -100px, 0px)",
+      }}
+    >
+      <div className='cards flex w-max gap-4'>
+        <Image
+          src='/slider/01.svg'
+          alt=''
+          width={800}
+          height={500}
+          className='h-[clamp(18.75rem,10.4167rem+17.3611vw,31.25rem)] w-auto'
+        />
+        <Image
+          src='/slider/02.svg'
+          alt=''
+          width={800}
+          height={500}
+          className='h-[clamp(18.75rem,10.4167rem+17.3611vw,31.25rem)] w-auto'
+        />
+        <Image
+          ref={lastImageRef}
+          src='/slider/03.svg'
+          alt=''
+          width={500}
+          height={500}
+          className='h-[clamp(18.75rem,10.4167rem+17.3611vw,31.25rem)] w-auto'
+        />
+      </div>
     </div>
   );
 };
@@ -67,6 +135,7 @@ export default function Dev() {
       <Header />
       {/* <Cards /> */}
       <Image src='/pricing-background.png' className='blok sm:hidden' alt='bg' width={740} height={840} />
+      <Cards />
       <Text />
     </div>
   );
