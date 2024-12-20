@@ -142,7 +142,7 @@ export default function Main() {
     <>
       <div
         id='home'
-        className='home-main relative m-2 flex h-[calc(100svh-16px)] w-auto flex-col overflow-hidden rounded-[34px] bg-black p-2 pb-[24px] text-white sm:mx-[34px] sm:my-[38px] sm:h-[calc(100vh-76px)] sm:p-[30px]'
+        className='home-main relative m-2 flex h-[calc(100svh-1rem)] w-auto flex-col overflow-hidden rounded-[2.125rem] bg-black p-2 pb-[1.5rem] text-white sm:mx-[2.125rem] sm:my-[2.375rem] sm:h-[calc(100vh-4.75rem)] sm:p-[1.875rem]'
       >
         <Header />
         <Image
@@ -293,7 +293,7 @@ export default function Main() {
             </svg>
           </div>
         </main>
-        <footer className='hidden flex-col items-center justify-between gap-4 rounded-[16px] bg-[#48484873] px-[20px] py-[18px] backdrop-blur-[30px] sm:flex sm:px-8 md:flex-row'>
+        <footer className='hidden flex-col items-center justify-between gap-4 rounded-[1rem] bg-[#48484873] px-[20px] py-[1.125rem] backdrop-blur-[30px] sm:flex sm:px-8 md:flex-row'>
           <p className='smh:text-[clamp(0.875rem,0.339rem+1.714vh,1.25rem)] text-[14px] leading-[166%] sm:text-[clamp(0.75rem,0.3936rem+0.7426vw,1.3125rem)] md:max-w-[37vw] xxl:text-[clamp(1.3125rem,-0.3023rem+1.2919vw,3rem)]'>
             At Step By Tech, we drive innovation by blending creativity with cutting-edge technology to deliver
             transformative solutions. Our expertise spans diverse industries, turning visions into impactful realities.
@@ -341,7 +341,7 @@ export default function Main() {
               document.body.setAttribute("data-lenis-prevent", "true");
               lenis?.start();
             }}
-            className='flex h-[62px] w-[250px] items-center justify-between gap-4 rounded-[30px] border border-[#494949] bg-black py-2 pl-[38px] pr-[8px] text-[18px] font-bold text-white'
+            className='flex h-[62px] w-[250px] items-center justify-between gap-4 rounded-[30px] border border-[#494949] bg-black py-2 pl-[38px] pr-[8px] text-[1.125rem] font-bold text-white'
           >
             <span className='uppercase'>Let&apos;s Talk</span>
             <div className='flex h-full items-center justify-center rounded-full bg-white px-[25px]'>

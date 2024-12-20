@@ -32,7 +32,7 @@ export default function Testimonials() {
             <CarouselItem key={index} className='sm:pl-[clamp(6rem,8.6667rem+-5.5556vw,2rem)]'>
               <div className='relative z-[1] mx-auto mt-[6.25rem] grid w-full grid-cols-1 items-center rounded-[3.75rem] bg-[#6C2CC021] pb-[11.25rem] sm:h-[26.25rem] sm:max-w-[80%] sm:grid-cols-4 sm:gap-[4rem] sm:bg-[#6C2CC00D] sm:pb-0 sm:pr-[2.875rem]'>
                 <svg
-                  className='absolute left-[32px] top-[132px] z-[-1] sm:left-[200px] sm:top-[50px]'
+                  className='absolute left-[2rem] top-[8.25rem] z-[-1] sm:left-[12.5rem] sm:top-[3.125rem]'
                   width='185'
                   height='148'
                   viewBox='0 0 185 148'
@@ -52,7 +52,7 @@ export default function Testimonials() {
                   </defs>
                 </svg>
 
-                <div className='img-wrapper relative mx-auto size-[260px] translate-y-[-6.25rem] rounded-[40px] leading-3 sm:size-[clamp(11.25rem,8.75rem+5.2083vw,15rem)] sm:translate-x-[-120px] sm:translate-y-0'>
+                <div className='img-wrapper relative mx-auto size-[16.25rem] translate-y-[-6.25rem] rounded-[2.5rem] leading-3 sm:size-[clamp(11.25rem,8.75rem+5.2083vw,15rem)] sm:translate-x-[-7.5rem] sm:translate-y-0'>
                   <Image
                     src={testimonial.img.src}
                     alt={testimonial.img.alt}
@@ -60,8 +60,15 @@ export default function Testimonials() {
                     height={240}
                     className='size-full object-cover object-top'
                   />
-                  <div className='play absolute right-[-30px] top-1/2 z-[1] flex size-[57px] translate-y-[-50%] items-center justify-center rounded-full border-8 border-[#FFFFFF99] bg-[#6C2CC0]'>
-                    <svg width='17' height='20' viewBox='0 0 17 20' fill='none' xmlns='http://www.w3.org/2000/svg'>
+                  <div className='play absolute right-[-1.875rem] top-1/2 z-[1] flex size-[3.625rem] translate-y-[-50%] items-center justify-center rounded-full border-8 border-[#FFFFFF99] bg-[#6C2CC0]'>
+                    <svg
+                      className='h-[1.25rem] w-4'
+                      width='17'
+                      height='20'
+                      viewBox='0 0 17 20'
+                      fill='none'
+                      xmlns='http://www.w3.org/2000/svg'
+                    >
                       <path
                         d='M0.0634766 2.9522C0.0634766 1.4126 1.73015 0.450351 3.06348 1.22015L15.8135 8.58137C17.1468 9.35117 17.1468 11.2756 15.8135 12.0454L3.06348 19.4066C1.73015 20.1764 0.0634776 19.2142 0.0634776 17.6746L0.0634766 2.9522Z'
                         fill='white'
@@ -69,7 +76,7 @@ export default function Testimonials() {
                     </svg>
                   </div>
                 </div>
-                <div className='mt-[-60px] flex flex-col gap-4 pl-[32px] pr-[20px] sm:col-span-3 sm:mt-0 sm:gap-16 sm:px-0'>
+                <div className='mt-[-3.75rem] flex flex-col gap-4 pl-[2rem] pr-[1.25rem] sm:col-span-3 sm:mt-0 sm:gap-16 sm:px-0'>
                   <p className='text-[clamp(1rem,0.75rem+0.5208vw,1.375rem)] leading-[145%] text-[#292D34]'>
                     {testimonial.des}
                   </p>
@@ -81,9 +88,9 @@ export default function Testimonials() {
             </CarouselItem>
           ))}
         </CarouselContent>
-        <div className='absolute bottom-[30px] right-0 mt-[72px] flex w-full items-center justify-center gap-4 sm:bottom-[20px] sm:right-[190px] sm:w-auto'>
-          <CarouselPrevious className='static size-[60px] translate-x-0 translate-y-0 border-4 border-[#DAC8FF] bg-[#000000] text-white sm:border-8 [&_svg]:size-4' />
-          <CarouselNext className='static size-[60px] translate-x-0 translate-y-0 border-4 border-[#DAC8FF] bg-[#000000] text-white sm:border-8 [&_svg]:size-4' />
+        <div className='absolute bottom-[1.875rem] right-0 mt-[4.5rem] flex w-full items-center justify-center gap-4 sm:bottom-[20px] sm:right-[11.875rem] sm:w-auto'>
+          <CarouselPrevious className='static size-[3.75rem] translate-x-0 translate-y-0 border-4 border-[#DAC8FF] bg-[#000000] text-white sm:border-8 [&_svg]:size-4' />
+          <CarouselNext className='static size-[3.75rem] translate-x-0 translate-y-0 border-4 border-[#DAC8FF] bg-[#000000] text-white sm:border-8 [&_svg]:size-4' />
         </div>
       </Carousel>
     </div>

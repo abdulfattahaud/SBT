@@ -42,13 +42,20 @@ export default function Footer() {
     }
   };
   return (
-    <footer className='mx-1 mb-1 flex h-max flex-col justify-between bg-black px-[20px] pb-4 pt-[50px] text-white sm:h-[400px] sm:flex-row sm:px-8 sm:py-6'>
-      <div className='mb-[100px] flex flex-col items-start justify-between'>
-        <div className='flex flex-col gap-[20px]'>
+    <footer className='mx-1 mb-1 flex h-max flex-col justify-between bg-black px-[1.25rem] pb-4 pt-[3.125rem] text-white sm:h-[400px] sm:flex-row sm:px-8 sm:py-6 xl:h-[25rem]'>
+      <div className='mb-[6.25rem] flex flex-col items-start justify-between'>
+        <div className='flex flex-col gap-[1.25rem]'>
           <div className='flex items-start gap-2'>
-            <h2 className='text-[28px] font-medium leading-[100%]'>Stepbytech</h2>
+            <h2 className='text-[1.75rem] font-medium leading-[100%]'>Stepbytech</h2>
           </div>
-          <svg width='103' height='43' viewBox='0 0 103 43' fill='none' xmlns='http://www.w3.org/2000/svg'>
+          <svg
+            className='h-[2.75rem] w-[6.25rem]'
+            width='103'
+            height='43'
+            viewBox='0 0 103 43'
+            fill='none'
+            xmlns='http://www.w3.org/2000/svg'
+          >
             <rect
               x='0.82714'
               y='0.32714'
@@ -109,11 +116,18 @@ export default function Footer() {
           </svg>
         </div>
         <ul className='hidden flex-col gap-2 text-base sm:flex'>
-          <li className='flex items-end gap-[10px]'>
+          <li className='flex items-end gap-[.625rem]'>
             <Link href='https://x.com/StepByTech1' target='_blank' className='!translate-y-0 hover:underline'>
               x
             </Link>
-            <svg width='10' height='9' viewBox='0 0 10 9' fill='none' xmlns='http://www.w3.org/2000/svg'>
+            <svg
+              className='h-auto w-[0.625rem]'
+              width='10'
+              height='9'
+              viewBox='0 0 10 9'
+              fill='none'
+              xmlns='http://www.w3.org/2000/svg'
+            >
               <path
                 d='M1.42383 8.0582L8.46303 1.01953M8.46303 1.01953L2.15564 1.01953M8.46303 1.01953V7.32692'
                 stroke='#FFFCF1'
@@ -122,7 +136,7 @@ export default function Footer() {
               />
             </svg>
           </li>
-          <li className='flex items-end gap-[10px]'>
+          <li className='flex items-end gap-[.625rem]'>
             <Link
               href='https://www.facebook.com/profile.php?id=100083937965148'
               target='_blank'
@@ -130,7 +144,14 @@ export default function Footer() {
             >
               Facebook
             </Link>
-            <svg width='10' height='9' viewBox='0 0 10 9' fill='none' xmlns='http://www.w3.org/2000/svg'>
+            <svg
+              className='h-auto w-[0.625rem]'
+              width='10'
+              height='9'
+              viewBox='0 0 10 9'
+              fill='none'
+              xmlns='http://www.w3.org/2000/svg'
+            >
               <path
                 d='M1.42383 8.0582L8.46303 1.01953M8.46303 1.01953L2.15564 1.01953M8.46303 1.01953V7.32692'
                 stroke='#FFFCF1'
@@ -139,7 +160,7 @@ export default function Footer() {
               />
             </svg>
           </li>
-          <li className='flex items-end gap-[10px]'>
+          <li className='flex items-end gap-[.625rem]'>
             <Link
               href='https://www.instagram.com/stepbytech/'
               target='_blank'
@@ -147,7 +168,14 @@ export default function Footer() {
             >
               Instagram
             </Link>
-            <svg width='10' height='9' viewBox='0 0 10 9' fill='none' xmlns='http://www.w3.org/2000/svg'>
+            <svg
+              className='h-auto w-[0.625rem]'
+              width='10'
+              height='9'
+              viewBox='0 0 10 9'
+              fill='none'
+              xmlns='http://www.w3.org/2000/svg'
+            >
               <path
                 d='M1.42383 8.0582L8.46303 1.01953M8.46303 1.01953L2.15564 1.01953M8.46303 1.01953V7.32692'
                 stroke='#FFFCF1'
@@ -156,7 +184,7 @@ export default function Footer() {
               />
             </svg>
           </li>
-          <li className='flex items-end gap-[10px]'>
+          <li className='flex items-end gap-[.625rem]'>
             <Link
               href='https://www.linkedin.com/company/stepbytech1/'
               target='_blank'
@@ -164,7 +192,14 @@ export default function Footer() {
             >
               LinkedIn
             </Link>
-            <svg width='10' height='9' viewBox='0 0 10 9' fill='none' xmlns='http://www.w3.org/2000/svg'>
+            <svg
+              className='h-auto w-[0.625rem]'
+              width='10'
+              height='9'
+              viewBox='0 0 10 9'
+              fill='none'
+              xmlns='http://www.w3.org/2000/svg'
+            >
               <path
                 d='M1.42383 8.0582L8.46303 1.01953M8.46303 1.01953L2.15564 1.01953M8.46303 1.01953V7.32692'
                 stroke='#FFFCF1'
@@ -175,45 +210,45 @@ export default function Footer() {
           </li>
         </ul>
       </div>
-      <div className='flex basis-[65%] flex-col justify-between gap-[50px] sm:gap-[20px]'>
+      <div className='flex basis-[65%] flex-col justify-between gap-[3.125rem] sm:gap-[1.25rem]'>
         <div className='flex justify-between'>
           <div className='flex flex-col gap-[10vw] sm:flex-row'>
-            <div className='flex flex-col gap-[32px]'>
+            <div className='flex flex-col gap-[2rem]'>
               <div className='flex flex-col gap-2'>
-                <span className='text-[10px] text-[#d4d5d996]'>Contact us</span>
+                <span className='text-[.625rem] text-[#d4d5d996]'>Contact us</span>
                 <Link
                   href='tel:+97145298418'
-                  className='text-[14px] leading-[120%] text-[#D4D5D9] hover:underline'
+                  className='text-[0.875rem] leading-[120%] text-[#D4D5D9] hover:underline'
                   target='_blank'
                 >
                   +971 4 529 8418
                 </Link>
               </div>
               <div className='flex flex-col gap-2'>
-                <span className='text-[10px] text-[#d4d5d996]'>Email</span>
+                <span className='text-[0.625rem] text-[#d4d5d996]'>Email</span>
                 <Link
                   href='mailto:info@stepbytech.com'
                   target='_blank'
-                  className='text-[14px] leading-[120%] text-[#D4D5D9] hover:underline'
+                  className='text-[.875rem] leading-[120%] text-[#D4D5D9] hover:underline'
                 >
                   info@stepbytech.com
                 </Link>
               </div>
             </div>
-            <div className='flex flex-col gap-[32px]'>
+            <div className='flex flex-col gap-[2rem]'>
               <div className='flex flex-col gap-2'>
-                <span className='text-[10px] text-[#d4d5d996]'>ADDRESS</span>
+                <span className='text-[0.625rem] text-[#d4d5d996]'>ADDRESS</span>
                 <Link
                   href={"https://maps.app.goo.gl/kokVx1qt5YvmwVPi8"}
                   target='_blank'
-                  className='text-[14px] leading-[120%] text-[#D4D5D9] hover:underline'
+                  className='text-[0.875rem] leading-[120%] text-[#D4D5D9] hover:underline'
                 >
                   302E, A1 Building, Dubai Digital Parks, Dubai
                 </Link>
               </div>
               <div className='flex flex-col gap-2'>
-                <span className='text-[10px] text-[#d4d5d996]'>Opening hours</span>
-                <span className='text-[20px] leading-[120%] text-[#D4D5D9]'>9am—6pm</span>
+                <span className='text-[0.625rem] text-[#d4d5d996]'>Opening hours</span>
+                <span className='text-[1.25rem] leading-[120%] text-[#D4D5D9]'>9am—6pm</span>
               </div>
             </div>
           </div>
@@ -224,18 +259,25 @@ export default function Footer() {
                 easing: (i) => 1 - Math.pow(1 - i, 4),
               })
             }
-            className='test hidden size-[40px] shrink-0 items-center justify-center rounded-full bg-white sm:flex'
+            className='test hidden size-[2.5rem] shrink-0 items-center justify-center rounded-full bg-white sm:flex'
           >
-            <svg width='15' height='16' viewBox='0 0 15 16' fill='none' xmlns='http://www.w3.org/2000/svg'>
+            <svg
+              className='size-4'
+              width='15'
+              height='16'
+              viewBox='0 0 15 16'
+              fill='none'
+              xmlns='http://www.w3.org/2000/svg'
+            >
               <path d='M7.5 16L7.5 2M7.5 2L1.5 8M7.5 2L13.5 8' stroke='#18191B' strokeWidth='1.5' />
             </svg>
           </button>
         </div>
-        <div className='flex flex-1 flex-col justify-between gap-0 sm:flex-row sm:gap-[50px]'>
-          <div className='flex flex-1 flex-col items-start justify-end gap-[30px] border-b border-[#FFFFFF1A] sm:items-center md:flex-row md:justify-between'>
+        <div className='flex flex-1 flex-col justify-between gap-0 sm:flex-row sm:gap-[3.125rem]'>
+          <div className='flex flex-1 flex-col items-start justify-end gap-[1.875rem] border-b border-[#FFFFFF1A] sm:items-center md:flex-row md:justify-between'>
             <div className='flex flex-col gap-2'>
-              <h4 className='text-[24px] font-medium leading-[32px]'>Join our newsletter</h4>
-              <span className='text-[14px] leading-[20px] text-[#EFEDFDB2]'>
+              <h4 className='text-[1.5rem] font-medium leading-[133%]'>Join our newsletter</h4>
+              <span className='text-[0.875rem] leading-[1.25rem] text-[#EFEDFDB2]'>
                 Keep up to date with everything Reflect
               </span>
             </div>
@@ -255,15 +297,15 @@ export default function Footer() {
                   },
                 })}
                 type='email'
-                className='max-w-[300px] flex-1 rounded-[8px] border border-[#FFFFFF6E] bg-transparent px-3 py-[10px] text-[14px] text-white outline-none placeholder:text-[#EFEDFD99]'
+                className='max-w-[18.75rem] flex-1 rounded-[.5rem] border border-[#FFFFFF6E] bg-transparent px-3 py-[0.625rem] text-[0.875rem] text-white outline-none placeholder:text-[#EFEDFD99]'
                 placeholder='Enter your email '
               />
               {errors.email && (
-                <span className='absolute right-[120px] text-[10px] text-[#FF0000]'>{errors.email.message}</span>
+                <span className='absolute right-[11.25rem] text-[0.625rem] text-[#FF0000]'>{errors.email.message}</span>
               )}
               <button
                 type='submit'
-                className='h-[43px] rounded-[8px] bg-[#303030] px-4 py-2 text-[14px] font-medium leading-[20px] text-[#F4F0FF]'
+                className='h-[2.75rem] rounded-[0.5rem] bg-[#303030] px-4 py-2 text-[0.875rem] font-medium leading-[1.25rem] text-[#F4F0FF]'
                 style={{
                   boxShadow: "0px 0px 12px 0px #FFFFFF14 inset",
                 }}
@@ -272,8 +314,8 @@ export default function Footer() {
               </button>
             </form>
           </div>
-          <ul className='mb-[150px] mt-[90px] flex flex-col gap-2 text-base sm:hidden'>
-            <li className='flex items-end gap-[10px]'>
+          <ul className='mb-[9.375rem] mt-[5.625rem] flex flex-col gap-2 text-base sm:hidden'>
+            <li className='flex items-end gap-[0.625rem]'>
               <Link href='https://x.com/StepByTech1' target='_blank' className='!translate-y-0 hover:underline'>
                 x
               </Link>
@@ -286,7 +328,7 @@ export default function Footer() {
                 />
               </svg>
             </li>
-            <li className='flex items-end gap-[10px]'>
+            <li className='flex items-end gap-[0.625rem]'>
               <Link
                 href='https://www.facebook.com/profile.php?id=100083937965148'
                 target='_blank'
@@ -303,7 +345,7 @@ export default function Footer() {
                 />
               </svg>
             </li>
-            <li className='flex items-end gap-[10px]'>
+            <li className='flex items-end gap-[0.625rem]'>
               <Link
                 href='https://www.instagram.com/stepbytech/'
                 target='_blank'
@@ -320,7 +362,7 @@ export default function Footer() {
                 />
               </svg>
             </li>
-            <li className='flex items-end gap-[10px]'>
+            <li className='flex items-end gap-[0.625rem]'>
               <Link
                 href='https://www.linkedin.com/company/stepbytech1/'
                 target='_blank'
@@ -339,7 +381,7 @@ export default function Footer() {
             </li>
           </ul>
           <div className='flex items-center justify-between sm:items-end sm:justify-end'>
-            <span className='text-[10px] text-[#ffffff99]'>© 2024 — Copyright</span>
+            <span className='text-[0.625rem] text-[#ffffff99]'>© 2024 — Copyright</span>
             <button
               onClick={() =>
                 lenis?.scrollTo(0, {
@@ -347,9 +389,16 @@ export default function Footer() {
                   easing: (i) => 1 - Math.pow(1 - i, 4),
                 })
               }
-              className='test flex size-[40px] shrink-0 items-center justify-center rounded-full bg-white sm:hidden'
+              className='test flex size-[2.5rem] shrink-0 items-center justify-center rounded-full bg-white sm:hidden'
             >
-              <svg width='15' height='16' viewBox='0 0 15 16' fill='none' xmlns='http://www.w3.org/2000/svg'>
+              <svg
+                className='size-4'
+                width='15'
+                height='16'
+                viewBox='0 0 15 16'
+                fill='none'
+                xmlns='http://www.w3.org/2000/svg'
+              >
                 <path d='M7.5 16L7.5 2M7.5 2L1.5 8M7.5 2L13.5 8' stroke='#18191B' strokeWidth='1.5' />
               </svg>
             </button>
