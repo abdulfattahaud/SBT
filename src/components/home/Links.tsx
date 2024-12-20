@@ -297,7 +297,7 @@ export default function Links() {
       </div>
       <div className='text-content flex flex-col items-center gap-4 pb-[100px] pt-[180px] sm:gap-[40px] sm:py-[40px]'>
         <h3 className='text-[36px] font-bold'>Our Tech Arsenal</h3>
-        <p className='text-center text-[22px] leading-[150%] text-[#334155] sm:max-w-[90%] sm:text-[clamp(0.75rem,-0.2397rem+2.0619vw,1.5rem)] lg:max-w-[1200px] xl:max-w-[50%]'>
+        <p className='text-center text-[22px] leading-[150%] text-[#334155] sm:max-w-[90%] sm:text-[clamp(0.75rem,-0.2397rem+2.0619vw,1.5rem)] lg:max-w-[1200px] xl:max-w-[90%]'>
           We leverage a diverse and cutting-edge tech stack to deliver innovative, scalable, and efficient solutions.
           From development frameworks to advanced tools, <br />
           we use the best technologies to bring your ideas to life.
