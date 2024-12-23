@@ -68,7 +68,7 @@ export default function Company() {
             clipPath: "polygon(100% 0, 100% 0, 100% 0, 100% 0)",
           }}
         >
-          <div className='curve-line bottom-0 right-[-46px] ml-auto h-[264px] w-[62px] rounded-r-[48px] border-4 border-[#854CFF] border-l-transparent md:right-[-52px]'></div>
+          <div className='curve-line bottom-0 right-[-46px] ml-auto h-[264px] w-[62px] rounded-r-[48px] border-4 border-[#854CFF] border-l-transparent md:right-[-52px] xxl:h-[clamp(300px,14.6711rem+5.2632vw,450px)]'></div>
           <div className='line relative ml-[60px] mt-[-4px] h-[4px] w-[calc(100%-120px)] bg-[#854CFF] md:ml-[40px] md:w-[calc(100%-80px)] lg:ml-[56px] lg:w-[calc(100%-114px)]'></div>
           <div className='curve-line left-[-55px] top-0 mt-[-4px] h-[34.375rem] w-[62px] rounded-l-[48px] border-4 border-[#854CFF] border-r-transparent md:left-[-52px]'></div>
         </div>
