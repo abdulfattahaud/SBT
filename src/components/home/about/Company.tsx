@@ -70,7 +70,7 @@ export default function Company() {
         >
           <div className='curve-line bottom-0 right-[-46px] ml-auto h-[16rem] w-[62px] rounded-r-[48px] border-4 border-[#854CFF] border-l-transparent md:right-[-52px] xxl:h-[12rem]'></div>
           <div className='line relative ml-[60px] mt-[-4px] h-[4px] w-[calc(100%-120px)] bg-[#854CFF] md:ml-[40px] md:w-[calc(100%-80px)] lg:ml-[56px] lg:w-[calc(100%-114px)]'></div>
-          <div className='curve-line left-[-55px] top-0 mt-[-4px] h-[34.375rem] w-[62px] rounded-l-[48px] border-4 border-[#854CFF] border-r-transparent md:left-[-52px]'></div>
+          <div className='curve-line left-[-55px] top-0 mt-[-4px] h-[24rem] w-[62px] rounded-l-[48px] border-4 border-[#854CFF] border-r-transparent sm:h-[34.375rem] md:left-[-52px]'></div>
         </div>
         <div className='header-2 mb-[85px] mt-[150px] flex flex-col gap-4 px-[30px] sm:mb-[140px] sm:mt-0 sm:gap-8 sm:px-0'>
           <h3 className='text-[clamp(1.5rem,0.9036rem+2.5445vw,2.125rem)] font-semibold leading-[110%] sm:text-[clamp(2.125rem,0.7083rem+2.9514vw,4.25rem)] sm:font-normal xl:text-[3rem]'>

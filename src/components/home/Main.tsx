@@ -26,10 +26,10 @@ function Header() {
         alt='Step By Tech Logo'
         width={140}
         height={140}
-        className='h-auto w-[4rem] lg:w-[5rem]'
+        className='h-auto w-[4rem] lg:w-[6rem]'
       />
       <nav className='hidden rounded-full bg-[#FFFFFF12] px-[clamp(1rem,0.2079rem+1.6502vw,2.25rem)] md:block'>
-        <ul className='flex items-center gap-4 text-base font-semibold *:cursor-pointer *:px-[clamp(1rem,0.3663rem+1.3201vw,2rem)] *:py-[1.125rem]'>
+        <ul className='flex items-center gap-4 text-xs font-semibold *:cursor-pointer *:px-[clamp(1rem,0.3663rem+1.3201vw,2rem)] *:py-[1rem]'>
           <li onClick={() => scrollTo(0)}>Home</li>
           <li onClick={() => scrollTo("#about-us")}>About Us</li>
           <li onClick={() => scrollTo("#services")}>Services</li>
@@ -142,7 +142,7 @@ export default function Main() {
     <>
       <div
         id='home'
-        className='home-main relative m-2 flex h-[calc(100svh-1rem)] w-auto flex-col overflow-hidden rounded-[2.125rem] bg-black p-2 pb-[1.5rem] text-white sm:mx-[1.125rem] sm:my-[1.375rem] sm:h-[calc(100vh-2.75rem)] sm:p-[1.875rem]'
+        className='home-main relative m-2 flex h-[calc(100svh-1rem)] w-auto flex-col overflow-hidden rounded-[2.125rem] bg-black p-2 pb-[1.5rem] text-white sm:m-[1.25rem] sm:h-[calc(100vh-2.5rem)] sm:p-[1.875rem]'
       >
         <Header />
         <Image

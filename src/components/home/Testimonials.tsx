@@ -21,7 +21,7 @@ export default function Testimonials() {
   }, []);
   return (
     <div className='mx-[1.25rem] mb-[6.25rem] flex max-w-[1400px] flex-col items-center sm:mb-[300px] md:mx-[6.25rem] lg:mx-auto xl:max-w-[80%]'>
-      <header className='testimonial-header mb-[5rem]'>
+      <header className='testimonial-header mb-[5rem] md:mb-0'>
         <h1 className='text-[clamp(2.5rem,1.188rem+5.598vw,3.875rem)] leading-[93%] sm:text-[clamp(4.375rem,3.1869rem+2.4752vw,6.25rem)]'>
           Testimonials
         </h1>

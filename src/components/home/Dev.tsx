@@ -59,9 +59,7 @@ const Text = () => {
   }, []);
   return (
     <div className='dev-footer-text mx-[1.25rem] flex max-w-[900px] flex-col items-center gap-[4.375rem] pb-[6.25rem] pt-[2.125rem] text-white sm:mx-[6.25rem] sm:gap-[clamp(1.5rem,0.4167rem+2.2569vw,3.125rem)] lg:mx-auto xl:max-w-[56rem]'>
-      <h3 className='text-[1.5rem] sm:text-[clamp(0.875rem,0.4583rem+0.8681vw,1.5rem)] xl:text-[2.625rem]'>
-        Innovating Across Industries
-      </h3>
+      <h3 className='text-[1.5rem]'>Innovating Across Industries</h3>
       <p className='text-center text-[1.375rem] leading-[118%] sm:text-[clamp(1.375rem,0.7193rem+1.3661vw,2rem)] xl:text-[2rem]'>
         Explore the innovative solutions we’ve crafted across diverse industries. Each project reflects our commitment
         to excellence and our passion for turning ideas into impactful realities.
