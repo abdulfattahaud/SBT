@@ -16,7 +16,7 @@ const Root: FC<RootProps> = ({ children }) => {
   const [fontsLoaded, setFontsLoaded] = useState(false);
   useEffect(() => {
     const calculateRem = () => {
-      if (document.documentElement.clientWidth <= 2000) {
+      if (document.documentElement.clientWidth <= 1240) {
         document.documentElement.style.fontSize = `16px`;
         return;
       }
