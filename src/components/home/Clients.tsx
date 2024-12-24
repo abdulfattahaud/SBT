@@ -43,7 +43,7 @@ export default function Clients() {
         <Carousel className='relative mx-auto block w-full sm:hidden'>
           <CarouselContent className=''>
             <CarouselItem>
-              <SliderItem img={{ src: "/clients/vidnik.png", alt: "" }} />
+              <SliderItem img={{ src: "/clients/vidnik.png", alt: "" }} href='https://www.vidnik.co.uk' />
             </CarouselItem>
             <CarouselItem>
               <SliderItem img={{ src: "/clients/gma.png", alt: "" }} />
