@@ -3,12 +3,17 @@ import Image from "next/image";
 import { useEffect } from "react";
 import { fadeIn } from "@/src/lib/animations";
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/src/components/ui/carousel";
+import Link from "next/link";
 
-const SliderItem = ({ img }: { img: { src: string; alt: string } }) => {
+const SliderItem = ({ img, href }: { img: { src: string; alt: string }; href?: string }) => {
   return (
-    <div className='mx-auto flex h-[112px] w-full max-w-[400px] items-center justify-center rounded-[2rem] bg-black px-[20px] sm:mx-0 sm:h-[clamp(7.5rem,5.1393rem+4.918vw,9.75rem)] sm:w-[clamp(9.375rem,-4.1939rem+28.2686vw,29.375rem)] sm:max-w-none'>
+    <Link
+      href={href ? href : ""}
+      target='_blank'
+      className='mx-auto flex h-[112px] w-full max-w-[400px] items-center justify-center rounded-[2rem] bg-black px-[20px] sm:mx-0 sm:h-[clamp(7.5rem,5.1393rem+4.918vw,9.75rem)] sm:w-[clamp(9.375rem,-4.1939rem+28.2686vw,29.375rem)] sm:max-w-none'
+    >
       <Image src={img.src} alt={img.alt} className='w-full max-w-[220px] xl:max-w-[14rem]' width={275} height={100} />
-    </div>
+    </Link>
   );
 };
 
@@ -29,7 +34,7 @@ export default function Clients() {
           </p>
         </header>
         <div className='hidden flex-wrap justify-center gap-x-5 gap-y-7 sm:flex'>
-          <SliderItem img={{ src: "/clients/vidnik.png", alt: "" }} />
+          <SliderItem img={{ src: "/clients/vidnik.png", alt: "" }} href='https://www.vidnik.co.uk' />
           <SliderItem img={{ src: "/clients/mark.png", alt: "" }} />
           <SliderItem img={{ src: "/clients/unity.png", alt: "" }} />
           <SliderItem img={{ src: "/clients/gma.png", alt: "" }} />

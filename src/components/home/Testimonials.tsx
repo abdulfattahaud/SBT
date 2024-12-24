@@ -88,7 +88,7 @@ export default function Testimonials() {
             </CarouselItem>
           ))}
         </CarouselContent>
-        <div className='absolute bottom-[1.875rem] right-0 mt-[4.5rem] flex w-full items-center justify-center gap-4 sm:bottom-[20px] sm:right-[11.875rem] sm:w-auto'>
+        <div className='absolute bottom-[1.875rem] right-0 mt-[4.5rem] flex w-full items-center justify-center gap-[6px] sm:bottom-[20px] sm:right-[11.875rem] sm:w-auto'>
           <CarouselPrevious className='static size-[3.75rem] translate-x-0 translate-y-0 border-4 border-[#DAC8FF] bg-[#000000] text-white sm:border-8 [&_svg]:size-4' />
           <CarouselNext className='static size-[3.75rem] translate-x-0 translate-y-0 border-4 border-[#DAC8FF] bg-[#000000] text-white sm:border-8 [&_svg]:size-4' />
         </div>

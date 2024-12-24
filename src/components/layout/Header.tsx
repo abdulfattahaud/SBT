@@ -221,7 +221,7 @@ export default function Header() {
         <div className='menu-col'></div>
       </div> */}
       <div className='menu-screen-wrapper pointer-events-none fixed left-0 top-0 z-[1001] flex w-full justify-end bg-[#3837373D] opacity-0'>
-        <div className='menu-screen smh:pt-[clamp(0.875rem,-3.813rem+15vh,4.625rem)] flex h-[100dvh] w-full translate-x-[100%] gap-[clamp(1.25rem,-1.25rem+5.2083vw,5rem)] bg-white pl-4 pt-[0.625rem] sm:w-[45%] sm:min-w-[40rem] sm:pl-[3.125rem] sm:pt-[4.625rem] xl:pt-[3.5rem]'>
+        <div className='menu-screen flex h-[100dvh] w-full translate-x-[100%] gap-[clamp(1.25rem,-1.25rem+5.2083vw,5rem)] bg-white pl-4 pt-[0.625rem] sm:w-[45%] sm:min-w-[40rem] sm:pl-[3.125rem] sm:pt-[4.625rem] xl:pt-[3.5rem] smh:pt-[clamp(0.875rem,-3.813rem+15vh,4.625rem)]'>
           <button
             onClick={() => menuOut()}
             className='close-but absolute right-3 top-3 z-[10] flex size-[clamp(3.125rem,0.625rem+5.2083vw,6.875rem)] items-center justify-center rounded-full bg-[#854CFF]'
@@ -241,13 +241,13 @@ export default function Header() {
               />
             </svg>
           </button>
-          <div className='smh:gap-[clamp(1.25rem,-0.938rem+7vh,3rem)] flex w-full flex-1 flex-col justify-between gap-[48px] overflow-y-scroll sm:w-auto'>
-            <div className='smh:gap-[clamp(0rem,-1.953rem+6.25vh,1.563rem)] flex flex-col gap-[1.625rem]'>
+          <div className='flex w-full flex-1 flex-col justify-between gap-[48px] overflow-y-scroll sm:w-auto smh:gap-[clamp(1.25rem,-0.938rem+7vh,3rem)]'>
+            <div className='flex flex-col gap-[1.625rem] smh:gap-[clamp(0rem,-1.953rem+6.25vh,1.563rem)]'>
               <div className='text-head flex items-center gap-4'>
                 <span className='text-[.75rem]'>Navigation</span>
-                <span className='h-[0,0625rem] w-[5.375rem] bg-black'></span>
+                <span className='h-[0.0625rem] w-[5.375rem] bg-black'></span>
               </div>
-              <ul className='items-list smh:text-[clamp(2.125rem,-0.219rem+7.5vh,4rem)] flex cursor-pointer flex-col gap-4 text-[36px] font-light leading-[100%] sm:text-[clamp(2.5rem,1.5rem+2.0833vw,4rem)] xl:text-[3rem]'>
+              <ul className='items-list flex cursor-pointer flex-col gap-4 text-[36px] font-light leading-[100%] sm:text-[clamp(2.5rem,1.5rem+2.0833vw,4rem)] xl:text-[3rem] smh:text-[clamp(2.125rem,-0.219rem+7.5vh,4rem)]'>
                 <li
                   onClick={() => scrollTo(0)}
                   className='flex cursor-pointer items-end gap-[30px] overflow-hidden leading-[100%]'
@@ -326,20 +326,20 @@ export default function Header() {
                 </li>
               </ul>
             </div>
-            <div className='award-section smh:pt-[clamp(1.875rem,-2.031rem+12.5vh,5rem)] w-full flex-col overflow-hidden rounded-tl-[1.25rem] bg-[#854CFF] p-[1.25rem] text-white sm:p-[5rem_2.5rem_20px] xl:pt-[2rem]'>
-              <header className='smh:mb-[clamp(0rem,-1.563rem+5vh,1.25rem)] mb-[1.25rem] flex items-center gap-[26px]'>
+            <div className='award-section w-full flex-col overflow-hidden rounded-tl-[1.25rem] bg-[#854CFF] p-[1.25rem] text-white sm:p-[5rem_2.5rem_20px] xl:pt-[2rem] smh:pt-[clamp(1.875rem,-2.031rem+12.5vh,5rem)]'>
+              <header className='mb-[1.25rem] flex items-center gap-[26px] smh:mb-[clamp(0rem,-1.563rem+5vh,1.25rem)]'>
                 <Image
                   src='/award.svg'
                   alt=''
                   width={80}
                   height={80}
-                  className='smh:size-[clamp(2.5rem,-0.625rem+10vh,5rem)] size-[clamp(3.125rem,1.875rem+2.6042vw,5rem)]'
+                  className='size-[clamp(3.125rem,1.875rem+2.6042vw,5rem)] smh:size-[clamp(2.5rem,-0.625rem+10vh,5rem)]'
                 />
-                <h2 className='smh:text-[clamp(1.5rem,0.25rem+4vh,2.5rem)] text-[clamp(1.25rem,0.4167rem+1.7361vw,2.5rem)] font-bold capitalize leading-[110%]'>
+                <h2 className='text-[clamp(1.25rem,0.4167rem+1.7361vw,2.5rem)] font-bold capitalize leading-[110%] smh:text-[clamp(1.5rem,0.25rem+4vh,2.5rem)]'>
                   We believe in quality, not quantity
                 </h2>
               </header>
-              <ul className='smh:text-[clamp(1rem,0.688rem+1vh,1.25rem)] mb-[0.625rem] flex flex-col gap-[0.625rem] pl-0 text-[1.25rem] leading-[140%] sm:pl-[106px]'>
+              <ul className='mb-[0.625rem] flex flex-col gap-[0.625rem] pl-0 text-[1.25rem] leading-[140%] sm:pl-[106px] smh:text-[clamp(1rem,0.688rem+1vh,1.25rem)]'>
                 <li>+ Specialized Skills</li>
                 <li>+ Client Focused</li>
                 <li>+ Award Winning</li>

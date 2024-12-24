@@ -221,19 +221,19 @@ export default function AboutText() {
             Innovators driving impactful solutions through technology and creativity.
           </p>
         </div>
-        <div className='relative mx-auto text-[22px] leading-[100%] text-[#00000099] sm:max-w-[73%] sm:text-[clamp(1.5rem,-0.2049rem+3.5519vw,3.125rem)] xl:text-[1.7rem]'>
+        <div className='relative mx-auto text-[22px] leading-[120%] text-[#00000099] sm:max-w-[73%] sm:text-[clamp(1.5rem,-0.2049rem+3.5519vw,3.125rem)] xl:text-[1.7rem]'>
           <p className='des-text mx-auto px-[15px] text-center font-extralight sm:px-0'>
             At Step by Tech, our mission is to empower businesses by delivering innovative, reliable, and scalable
             technology solutions. We strive to transform ideas into impactful realities, leveraging cutting-edge
             advancements to drive growth, efficiency, and success across industries. Through collaboration and
             creativity, we aim to shape a smarter, more connected future
           </p>
-          <p className='des-text absolute left-0 top-0 px-[15px] text-center font-extralight leading-[100%] sm:px-0'>
+          <p className='des-text absolute left-0 top-0 px-[15px] text-center font-extralight leading-[120%] sm:px-0'>
             At Step by Tech, our vision is to be a global leader in technology innovation, creating transformative
             solutions that inspire progress and redefine possibilities. We aim to build a future where technology
             seamlessly empowers businesses and individuals to achieve their full potential.
           </p>
-          <p className='des-text absolute left-0 top-0 px-[15px] text-center font-extralight leading-[100%] sm:px-0'>
+          <p className='des-text absolute left-0 top-0 px-[15px] text-center font-extralight leading-[120%] sm:px-0'>
             At Step by Tech, our goal is to deliver exceptional technology solutions that drive innovation, enhance user
             experiences, and create measurable value for our clients. We aim to consistently exceed expectations by
             staying ahead of industry trends and fostering long-term partnerships built on trust and excellence.
