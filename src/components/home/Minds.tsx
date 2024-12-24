@@ -104,8 +104,8 @@ export default function Minds() {
         height={2500}
         className='pointer-events-none absolute left-0 top-0 hidden size-full select-none object-cover sm:block'
       />
-      <div className='relative mb-[75px] flex flex-col px-[20px] pt-[190px]'>
-        <div className='minds-text mx-auto flex max-w-[1240px] flex-col items-center gap-[14px] xl:max-w-[80%]'>
+      <div className='relative mb-[5rem] flex flex-col px-[20px] pt-[190px]'>
+        <div className='minds-text mx-auto flex max-w-[1240px] flex-col items-center gap-[4.375rem] xl:max-w-[80%]'>
           <header className='minds-header flex flex-col items-center gap-[34px]'>
             <h2 className='text-center text-[40px] leading-[93%] sm:text-start sm:text-[clamp(3.75rem,2.0833rem+3.4722vw,6.25rem)]'>
               Our Creative Minds
