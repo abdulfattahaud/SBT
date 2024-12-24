@@ -14,7 +14,7 @@ export default function Loading() {
         margin: 0,
         borderRadius: 0,
         // height: "calc(100vh - 76px)",
-        padding: "4.25rem 6.5rem",
+        padding: "3.25rem 3rem",
       });
       tl.to(
         ".logo",
@@ -48,7 +48,7 @@ export default function Loading() {
           ".home-main",
           {
             // height: "auto",
-            margin: "2.375rem 2.125rem",
+            margin: "1.375rem 1.125rem",
             padding: "1.875rem",
             borderRadius: "2.125rem",
             duration: 1.2,
