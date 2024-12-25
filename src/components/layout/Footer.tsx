@@ -42,7 +42,7 @@ export default function Footer() {
     }
   };
   return (
-    <footer className='mx-1 mb-1 flex h-max flex-col justify-between bg-black px-[1.25rem] pb-4 pt-[3.125rem] text-white sm:h-[400px] sm:flex-row sm:px-8 sm:py-6 xl:h-[25rem]'>
+    <footer className='flex h-max flex-col justify-between bg-black px-[1.25rem] pb-4 pt-[3.125rem] text-white sm:h-[400px] sm:flex-row sm:px-8 sm:py-6 xl:h-[25rem]'>
       <div className='mb-[6.25rem] flex flex-col items-start justify-between'>
         <div className='flex flex-col gap-[1.25rem]'>
           <div className='flex items-start gap-2'>

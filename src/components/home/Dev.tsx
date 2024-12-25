@@ -79,24 +79,26 @@ const Cards = () => {
     // const mm = gsap.matchMedia()
     // mm.add('(min-width: 2000px)', () => {})
     // const scrollAmount = lastImageRef.current!.width / 16 / 2;
-    ScrollTrigger.create({
-      trigger: ref.current,
-      start: "top center",
-      end: "bottom center",
-      scrub: 1,
-      markers: false,
-      animation: gsap.fromTo(
-        ".cards",
-        {
-          x: 0,
-        },
-        {
-          x: -lastImageRef.current!.width,
-          ease: (i) => 1 - Math.pow(1 - i, 4),
-          // duration: 2,
-        },
-      ),
-    });
+    setTimeout(() => {
+      ScrollTrigger.create({
+        trigger: ref.current,
+        start: "top center",
+        end: "bottom center",
+        scrub: 1,
+        markers: false,
+        animation: gsap.fromTo(
+          ".cards",
+          {
+            x: 0,
+          },
+          {
+            x: -lastImageRef.current!.width - 50,
+            ease: (i) => 1 - Math.pow(1 - i, 4),
+            // duration: 2,
+          },
+        ),
+      });
+    }, 200);
   }, [lastImageRef, ref]);
 
   return (
