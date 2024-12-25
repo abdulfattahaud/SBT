@@ -100,7 +100,7 @@ const Cards = () => {
           },
         ),
       });
-    }, 300);
+    }, 1000);
   }, [lastImageRef, ref]);
 
   return (
