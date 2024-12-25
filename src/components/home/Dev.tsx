@@ -74,39 +74,31 @@ const Cards = () => {
 
   useEffect(() => {
     if (!lastImageRef.current || !ref.current) return;
-    // rem being added to the page after the content loads and the page is rendered
     gsap.config({ force3D: true });
-    // const mm = gsap.matchMedia()
-    // mm.add('(min-width: 2000px)', () => {})
-    // const scrollAmount = lastImageRef.current!.width / 16 / 2;
-    setTimeout(() => {
-      console.log("created ");
-
-      ScrollTrigger.create({
-        trigger: ref.current,
-        start: "top center",
-        end: "bottom center",
-        scrub: 1,
-        markers: false,
-        animation: gsap.fromTo(
-          ".cards",
-          {
-            x: 0,
-          },
-          {
-            x: -lastImageRef.current!.width - 50,
-            ease: (i) => 1 - Math.pow(1 - i, 4),
-            // duration: 2,
-          },
-        ),
-      });
-    }, 1000);
+    ScrollTrigger.create({
+      trigger: ref.current,
+      start: "top center",
+      end: "bottom center",
+      scrub: 1,
+      markers: false,
+      animation: gsap.fromTo(
+        ".cards",
+        {
+          xPercent: 0,
+        },
+        {
+          xPercent: -32,
+          ease: (i) => 1 - Math.pow(1 - i, 4),
+          // duration: 2,
+        },
+      ),
+    });
   }, [lastImageRef, ref]);
 
   return (
     <div
       ref={ref}
-      className='cards-wrapper relative z-[1] mx-[30px] hidden w-full overflow-hidden sm:block xl:mx-[1.875rem]'
+      className='cards-wrapper relative z-[1] mx-[30px] hidden w-full overflow-hidden lg:block xl:mx-[1.875rem]'
       style={{
         transform: "translate3d(0px, -100px, 0px)",
       }}
