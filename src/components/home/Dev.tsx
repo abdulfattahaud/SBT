@@ -80,6 +80,8 @@ const Cards = () => {
     // mm.add('(min-width: 2000px)', () => {})
     // const scrollAmount = lastImageRef.current!.width / 16 / 2;
     setTimeout(() => {
+      console.log("created ");
+
       ScrollTrigger.create({
         trigger: ref.current,
         start: "top center",
@@ -98,7 +100,7 @@ const Cards = () => {
           },
         ),
       });
-    }, 200);
+    }, 300);
   }, [lastImageRef, ref]);
 
   return (
