@@ -6,15 +6,23 @@ import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious
 import Link from "next/link";
 
 const SliderItem = ({ img, href }: { img: { src: string; alt: string }; href?: string }) => {
-  return (
-    <Link
-      href={href ? href : ""}
-      target='_blank'
-      className='mx-auto flex h-[112px] w-full max-w-[400px] items-center justify-center rounded-[2rem] bg-black px-[20px] sm:mx-0 sm:h-[clamp(7.5rem,5.1393rem+4.918vw,9.75rem)] sm:w-[clamp(9.375rem,-4.1939rem+28.2686vw,29.375rem)] sm:max-w-none'
-    >
-      <Image src={img.src} alt={img.alt} className='w-full max-w-[220px] xl:max-w-[14rem]' width={275} height={100} />
-    </Link>
-  );
+  if (href === undefined) {
+    return (
+      <div className='mx-auto flex h-[112px] w-full max-w-[400px] items-center justify-center rounded-[2rem] bg-black px-[20px] sm:mx-0 sm:h-[clamp(7.5rem,5.1393rem+4.918vw,9.75rem)] sm:w-[clamp(9.375rem,-4.1939rem+28.2686vw,29.375rem)] sm:max-w-none'>
+        <Image src={img.src} alt={img.alt} className='w-full max-w-[220px] xl:max-w-[14rem]' width={275} height={100} />
+      </div>
+    );
+  } else {
+    return (
+      <Link
+        href={href ? href : ""}
+        target='_blank'
+        className='mx-auto flex h-[112px] w-full max-w-[400px] items-center justify-center rounded-[2rem] bg-black px-[20px] sm:mx-0 sm:h-[clamp(7.5rem,5.1393rem+4.918vw,9.75rem)] sm:w-[clamp(9.375rem,-4.1939rem+28.2686vw,29.375rem)] sm:max-w-none'
+      >
+        <Image src={img.src} alt={img.alt} className='w-full max-w-[220px] xl:max-w-[14rem]' width={275} height={100} />
+      </Link>
+    );
+  }
 };
 
 export default function Clients() {

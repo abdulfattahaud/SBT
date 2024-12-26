@@ -130,3 +130,10 @@ html.has-smooth-scroll body {
   font-weight: 400;
   font-style: normal;
 }
+
+.link-item {
+  @apply flex size-24 items-center justify-center xl:size-[6rem];
+  img {
+    @apply rounded-[1.25rem] shadow-[0px_25px_50px_-12px_#00000040];
+  }
+}

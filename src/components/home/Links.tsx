@@ -139,160 +139,80 @@ export default function Links() {
     <div className='mx-[20px] flex max-w-[1440px] flex-col items-center justify-between pb-[140px] pt-[40px] sm:mx-[40px] md:mx-[100px] lg:mx-auto xl:max-w-[80%]'>
       <div className='links-wrapper hidden grid-cols-10 gap-[clamp(0.75rem,-0.75rem+3.125vw,3rem)] sm:grid'>
         <div className='flex translate-y-[80px] flex-col gap-[50px] xl:translate-y-[5rem]'>
-          <Image
-            src='/links/sketch.svg'
-            alt='Discord'
-            width={96}
-            height={96}
-            className='rounded-[1.25rem] shadow-[0px_25px_50px_-12px_#00000040] xl:size-[6rem]'
-          />
-          <Image
-            src='/links/figma.svg'
-            alt='Discord'
-            width={96}
-            height={96}
-            className='rounded-[1.25rem] shadow-[0px_25px_50px_-12px_#00000040] xl:size-[6rem]'
-          />
+          <div className='link-item'>
+            <Image src='/links/sketch.svg' alt='Discord' width={96} height={96} />
+          </div>
+          <div className='link-item'>
+            <Image src='/links/figma.svg' alt='Discord' width={96} height={96} />
+          </div>
         </div>
         <div className='flex translate-y-[40px] flex-col gap-[50px] xl:translate-y-[2.5rem]'>
-          <Image
-            src='/links/gitlab.svg'
-            alt='Discord'
-            width={96}
-            height={96}
-            className='rounded-[1.25rem] shadow-[0px_25px_50px_-12px_#00000040] xl:size-[6rem]'
-          />
-          <Image
-            src='/links/linux.svg'
-            alt='Discord'
-            width={96}
-            height={96}
-            className='rounded-[1.25rem] shadow-[0px_25px_50px_-12px_#00000040] xl:size-[6rem]'
-          />
+          <div className='link-item'>
+            <Image src='/links/gitlab.svg' alt='Discord' width={96} height={96} className='' />
+          </div>
+          <div className='link-item'>
+            <Image src='/links/linux.svg' alt='Discord' width={96} height={96} className='' />
+          </div>
         </div>
-        <Image
-          src='/links/blender.svg'
-          alt='Discord'
-          width={96}
-          height={96}
-          className='translate-y-[80px] rounded-[1.25rem] shadow-[0px_25px_50px_-12px_#00000040] xl:size-[6rem]'
-        />
-        <Image
-          src='/links/unity.svg'
-          alt='Discord'
-          width={96}
-          height={96}
-          className='translate-y-[40px] rounded-[1.25rem] shadow-[0px_25px_50px_-12px_#00000040] xl:size-[6rem]'
-        />
-        <Image
-          src='/links/unreal-engine-2.svg'
-          alt='Discord'
-          width={96}
-          height={96}
-          className='rounded-[1.25rem] shadow-[0px_25px_50px_-12px_#00000040] xl:size-[6rem]'
-        />
-        <Image
-          src='/links/bitcoin.svg'
-          alt='Discord'
-          width={96}
-          height={96}
-          className='rounded-[1.25rem] shadow-[0px_25px_50px_-12px_#00000040] xl:size-[6rem]'
-        />
-        <Image
-          src='/links/js.svg'
-          alt='Discord'
-          width={96}
-          height={96}
-          className='translate-y-[40px] rounded-[1.25rem] shadow-[0px_25px_50px_-12px_#00000040] xl:size-[6rem]'
-        />
-        <Image
-          src='/links/html5.svg'
-          alt='Discord'
-          width={96}
-          height={96}
-          className='translate-y-[80px] rounded-[1.25rem] shadow-[0px_25px_50px_-12px_#00000040] xl:size-[6rem]'
-        />
+        <div className='link-item translate-y-[80px]'>
+          <Image src='/links/blender.svg' alt='Discord' width={96} height={96} />
+        </div>
+        <div className='link-item translate-y-[40px]'>
+          <Image src='/links/unity.svg' alt='Discord' width={96} height={96} />
+        </div>
+        <div className='link-item'>
+          <Image src='/links/unreal-engine-2.svg' alt='Discord' width={96} height={96} />
+        </div>
+        <div className='link-item'>
+          <Image src='/links/bitcoin.svg' alt='Discord' width={96} height={96} />
+        </div>
+        <div className='link-item translate-y-[40px]'>
+          <Image src='/links/js.svg' alt='Discord' width={96} height={96} />
+        </div>
+        <div className='link-item translate-y-[80px]'>
+          <Image src='/links/html5.svg' alt='Discord' width={96} height={96} />
+        </div>
         <div className='flex translate-y-[40px] flex-col gap-[50px] xl:translate-y-[2.5rem]'>
-          <Image
-            src='/links/nodejs-3.svg'
-            alt='Discord'
-            width={96}
-            height={96}
-            className='rounded-[1.25rem] shadow-[0px_25px_50px_-12px_#00000040] xl:size-[6rem]'
-          />
-          <Image
-            src='/links/ia-writer.svg'
-            alt='Discord'
-            width={96}
-            height={96}
-            className='rounded-[1.25rem] shadow-[0px_25px_50px_-12px_#00000040] xl:size-[6rem]'
-          />
+          <div className='link-item'>
+            <Image src='/links/nodejs-3.svg' alt='Discord' width={96} height={96} />
+          </div>
+          <div className='link-item'>
+            <Image src='/links/ia-writer.svg' alt='Discord' width={96} height={96} />
+          </div>
         </div>
         <div className='flex translate-y-[80px] flex-col gap-[50px] xl:translate-y-[5rem]'>
-          <Image
-            src='/links/adobe-illustrator.svg'
-            alt='Discord'
-            width={96}
-            height={96}
-            className='rounded-[1.25rem] shadow-[0px_25px_50px_-12px_#00000040] xl:size-[6rem]'
-          />
-          <Image
-            src='/links/jetbrains-toolbox.svg'
-            alt='Discord'
-            width={96}
-            height={96}
-            className='rounded-[1.25rem4px] shadow-[0px_25px_50px_-12px_#00000040] xl:size-[6rem]'
-          />
+          <div className='link-item'>
+            <Image src='/links/adobe-illustrator.svg' alt='Discord' width={96} height={96} />
+          </div>
+          <div className='link-item'>
+            <Image src='/links/jetbrains-toolbox.svg' alt='Discord' width={96} height={96} />
+          </div>
         </div>
       </div>
       <div className='links-wrapper-mobile links-wrapper-mobile-top grid grid-cols-3 gap-6 sm:hidden'>
         <div className='flex flex-col gap-[50px]'>
-          <Image
-            src='/links/bitcoin.svg'
-            alt='Discord'
-            width={96}
-            height={96}
-            className='rounded-[1.25rem4px] shadow-[0px_25px_50px_-12px_#00000040] xl:size-[6rem]'
-          />
-          <Image
-            src='/links/unity.svg'
-            alt='Discord'
-            width={96}
-            height={96}
-            className='rounded-[1.25rem4px] shadow-[0px_25px_50px_-12px_#00000040] xl:size-[6rem]'
-          />
+          <div className='link-item'>
+            <Image src='/links/bitcoin.svg' alt='Discord' width={96} height={96} />
+          </div>
+          <div className='link-item'>
+            <Image src='/links/unity.svg' alt='Discord' width={96} height={96} />
+          </div>
         </div>
         <div className='flex translate-y-[-40px] flex-col gap-[50px]'>
-          <Image
-            src='/links/unreal-engine-2.svg'
-            alt='Discord'
-            width={96}
-            height={96}
-            className='rounded-[1.25rem4px] shadow-[0px_25px_50px_-12px_#00000040] xl:size-[6rem]'
-          />
-          <Image
-            src='/links/blender.svg'
-            alt='Discord'
-            width={96}
-            height={96}
-            className='rounded-[1.25rem4px] shadow-[0px_25px_50px_-12px_#00000040] xl:size-[6rem]'
-          />
+          <div className='link-item'>
+            <Image src='/links/unreal-engine-2.svg' alt='Discord' width={96} height={96} />
+          </div>
+          <div className='link-item translate-y-[80px]'>
+            <Image src='/links/blender.svg' alt='Discord' width={96} height={96} />
+          </div>
         </div>
         <div className='flex flex-col gap-[50px]'>
-          <Image
-            src='/links/js.svg'
-            alt='Discord'
-            width={96}
-            height={96}
-            className='rounded-[1.25rem4px] shadow-[0px_25px_50px_-12px_#00000040] xl:size-[6rem]'
-          />
-          <Image
-            src='/links/linux.svg'
-            alt='Discord'
-            width={96}
-            height={96}
-            className='rounded-[1.25rem4px] shadow-[0px_25px_50px_-12px_#00000040] xl:size-[6rem]'
-          />
+          <div className='link-item'>
+            <Image src='/links/js.svg' alt='Discord' width={96} height={96} />
+          </div>
+          <div className='link-item'>
+            <Image src='/links/linux.svg' alt='Discord' width={96} height={96} />
+          </div>
         </div>
       </div>
       <div className='text-content flex flex-col items-center gap-4 pb-[100px] pt-[180px] sm:gap-[40px] sm:py-[40px]'>
@@ -310,14 +230,14 @@ export default function Links() {
             alt='Discord'
             width={96}
             height={96}
-            className='rounded-[1.25rem4px] shadow-[0px_25px_50px_-12px_#00000040] xl:size-[6rem]'
+            className='rounded-[1.25rem4px] xl:size-[6rem]'
           />
           <Image
             src='/links/figma.svg'
             alt='Discord'
             width={96}
             height={96}
-            className='rounded-[1.25rem4px] shadow-[0px_25px_50px_-12px_#00000040] xl:size-[6rem]'
+            className='rounded-[1.25rem4px] xl:size-[6rem]'
           />
         </div>
         <div className='flex translate-y-[40px] flex-col gap-[50px]'>
@@ -326,14 +246,14 @@ export default function Links() {
             alt='Discord'
             width={96}
             height={96}
-            className='rounded-[1.25rem4px] shadow-[0px_25px_50px_-12px_#00000040] xl:size-[6rem]'
+            className='rounded-[1.25rem4px] xl:size-[6rem]'
           />
           <Image
             src='/links/ia-writer.svg'
             alt='Discord'
             width={96}
             height={96}
-            className='rounded-[1.25rem4px] shadow-[0px_25px_50px_-12px_#00000040] xl:size-[6rem]'
+            className='rounded-[1.25rem4px] xl:size-[6rem]'
           />
         </div>
         <div className='flex flex-col gap-[50px]'>
@@ -342,14 +262,14 @@ export default function Links() {
             alt='Discord'
             width={96}
             height={96}
-            className='rounded-[1.25rem4px] shadow-[0px_25px_50px_-12px_#00000040] xl:size-[6rem]'
+            className='rounded-[1.25rem4px] xl:size-[6rem]'
           />
           <Image
             src='/links/gitlab.svg'
             alt='Discord'
             width={96}
             height={96}
-            className='rounded-[1.25rem4px] shadow-[0px_25px_50px_-12px_#00000040] xl:size-[6rem]'
+            className='rounded-[1.25rem4px] xl:size-[6rem]'
           />
         </div>
       </div>
