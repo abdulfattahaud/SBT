@@ -50,7 +50,7 @@ export default function TalkModal() {
     // }
     await axios
       .post(
-        "https://testing.api.stepbytech.com/api/landing/contact-us",
+        `${process.env.NEXT_PUBLIC_API_URL}/api/landing/contact-us`,
         {
           full_name: data.fullName,
           email: data.email,

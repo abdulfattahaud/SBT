@@ -19,7 +19,7 @@ export default function Footer() {
   const subScribe = async (data: any) => {
     try {
       const res = await axios.post(
-        "https://testing.api.stepbytech.com/api/landing/newsletter-subscription",
+        `${process.env.NEXT_PUBLIC_API_URL}/api/landing/newsletter-subscription`,
         {
           email: data.email,
         },

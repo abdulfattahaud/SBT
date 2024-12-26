@@ -154,7 +154,7 @@ export default function SubmitModal() {
   const submit = async (data: typeof defaultValues) => {
     await axios
       .post(
-        "https://testing.api.stepbytech.com/api/landing/quotation",
+        `${process.env.NEXT_PUBLIC_API_URL}/api/landing/quotation`,
         {
           first_name: data.firstName,
           last_name: data.lastName,
