@@ -245,7 +245,7 @@ export default function Footer() {
                   target='_blank'
                   className='text-[0.875rem] leading-[120%] text-[#D4D5D9] hover:underline'
                 >
-                  302E, A1 Building, Dubai Digital Parks, Dubai
+                  302E, A1 Building, Dubai Digital Park, Dubai
                 </Link>
               </div>
               <div className='flex flex-col gap-2'>
