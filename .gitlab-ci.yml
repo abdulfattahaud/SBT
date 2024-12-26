@@ -2,6 +2,7 @@ image: node:21
 stages:
   - test
   - deploy_test
+  - deploy_prod
 
 test:
   stage: test
@@ -28,3 +29,24 @@ deploy_test:
   environment:
     name: testing
     url: https://testingv3.stepbytech.com
+  
+
+deploy_prod:
+  stage: deploy_prod
+  script:
+    - echo "Deploying to production server..."
+    - curl --silent "https://gitlab.com/gitlab-org/incubation-engineering/mobile-devops/download-secure-files/-/raw/main/installer" | bash
+    # Create directory to store pem file
+    - mkdir -p ~/.ssh
+    # Set permissions for pem file
+    - chmod 400 .secure_files/sbt-landing-page.pem
+    # Add host key to known_hosts
+    - ssh-keyscan -H 35.181.148.221 >> ~/.ssh/known_hosts
+    # SSH into EC2 instance
+    - ssh -i .secure_files/sbt-landing-page.pem ubuntu@35.181.148.221 "bash -l -c 'cd /home/ubuntu/stepbytech-v3 && git pull && npm install && npm run build && pm2 delete SBT-prod-v3 && pm2 start npm --name SBT-prod-v3 -- start'"
+    - "echo 'Connected to EC2 instance'"
+  only:
+    - main
+  environment:
+    name: production
+    url: https://www.stepbytech.com
