@@ -42,28 +42,28 @@ export default function Clients() {
           </p>
         </header>
         <div className='hidden flex-wrap justify-center gap-x-5 gap-y-7 sm:flex'>
-          <SliderItem img={{ src: "/clients/qxom.png", alt: "" }} />
-          <SliderItem img={{ src: "/clients/exyar.png", alt: "" }} />
-          <SliderItem img={{ src: "/clients/unity.png", alt: "" }} />
-          <SliderItem img={{ src: "/clients/xygma.png", alt: "" }} />
-          <SliderItem img={{ src: "/clients/vidnik.png", alt: "" }} href='https://www.vidnik.com' />
+          <SliderItem img={{ src: "/clients/qxom-new.png", alt: "" }} />
+          <SliderItem img={{ src: "/clients/exyar-new.png", alt: "" }} />
+          <SliderItem img={{ src: "/clients/unity-new.png", alt: "" }} />
+          <SliderItem img={{ src: "/clients/xygma-new.png", alt: "" }} />
+          <SliderItem img={{ src: "/clients/vidnik-new.png", alt: "" }} href='https://www.vidnik.com' />
         </div>
         <Carousel className='relative mx-auto block w-full sm:hidden'>
           <CarouselContent className=''>
             <CarouselItem>
-              <SliderItem img={{ src: "/clients/qxom.png", alt: "" }} />
+              <SliderItem img={{ src: "/clients/qxom-new.png", alt: "" }} />
             </CarouselItem>
             <CarouselItem>
-              <SliderItem img={{ src: "/clients/exyar.png", alt: "" }} />
+              <SliderItem img={{ src: "/clients/exyar-new.png", alt: "" }} />
             </CarouselItem>
             <CarouselItem>
-              <SliderItem img={{ src: "/clients/unity.png", alt: "" }} />
+              <SliderItem img={{ src: "/clients/unity-new.png", alt: "" }} />
             </CarouselItem>
             <CarouselItem>
-              <SliderItem img={{ src: "/clients/xygma.png", alt: "" }} />
+              <SliderItem img={{ src: "/clients/xygma-new.png", alt: "" }} />
             </CarouselItem>
             <CarouselItem>
-              <SliderItem img={{ src: "/clients/vidnik.png", alt: "" }} href='https://www.vidnik.com' />
+              <SliderItem img={{ src: "/clients/vidnik-new.png", alt: "" }} href='https://www.vidnik.com' />
             </CarouselItem>
           </CarouselContent>
           <div className='mt-[40px] flex items-center justify-center gap-4'>
