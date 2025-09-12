@@ -8,7 +8,7 @@ import Link from "next/link";
 const SliderItem = ({ img, href }: { img: { src: string; alt: string }; href?: string }) => {
   if (href === undefined) {
     return (
-      <div className='mx-auto flex h-[112px] w-full max-w-[400px] items-center justify-center rounded-[2rem] bg-black px-[20px] sm:mx-0 sm:h-[clamp(7.5rem,5.1393rem+4.918vw,9.75rem)] sm:w-[clamp(9.375rem,-4.1939rem+28.2686vw,29.375rem)] sm:max-w-none'>
+      <div className='mx-auto flex h-[112px] w-full max-w-[400px] items-center justify-center rounded-[2rem] border border-[#0000005E] px-[20px] sm:mx-0 sm:h-[clamp(7.5rem,5.1393rem+4.918vw,9.75rem)] sm:w-[clamp(9.375rem,-4.1939rem+28.2686vw,29.375rem)] sm:max-w-none'>
         <Image src={img.src} alt={img.alt} className='w-full max-w-[220px] xl:max-w-[14rem]' width={275} height={100} />
       </div>
     );
@@ -17,7 +17,7 @@ const SliderItem = ({ img, href }: { img: { src: string; alt: string }; href?: s
       <Link
         href={href ? href : ""}
         target='_blank'
-        className='mx-auto flex h-[112px] w-full max-w-[400px] items-center justify-center rounded-[2rem] bg-black px-[20px] sm:mx-0 sm:h-[clamp(7.5rem,5.1393rem+4.918vw,9.75rem)] sm:w-[clamp(9.375rem,-4.1939rem+28.2686vw,29.375rem)] sm:max-w-none'
+        className='mx-auto flex h-[112px] w-full max-w-[400px] items-center justify-center rounded-[2rem] border border-[#0000005E] px-[20px] sm:mx-0 sm:h-[clamp(7.5rem,5.1393rem+4.918vw,9.75rem)] sm:w-[clamp(9.375rem,-4.1939rem+28.2686vw,29.375rem)] sm:max-w-none'
       >
         <Image src={img.src} alt={img.alt} className='w-full max-w-[220px] xl:max-w-[14rem]' width={275} height={100} />
       </Link>
@@ -42,28 +42,28 @@ export default function Clients() {
           </p>
         </header>
         <div className='hidden flex-wrap justify-center gap-x-5 gap-y-7 sm:flex'>
-          <SliderItem img={{ src: "/clients/vidnik-1.png", alt: "" }} href='https://www.vidnik.co.uk' />
-          <SliderItem img={{ src: "/clients/mark-media-1.png", alt: "" }} />
-          <SliderItem img={{ src: "/clients/unity-1.png", alt: "" }} />
-          <SliderItem img={{ src: "/clients/xygma-1.png", alt: "" }} />
-          <SliderItem img={{ src: "/clients/zadlaw-1.png", alt: "" }} />
+          <SliderItem img={{ src: "/clients/qxom.png", alt: "" }} />
+          <SliderItem img={{ src: "/clients/exyar.png", alt: "" }} />
+          <SliderItem img={{ src: "/clients/unity.png", alt: "" }} />
+          <SliderItem img={{ src: "/clients/xygma.png", alt: "" }} />
+          <SliderItem img={{ src: "/clients/vidnik.png", alt: "" }} href='https://www.vidnik.com' />
         </div>
         <Carousel className='relative mx-auto block w-full sm:hidden'>
           <CarouselContent className=''>
             <CarouselItem>
-              <SliderItem img={{ src: "/clients/vidnik-1.png", alt: "" }} href='https://www.vidnik.co.uk' />
+              <SliderItem img={{ src: "/clients/qxom.png", alt: "" }} />
             </CarouselItem>
             <CarouselItem>
-              <SliderItem img={{ src: "/clients/xygma-1.png", alt: "" }} />
+              <SliderItem img={{ src: "/clients/exyar.png", alt: "" }} />
             </CarouselItem>
             <CarouselItem>
-              <SliderItem img={{ src: "/clients/mark-media-1.png", alt: "" }} />
+              <SliderItem img={{ src: "/clients/unity.png", alt: "" }} />
             </CarouselItem>
             <CarouselItem>
-              <SliderItem img={{ src: "/clients/unity-1.png", alt: "" }} />
+              <SliderItem img={{ src: "/clients/xygma.png", alt: "" }} />
             </CarouselItem>
             <CarouselItem>
-              <SliderItem img={{ src: "/clients/zadlaw-1.png", alt: "" }} />
+              <SliderItem img={{ src: "/clients/vidnik.png", alt: "" }} href='https://www.vidnik.com' />
             </CarouselItem>
           </CarouselContent>
           <div className='mt-[40px] flex items-center justify-center gap-4'>
