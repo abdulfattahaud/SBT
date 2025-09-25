@@ -42,8 +42,8 @@ export default function Clients() {
           </p>
         </header>
         <div className='hidden flex-wrap justify-center gap-x-5 gap-y-7 sm:flex'>
-          <SliderItem img={{ src: "/clients/aqxom-2.png", alt: "" }} />
-          <SliderItem img={{ src: "/clients/exyar-2.png", alt: "" }} />
+          <SliderItem img={{ src: "/clients/aqxom-2.png", alt: "" }} href='http://axqom.com/' />
+          <SliderItem img={{ src: "/clients/exyar-2.png", alt: "" }} href='https://exyar.com/' />
           <SliderItem img={{ src: "/clients/unity-new.png", alt: "" }} />
           <SliderItem img={{ src: "/clients/xygma-new.png", alt: "" }} />
           <SliderItem img={{ src: "/clients/vidnik-new.png", alt: "" }} href='https://www.vidnik.com' />
@@ -51,10 +51,10 @@ export default function Clients() {
         <Carousel className='relative mx-auto block w-full sm:hidden'>
           <CarouselContent className=''>
             <CarouselItem>
-              <SliderItem img={{ src: "/clients/qxom-new.png", alt: "" }} />
+              <SliderItem img={{ src: "/clients/aqxom-2.png", alt: "" }} href='http://axqom.com/' />
             </CarouselItem>
             <CarouselItem>
-              <SliderItem img={{ src: "/clients/exyar-new.png", alt: "" }} />
+              <SliderItem img={{ src: "/clients/exyar-2.png", alt: "" }} href='https://exyar.com/' />
             </CarouselItem>
             <CarouselItem>
               <SliderItem img={{ src: "/clients/unity-new.png", alt: "" }} />
