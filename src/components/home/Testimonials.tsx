@@ -11,7 +11,7 @@ const testimonials = [
       alt: "",
     },
     des: "Step by Tech’s team brought our vision for Vidnik to life with exceptional creativity and precision. Their attention to detail and commitment to delivering a seamless user experience were unparalleled. They truly went above and beyond to make our app a success.",
-    name: "Nabeel Iqbal,Vidnik Product Manager.",
+    name: `Nabeel Iqbal,<a href="https://vidnik.com/" target="_blank">Vidnik</a> Product Manager.`,
   },
 ];
 
@@ -80,9 +80,12 @@ export default function Testimonials() {
                   <p className='text-[clamp(1rem,0.75rem+0.5208vw,1.375rem)] leading-[145%] text-[#292D34]'>
                     {testimonial.des}
                   </p>
-                  <p className='text-[clamp(1.25rem,1.25rem+0vw,1.25rem)] font-bold leading-[140%] text-[#292D34]'>
-                    {testimonial.name}
-                  </p>
+                  <p
+                    className='text-[clamp(1.25rem,1.25rem+0vw,1.25rem)] font-bold leading-[140%] text-[#292D34]'
+                    dangerouslySetInnerHTML={{
+                      __html: testimonial.name,
+                    }}
+                  />
                 </div>
               </div>
             </CarouselItem>
